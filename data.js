@@ -1,5 +1,5 @@
 /* ==========================================================================
-   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js v7.8)
+   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js v7.9)
    - 코멘트 전량 및 기존 홈페이지/특허자료/장비자료 전면 통합
    - 고등학생도 이해하기 쉬운 시각 중심 연구 소개 + 엄선 대표 논문 쇼케이스
    - 국내외 특허 18건(등록 9건, 출원 9건), 자체개발 기술 7종, 생체역학 계측장비 및 S/W 9종, 운동생리/체성분/근력/감각 평가 장비 11종, 연구 및 전공 실습 공간 5실
@@ -2969,7 +2969,7 @@ window.MSLAB_DATA = {
     {
       id: "grant-2026-nrf-ms-cho",
       cat: "student",
-      catLabel: { ko: "대학원생 PI 국가 R&D", en: "Student-PI National R&D" },
+      catLabel: { ko: "[대학원생 PI] 국가 R&D", en: "[Student PI] National R&D" },
       status: "ongoing",
       statusLabel: { ko: "진행 중", en: "Ongoing" },
       agency: { ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금", en: "Ministry of Education, NRF Master's Student Research Grant" },
@@ -2982,7 +2982,7 @@ window.MSLAB_DATA = {
     {
       id: "grant-2025-nrf-phd-park",
       cat: "student",
-      catLabel: { ko: "대학원생 PI 국가 R&D", en: "Student-PI National R&D" },
+      catLabel: { ko: "[대학원생 PI] 국가 R&D", en: "[Student PI] National R&D" },
       status: "ongoing",
       statusLabel: { ko: "진행 중", en: "Ongoing" },
       agency: { ko: "교육부, 한국연구재단(NRF) 박사과정생 연구장려금", en: "Ministry of Education, NRF Ph.D. Student Research Grant" },
@@ -3039,7 +3039,7 @@ window.MSLAB_DATA = {
     {
       id: "grant-2024-nrf-ms-yuk",
       cat: "student",
-      catLabel: { ko: "대학원생 PI 국가 R&D", en: "Student-PI National R&D" },
+      catLabel: { ko: "[대학원생 PI] 국가 R&D", en: "[Student PI] National R&D" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
       agency: { ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금", en: "Ministry of Education, NRF Master's Student Research Grant" },
@@ -3056,7 +3056,7 @@ window.MSLAB_DATA = {
     {
       id: "grant-2024-nrf-ms-kim",
       cat: "student",
-      catLabel: { ko: "대학원생 PI 국가 R&D", en: "Student-PI National R&D" },
+      catLabel: { ko: "[대학원생 PI] 국가 R&D", en: "[Student PI] National R&D" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
       agency: { ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금", en: "Ministry of Education, NRF Master's Student Research Grant" },
@@ -3448,7 +3448,7 @@ window.MSLAB_DATA = {
         national: "국가 R&D",
         public: "정부, 공공",
         industry: "민간, 산학",
-        student: "대학원생 PI 국가 R&D"
+        student: "[대학원생 PI] 국가 R&D"
       },
       projOngoingOnly: "진행 중만 보기",
       projRailSummary: function (ongoing, completed) {
@@ -3539,7 +3539,7 @@ window.MSLAB_DATA = {
         national: "National R&D",
         public: "Public",
         industry: "Industry",
-        student: "Student-PI National R&D"
+        student: "[Student PI] National R&D"
       },
       projOngoingOnly: "Ongoing Only",
       projRailSummary: function (ongoing, completed) {
