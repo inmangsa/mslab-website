@@ -881,27 +881,34 @@
       var cnt = countMemberPubs(a.id);
       var nameCell = "";
       var actionCell = "";
-      if (a.actionType === "project" && a.projectId) {
+      var avatarHtml = a.photo
+        ? '<img class="member-avatar" src="' + esc(a.photo) + '" alt="' + esc(L(a.name)) + '" width="42" height="54" loading="lazy" decoding="async">'
+        : "";
+      var nameInner = avatarHtml +
+        "<span><strong>" + esc(L(a.name)) + "</strong>" +
+        '<span class="member-en ko-sub-en">' + esc(a.name.en) + "</span></span>";
+      var nameBtnCls = a.photo ? "member-name-btn member-name-btn--with-photo" : "member-name-btn";
+      if (a.actionType === "none" || (!a.actionType && cnt === 0)) {
+        nameCell = '<div class="' + nameBtnCls + '" style="cursor:default;">' + nameInner + "</div>";
+        actionCell = '<span style="color:var(--ink-500); font-size:0.8rem;">—</span>';
+      } else if (a.actionType === "project" && a.projectId) {
         nameCell =
-          '<button type="button" class="member-name-btn" data-jump-project="' + esc(a.projectId) + '" data-jump-project-cat="student">' +
-            "<strong>" + esc(L(a.name)) + "</strong>" +
-            '<span class="member-en ko-sub-en">' + esc(a.name.en) + "</span>" +
+          '<button type="button" class="' + nameBtnCls + '" data-jump-project="' + esc(a.projectId) + '" data-jump-project-cat="student">' +
+            nameInner +
           "</button>";
         actionCell =
           '<button type="button" class="member-action-btn" data-jump-project="' + esc(a.projectId) + '" data-jump-project-cat="student">' + esc(tr.memberProjectBtn) + " →</button>";
       } else if (a.actionType === "pub" && a.pubId) {
         nameCell =
-          '<button type="button" class="member-name-btn" data-jump-pub="' + esc(a.pubId) + '">' +
-            "<strong>" + esc(L(a.name)) + "</strong>" +
-            '<span class="member-en ko-sub-en">' + esc(a.name.en) + "</span>" +
+          '<button type="button" class="' + nameBtnCls + '" data-jump-pub="' + esc(a.pubId) + '">' +
+            nameInner +
           "</button>";
         actionCell =
           '<button type="button" class="member-action-btn" data-jump-pub="' + esc(a.pubId) + '">' + esc(tr.memberSinglePubBtn) + " →</button>";
       } else if (a.actionType === "awards") {
         nameCell =
-          '<button type="button" class="member-name-btn" data-jump-awards>' +
-            "<strong>" + esc(L(a.name)) + "</strong>" +
-            '<span class="member-en ko-sub-en">' + esc(a.name.en) + "</span>" +
+          '<button type="button" class="' + nameBtnCls + '" data-jump-awards>' +
+            nameInner +
           "</button>";
         actionCell =
           '<button type="button" class="member-action-btn" data-jump-awards>' + esc(tr.memberAwardsBtn) + " →</button>";
@@ -910,9 +917,8 @@
           ? (tr.memberPapersBtn + " (" + cnt + tr.memberPaperCountUnit + ") →")
           : (cnt + " " + tr.memberPapersBtn + " →");
         nameCell =
-          '<button type="button" class="member-name-btn" data-jump-member="' + esc(a.id) + '">' +
-            "<strong>" + esc(L(a.name)) + "</strong>" +
-            '<span class="member-en ko-sub-en">' + esc(a.name.en) + "</span>" +
+          '<button type="button" class="' + nameBtnCls + '" data-jump-member="' + esc(a.id) + '">' +
+            nameInner +
           "</button>";
         actionCell =
           '<button type="button" class="member-action-btn" data-jump-member="' + esc(a.id) + '">' + esc(btnLabel) + "</button>";

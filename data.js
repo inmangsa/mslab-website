@@ -1,5 +1,5 @@
 /* ==========================================================================
-   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js v7.9)
+   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js v7.10)
    - 코멘트 전량 및 기존 홈페이지/특허자료/장비자료 전면 통합
    - 고등학생도 이해하기 쉬운 시각 중심 연구 소개 + 엄선 대표 논문 쇼케이스
    - 국내외 특허 18건(등록 9건, 출원 9건), 자체개발 기술 7종, 생체역학 계측장비 및 S/W 9종, 운동생리/체성분/근력/감각 평가 장비 11종, 연구 및 전공 실습 공간 5실
@@ -807,7 +807,7 @@ window.MSLAB_DATA = {
   ],
 
   /* ========================================================================
-     학부연구원 명단 (기존 홈페이지 5명 + 권순재 포함 6명, 추가 인원 확장 가능)
+     학부연구원 명단 (5명, 추가 인원 확장 가능)
      ======================================================================== */
   undergrads: [
     {
@@ -842,13 +842,6 @@ window.MSLAB_DATA = {
       id: "ahn-hyogyun",
       photo: "assets/member-ahn-hyogyun.jpg",
       name: { ko: "안효균", en: "Hyogyun Ahn" },
-      role: { ko: "학부연구원", en: "Undergraduate Researcher" },
-      dept: { ko: "스포츠재활학과", en: "Dept. of Sports Rehabilitation" }
-    },
-    {
-      id: "kwon-soonjae",
-      photo: "assets/member-kwon-sunjae.jpg",
-      name: { ko: "권순재", en: "Soonjae Kwon" },
       role: { ko: "학부연구원", en: "Undergraduate Researcher" },
       dept: { ko: "스포츠재활학과", en: "Dept. of Sports Rehabilitation" }
     }
@@ -911,6 +904,19 @@ window.MSLAB_DATA = {
       actionType: "pub",
       pubId: "2024-eom-aospt",
       aliases: ["GeonHee Eom", "엄건희"]
+    },
+    {
+      id: "kwon-soonjae",
+      isAlumni: true,
+      name: { ko: "권순재", en: "Soonjae Kwon" },
+      degree: { ko: "학사 졸업", en: "B.S. Graduate" },
+      currentOrg: { ko: "독일 자를란트대 석사과정", en: "Saarland Univ. (M.Sc.)" },
+      focus: {
+        ko: "고성능 스포츠과학 및 축구 경기 데이터 머신러닝 분석, 전 KIST Europe 보조연구원",
+        en: "High-Performance Sport & Football Data Machine Learning, Former KIST Europe Research Asst."
+      },
+      actionType: "none",
+      aliases: ["Soonjae Kwon", "Sunjae Kwon", "권순재"]
     }
   ],
 

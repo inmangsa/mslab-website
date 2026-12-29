@@ -3465,6 +3465,7 @@ html[lang="en"] .hero__title {
   gap: 10px;
   text-align: left;
 }
+.member-name-btn > span,
 .member-name-btn--with-photo > span {
   display: flex;
   flex-direction: column;
@@ -3489,8 +3490,8 @@ html[lang="en"] .hero__title {
 }
 .undergrads-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
   margin-top: 10px;
 }
 .undergrad-card {
