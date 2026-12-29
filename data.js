@@ -1,8 +1,8 @@
 /* ==========================================================================
-   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js v7.0)
-   - 코멘트 21건 및 기존 홈페이지/특허자료/장비자료 전면 통합
+   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js v7.7)
+   - 코멘트 전량 및 기존 홈페이지/특허자료/장비자료 전면 통합
    - 고등학생도 이해하기 쉬운 시각 중심 연구 소개 + 엄선 대표 논문 쇼케이스
-   - 국내외 특허 18건(등록 9건, 출원 9건), 자체개발 기술 6종 + 계측장비 9종
+   - 국내외 특허 18건(등록 9건, 출원 9건), 자체개발 기술 7종, 생체역학 계측장비 및 S/W 9종, 운동생리/체성분/근력/감각 평가 장비 11종, 연구 및 전공 실습 공간 5실
    ========================================================================== */
 
 window.MSLAB_DATA = {
@@ -193,22 +193,13 @@ window.MSLAB_DATA = {
       ],
       gallery: [
         {
-          mediaId: "photo-lab-squat",
-          src: "assets/photo-lab-squat.jpg",
-          width: 1024,
-          height: 526,
-          fit: "cover",
-          bg: "#f4f5f7",
-          caption: { ko: "스쿼트 동작 중 근전도 및 3차원 모션캡처 측정 현장", en: "Live squat EMG & 3D motion capture experiment" }
-        },
-        {
           mediaId: "photo-perturb-real",
           src: "assets/photo-perturb-real.jpg",
           width: 1100,
           height: 804,
           fit: "cover",
           bg: "#f4f5f7",
-          caption: { ko: "안전 하네스를 착용한 자세교란 플랫폼 균형 회복 실험", en: "Balance recovery test on the perturbation platform with safety harness" }
+          caption: { ko: "1. 실제 실험: 안전 하네스를 착용한 자세교란 플랫폼 균형 회복 측정", en: "1. Experiment: Balance recovery test on the perturbation platform" }
         },
         {
           mediaId: "fig-synergy-concept",
@@ -217,7 +208,25 @@ window.MSLAB_DATA = {
           height: 574,
           fit: "contain",
           bg: "#ffffff",
-          caption: { ko: "다채널 근전도 신호에서 근육 팀워크(시너지)를 추출하는 원리", en: "How multichannel EMG reveals muscle synergy teams" }
+          caption: { ko: "2. 분석 원리: 다채널 근전도에서 근육 팀워크(시너지)를 추출하는 과정", en: "2. Method: Extracting muscle synergy teams from multichannel EMG" }
+        },
+        {
+          mediaId: "paper-synergy-pedigree",
+          src: "assets/paper-synergy-pedigree.jpg",
+          width: 1400,
+          height: 1862,
+          fit: "contain",
+          bg: "#ffffff",
+          caption: { ko: "3. 원천 방법론: 보행 근육시너지 가계도(Pedigree) 분석으로 핵심 패턴과 노이즈 분리 (Frontiers in Human Neuroscience)", en: "3. Novel Method: Muscle synergy pedigree separating reliable patterns from noise (Frontiers in Human Neuroscience)" }
+        },
+        {
+          mediaId: "paper-cp-synergy",
+          src: "assets/paper-cp-synergy.jpg",
+          width: 1000,
+          height: 750,
+          fit: "contain",
+          bg: "#ffffff",
+          caption: { ko: "4. 임상 적용: 뇌성마비, 뇌졸중 등 신경계 환자의 보행 근육시너지 변동성과 병적 협응 패턴 분석 (NNR, 미국 NIH 공동연구)", en: "4. Clinical Application: Gait muscle synergy variability and pathological patterns in neurological patients (NNR, NIH Collaboration)" }
         }
       ],
       tags: [
@@ -225,9 +234,18 @@ window.MSLAB_DATA = {
         { ko: "낙상 예방", en: "Fall Prevention" },
         { ko: "자세 조절", en: "Postural Control" }
       ],
-      equipmentIds: ["emg-delsys", "bts-freeemg", "perturbation", "optitrack"],
+      equipmentIds: ["emg-delsys", "bts-freeemg", "perturbation", "optitrack", "sw-motive", "sw-visual3d"],
       projectIds: ["grant-2025-nrf-core", "grant-2025-nrf-phd-park", "grant-2026-nrf-ms-cho", "grant-2024-nrf-ms-yuk"],
       featuredPapers: [
+        {
+          pubId: "2016-kim-fnhum",
+          badge: { ko: "핵심 방법론 원천 논문 SCI", en: "Core Methodology SCI" },
+          figure: "assets/paper-synergy-pedigree.jpg",
+          plainSummary: {
+            ko: "기존 근육시너지 분석은 기준선 설정에 따라 추출 개수가 달라져 신뢰도가 흔들리는 한계가 있었습니다. 반복 군집화(k-means)와 걸음 간 일관성 지표로 근육시너지 가계도(Pedigree)를 구성해, 보행을 이끄는 진짜 핵심 시너지(4~5개)와 노이즈를 정밀하게 가려내는 새로운 분석 방법론을 정립했습니다.",
+            en: "Established an iterative k-means and correlation pedigree framework that distinguishes reproducible core walking synergies (4-5 modules) from spurious noise beyond arbitrary VAF cutoffs."
+          }
+        },
         {
           pubId: "2018-kim-nnr",
           badge: { ko: "재활의학 최상위 SCI", en: "Top Rehab SCI" },
@@ -249,7 +267,7 @@ window.MSLAB_DATA = {
         {
           pubId: "2025-kim-humov",
           badge: { ko: "국제 저명 SCI", en: "International SCI" },
-          figure: "assets/photo-lab-squat.jpg",
+          figure: "assets/study-synergy-clusters.webp",
           plainSummary: {
             ko: "스쿼트 동작에서 사람마다 근육을 조합하는 방식이 얼마나 다른지 분석했습니다. 몸통과 하체를 함께 펴는 핵심 시너지는 모두에게 공통으로 나타났고, 나머지 시너지는 개인마다 다르게 선택되었습니다.",
             en: "Revealed that while a core trunk-and-leg extension synergy is shared across individuals during squats, secondary synergies vary by person."
@@ -265,7 +283,7 @@ window.MSLAB_DATA = {
           }
         }
       ],
-      featuredPubIds: ["2018-kim-nnr", "2021-kim-fphys", "2025-kim-humov", "2018-kim-jss"]
+      featuredPubIds: ["2016-kim-fnhum", "2018-kim-nnr", "2021-kim-fphys", "2025-kim-humov", "2018-kim-jss"]
     },
     {
       id: "tini",
@@ -304,7 +322,16 @@ window.MSLAB_DATA = {
           height: 680,
           fit: "contain",
           bg: "#ffffff",
-          caption: { ko: "경피 전기신경억제(TINI) 전극 부착 원리 및 발목 실물 적용", en: "TINI electrode placement and real ankle stimulation setup" }
+          caption: { ko: "1. 원천 원리: 경골신경 경피 전기신경억제(TINI) 전극 부착 및 적용 (Scientific Reports 2023)", en: "1. Mechanism: Tibial-nerve TINI electrode placement (Scientific Reports 2023, CC BY 4.0)" }
+        },
+        {
+          mediaId: "dev-cpm-tini",
+          src: "assets/dev-cpm-tini.jpg",
+          width: 1200,
+          height: 614,
+          fit: "cover",
+          bg: "#f4f5f7",
+          caption: { ko: "2. 자체 시제품: 전기신경억제(TINI) 연계 개량형 발목 CPM 재활시스템", en: "2. Prototype: Modified ankle CPM rehabilitation device with TINI" }
         },
         {
           mediaId: "study-ankle-robot",
@@ -313,16 +340,7 @@ window.MSLAB_DATA = {
           height: 828,
           fit: "contain",
           bg: "#ffffff",
-          caption: { ko: "TINI와 결합한 웨어러블 공압 발목 보행 보조 로봇 실물", en: "Wearable pneumatic ankle robot integrated with TINI" }
-        },
-        {
-          mediaId: "dev-cpm-tini",
-          src: "assets/dev-cpm-tini.jpg",
-          width: 500,
-          height: 500,
-          fit: "contain",
-          bg: "#ffffff",
-          caption: { ko: "전기신경억제 연계 개량형 발목 관절운동(CPM) 재활기기", en: "Modified ankle CPM rehabilitation system integrated with TINI" }
+          caption: { ko: "3. 보행 응용: TINI와 결합한 웨어러블 공압 발목 보행 보조 로봇", en: "3. Gait Robotics: Wearable pneumatic ankle robot integrated with TINI" }
         }
       ],
       tags: [
@@ -435,13 +453,13 @@ window.MSLAB_DATA = {
         { ko: "자체개발 3D 모델링", en: "3D Human Modeling" },
         { ko: "스포츠, 산업 인체공학", en: "Sports & Ergonomics" }
       ],
-      equipmentIds: ["dev-kine3d", "dev-patent-bike", "optitrack", "amti"],
+      equipmentIds: ["dev-kine3d", "dev-tak-viewer", "dev-patent-bike", "optitrack", "sw-motive", "sw-visual3d", "amti"],
       projectIds: ["grant-2025-barup", "grant-2026-boardingpass", "grant-2021-keit", "grant-2018-goodball"],
       featuredPapers: [
         {
           pubId: "2026-kim-jab",
           badge: { ko: "응용생체역학 SCI", en: "Applied Biomechanics SCI" },
-          figure: "assets/photo-lab-squat.jpg",
+          figure: "assets/hero-motive-grf.jpg",
           plainSummary: {
             ko: "숙련자와 비숙련자의 스쿼트 동작을 3차원 생체역학과 근육 시너지로 비교했습니다. 숙련자는 가장 깊이 앉았을 때 몸통과 다리 근육을 함께 사용해 상체를 곧게 유지한 반면, 비숙련자는 다리 근육에만 의존하는 경향을 보였습니다.",
             en: "Compared trained vs. untrained squatters in 3D, showing trained lifters coordinate trunk and leg muscles at the bottom to keep a safer upright torso."
@@ -727,7 +745,7 @@ window.MSLAB_DATA = {
       isPi: false,
       photo: "assets/member-park-dahoon.jpg",
       name: { ko: "박다훈", en: "DaHoon Park" },
-      role: { ko: "박사과정, 연구실 실장", en: "Ph.D. Candidate, Lab Manager" },
+      role: { ko: "박사과정", en: "Ph.D. Candidate" },
       affiliation: {
         ko: "일반대학원 보건의료학과 물리치료전공",
         en: "Dept. of Health & Medical Sciences (Physical Therapy)"
@@ -829,7 +847,7 @@ window.MSLAB_DATA = {
     },
     {
       id: "kwon-soonjae",
-      photo: "",
+      photo: "assets/member-kwon-sunjae.jpg",
       name: { ko: "권순재", en: "Soonjae Kwon" },
       role: { ko: "학부연구원", en: "Undergraduate Researcher" },
       dept: { ko: "스포츠재활학과", en: "Dept. of Sports Rehabilitation" }
@@ -919,6 +937,24 @@ window.MSLAB_DATA = {
       tracks: ["biomechanics", "digital"]
     },
     {
+      id: "dev-tak-viewer",
+      mediaStyle: "photo-dark",
+      src: "assets/dev-tak-viewer.jpg",
+      width: 1600,
+      height: 960,
+      category: { ko: "자체개발 분석 S/W", en: "In-House Motion S/W" },
+      name: { ko: "TAK 뷰어 (Motive 동작 데이터 열람, 편집 S/W)", en: "TAK Viewer (Motive .tak 3D Viewer & Editor)" },
+      desc: {
+        ko: "OptiTrack Motive 촬영 파일(.tak, .takm)의 3차원 마커, 지면반력 그래프, 다중 파일 비교 및 구간 주석을 고가 라이선스 없이 빠르게 열람, 편집하는 자체개발 소프트웨어입니다.",
+        en: "In-house Windows desktop software built in Rust for fast 3D marker inspection, force-plate graph review, multi-file comparison, and frame annotation of OptiTrack Motive (.tak/.takm) files."
+      },
+      specs: [
+        { k: { ko: "개발 구분", en: "Type" }, v: { ko: "운동과학연구실 자체개발 Motive(.tak, .takm) 전용 3D 열람, 편집 소프트웨어", en: "MSLab In-House Native 3D Motion & Force-Plate Viewer/Editor" } },
+        { k: { ko: "주요 기능", en: "Features" }, v: { ko: "최대 4분할 동시 재생, 3축 지면반력(Fx, Fy, Fz) 그래프, 마커 빈 구간 점검 및 주석 저장", en: "Up to 4 synchronized views, Fx/Fy/Fz force graphs, marker gap inspection & .takm comments" } }
+      ],
+      tracks: ["biomechanics", "synergy", "digital"]
+    },
+    {
       id: "dev-rom-app",
       mediaStyle: "cutout",
       src: "assets/dev-rom-app.jpg",
@@ -938,7 +974,7 @@ window.MSLAB_DATA = {
     },
     {
       id: "dev-tini",
-      mediaStyle: "cutout",
+      mediaStyle: "photo-contain",
       src: "assets/dev-tini-system.jpg",
       width: 1200,
       height: 680,
@@ -956,10 +992,10 @@ window.MSLAB_DATA = {
     },
     {
       id: "dev-cpm",
-      mediaStyle: "cutout",
+      mediaStyle: "photo",
       src: "assets/dev-cpm-tini.jpg",
-      width: 500,
-      height: 500,
+      width: 1200,
+      height: 614,
       category: { ko: "개량형 재활기기 (특허)", en: "Patented Rehab Device" },
       name: { ko: "개량형 발목 관절운동(CPM) 재활시스템", en: "Modified Ankle CPM Rehabilitation System" },
       desc: {
@@ -974,10 +1010,10 @@ window.MSLAB_DATA = {
     },
     {
       id: "dev-patent-bike",
-      mediaStyle: "cutout",
-      src: "assets/dev-patent-bike.jpg",
-      width: 1200,
-      height: 680,
+      mediaStyle: "schematic",
+      src: "assets/sch-patent-bike.svg",
+      width: 800,
+      height: 600,
       category: { ko: "특허 개발 운동기기", en: "Patented Exercise Bike" },
       name: { ko: "발전 보조 충전 운동기기 (특허 자전거)", en: "Power-Generating Smart Exercise Bike (Patented)" },
       desc: {
@@ -1011,51 +1047,8 @@ window.MSLAB_DATA = {
   ],
 
   /* ========================================================================
-     그룹 2: 연구실 및 학과 보유 계측장비 (9종, 3x3 무결점 그리드)
+     그룹 2: 생체역학 계측장비 및 분석 소프트웨어 (9종, 3x3 그리드)
      ======================================================================== */
-  environments: [
-    {
-      id: "wf-03-visual3d",
-      src: "assets/wf-03-visual3d.jpg",
-      width: 1280,
-      height: 785,
-      fit: "contain-dark",
-      category: { ko: "3차원 역동역학 소프트웨어", en: "3D Inverse Dynamics" },
-      name: {
-        ko: "1. 3차원 역동역학 및 근육시너지 통합 분석 (Visual3D v6)",
-        en: "1. 3D Inverse Dynamics & Synergy Analysis (Visual3D v6)"
-      },
-      desc: {
-        ko: "14대 광학식 모션캡처, 4대 지면반력기(AMTI 2대 + Bertec 2대), 무선 근전도 데이터를 Visual3D에서 통합해 관절 각도, 관절 힘(모멘트), 근육시너지를 정밀하게 계산합니다.",
-        en: "Integrates 14-camera motion capture, 4 force plates (2 AMTI + 2 Bertec), and wireless EMG in Visual3D for full-body joint kinematics and kinetics."
-      },
-      specs: [
-        { k: { ko: "소프트웨어", en: "Software" }, v: { ko: "C-Motion Visual3D v6 Professional, MATLAB, Python", en: "C-Motion Visual3D v6 Professional, MATLAB, Python" } }
-      ],
-      tracks: ["biomechanics", "synergy"]
-    },
-    {
-      id: "photo-lab-3d-render",
-      src: "assets/photo-lab-3d-render.jpg",
-      width: 1200,
-      height: 675,
-      fit: "cover",
-      category: { ko: "통합 실험 공간", en: "Integrated Facility" },
-      name: {
-        ko: "2. 동작분석, 지면반력 및 자세교란 통합 계측 환경",
-        en: "2. Integrated Motion, Force-Plate & Perturbation Lab"
-      },
-      desc: {
-        ko: "상부 트러스 적외선 카메라, 바닥 매립형 지면반력기, 낙상 방지 천장 하네스, 자세교란 플랫폼이 하나로 연동되어 안전한 실전 움직임 실험을 수행합니다.",
-        en: "Combines overhead optical cameras, floor-embedded force plates, safety harness, and a motorized perturbation platform."
-      },
-      specs: [
-        { k: { ko: "통합 구성", en: "Setup" }, v: { ko: "OptiTrack 14대 + AMTI 2대 + Bertec 2대 + 무선 EMG + 천장 하네스", en: "14 OptiTrack + 2 AMTI + 2 Bertec + Wireless EMG + Safety Harness" } }
-      ],
-      tracks: ["synergy", "biomechanics"]
-    }
-  ],
-
   equipment: [
     {
       id: "optitrack",
@@ -1063,7 +1056,7 @@ window.MSLAB_DATA = {
       src: "assets/eq-optitrack.png",
       width: 445,
       height: 294,
-      category: { ko: "3D 동작분석 (14대)", en: "3D Motion Capture (14 Cams)" },
+      category: { ko: "3D 광학식 동작분석 (14대)", en: "3D Motion Capture (14 Cams)" },
       name: { ko: "OptiTrack Prime 13", en: "OptiTrack Prime 13" },
       desc: {
         ko: "상부 트러스에 설치된 14대 적외선 카메라로 전신 반사 마커의 3차원 움직임을 고속 정밀 계측합니다.",
@@ -1075,15 +1068,49 @@ window.MSLAB_DATA = {
       tracks: ["biomechanics", "synergy", "digital"]
     },
     {
+      id: "sw-motive",
+      mediaStyle: "photo-dark",
+      src: "assets/eq-motive.jpg",
+      width: 988,
+      height: 635,
+      category: { ko: "3D 동작분석 소프트웨어", en: "3D Motion Capture S/W" },
+      name: { ko: "OptiTrack Motive", en: "OptiTrack Motive" },
+      desc: {
+        ko: "14대 광학 카메라 캘리브레이션, 43마커 전신 3D 골격 실시간 추적, 지면반력기 및 외부 센서 신호를 통합 수집하는 핵심 동작분석 소프트웨어입니다.",
+        en: "Core optical capture software for 14-camera calibration, real-time 43-marker skeleton tracking, and synchronized force-plate/EMG acquisition."
+      },
+      specs: [
+        { k: { ko: "주요 기능", en: "Capabilities" }, v: { ko: "실시간 3D 마커, 골격 트래킹, 지면반력 벡터 연동, C3D 데이터 추출", en: "Real-time 3D marker & skeleton tracking, GRF overlay, C3D export" } }
+      ],
+      tracks: ["biomechanics", "synergy", "digital"]
+    },
+    {
+      id: "sw-visual3d",
+      mediaStyle: "photo-contain",
+      src: "assets/eq-visual3d.jpg",
+      width: 1280,
+      height: 653,
+      category: { ko: "생체역학 분석 소프트웨어", en: "Biomechanics Analysis S/W" },
+      name: { ko: "C-Motion Visual3D v6 Professional", en: "C-Motion Visual3D v6 Professional" },
+      desc: {
+        ko: "3차원 동작, 지면반력, 근전도 데이터를 결합해 6자유도 인체 분절 모델링, 관절 각도, 관절 모멘트, 역동역학 계산을 수행하는 표준 생체역학 분석 소프트웨어입니다.",
+        en: "Industry-standard 6-DOF biomechanics modeling software computing joint kinematics, inverse dynamics moments, and synchronized EMG pipelines."
+      },
+      specs: [
+        { k: { ko: "주요 기능", en: "Capabilities" }, v: { ko: "3D 역동역학(관절 각도, 힘, 모멘트), 보행, 스쿼트, 자세교란 정밀 파이프라인", en: "3D inverse dynamics, gait, squat, and perturbation pipelines" } }
+      ],
+      tracks: ["biomechanics", "synergy"]
+    },
+    {
       id: "emg-delsys",
       mediaStyle: "cutout",
       src: "assets/eq-emg-delsys.png",
       width: 900,
       height: 506,
-      category: { ko: "무선 근전도 (16채널)", en: "Wireless EMG (16 Ch)" },
+      category: { ko: "16채널 무선 근전도", en: "16ch Wireless EMG" },
       name: { ko: "DELSYS Trigno Avanti", en: "DELSYS Trigno Avanti" },
       desc: {
-        ko: "최대 16개 근육의 표면근전도 신호를 무선으로 동시 수집해 근육시너지와 근협응을 분석합니다.",
+        ko: "최대 16개 근육의 표면근전도 신호를 무선으로 동시 수집해 근육시너지와 근협응을 정밀 분석합니다.",
         en: "16-channel wireless surface EMG system for muscle synergy and coordination analysis."
       },
       specs: [
@@ -1097,14 +1124,14 @@ window.MSLAB_DATA = {
       src: "assets/eq-bts-freeemg.jpg",
       width: 426,
       height: 376,
-      category: { ko: "학과 보유 무선 근전도", en: "Dept. Wireless EMG" },
+      category: { ko: "초소형 무선 근전도", en: "Ultralight Wireless EMG" },
       name: { ko: "BTS FREEEMG 1000", en: "BTS FREEEMG 1000" },
       desc: {
-        ko: "스포츠재활학과가 보유한 초소형, 경량 무선 표면근전도 시스템으로 동작 방해 없이 현장 및 실습 근활성 측정에 활용합니다.",
-        en: "Ultralight wireless surface EMG system owned by the department for unrestricted field and lab muscle activity assessment."
+        ko: "초소형, 경량 프로브 구조의 무선 표면근전도 시스템으로 동작 방해 없이 스포츠, 재활 및 임상 현장의 근활성 평가에 폭넓게 활용합니다.",
+        en: "Ultralight wireless surface EMG system enabling unrestricted muscle activation assessment in sports and clinical rehabilitation."
       },
       specs: [
-        { k: { ko: "보유 구분", en: "Ownership" }, v: { ko: "청주대학교 스포츠재활학과 보유 무선 표면근전도 (BTS Bioengineering)", en: "Dept. of Sports Rehabilitation Wireless sEMG (BTS Bioengineering)" } }
+        { k: { ko: "장비 모델", en: "Model" }, v: { ko: "BTS Bioengineering FREEEMG 1000 초소형 무선 표면근전도", en: "BTS Bioengineering FREEEMG 1000 Wireless sEMG System" } }
       ],
       tracks: ["synergy", "biomechanics"]
     },
@@ -1114,11 +1141,11 @@ window.MSLAB_DATA = {
       src: "assets/eq-amti-forceplate.jpg",
       width: 1024,
       height: 695,
-      category: { ko: "지면반력기 (총 4대)", en: "Force Plates (4 Units)" },
-      name: { ko: "지면반력기 (AMTI 2대, Bertec 2대)", en: "Force Plates (2 AMTI + 2 Bertec)" },
+      category: { ko: "3축 지면반력기 (총 4대)", en: "3-Axis Force Plates (4 Units)" },
+      name: { ko: "지면반력기 (AMTI 2대, Bertec 2대)", en: "Force Plates (2 AMTI, 2 Bertec)" },
       desc: {
-        ko: "보행로 매립형 AMTI 2대(BP400600, BMS400600)와 Bertec 지면반력기 2대, 총 4대로 보행, 스쿼트, 점프 시 3축 지면반력과 관절 모멘트를 계측합니다.",
-        en: "Four 3-axis force plates (2 floor-embedded AMTI + 2 Bertec) measuring ground reaction forces, CoP, and joint moments."
+        ko: "보행로 매립형 AMTI 2대(BP400600, BMS400600)와 Bertec 지면반력기 2대, 총 4대로 보행, 스쿼트, 점프 시 3축 지면반력과 압력중심(CoP)을 계측합니다.",
+        en: "Four 3-axis force plates (2 floor-embedded AMTI, 2 Bertec) measuring ground reaction forces, CoP, and joint moments."
       },
       specs: [
         { k: { ko: "보유 규모", en: "Configuration" }, v: { ko: "AMTI 지면반력기 2대 + Bertec 지면반력기 2대 (총 4대)", en: "2 AMTI Force Plates + 2 Bertec Force Plates (4 Total)" } }
@@ -1131,11 +1158,11 @@ window.MSLAB_DATA = {
       src: "assets/eq-perturbation.jpg",
       width: 1280,
       height: 720,
-      category: { ko: "자세교란 플랫폼", en: "Perturbation Platform" },
+      category: { ko: "낙상저항, 자세교란 장비", en: "Perturbation Platform" },
       name: { ko: "자세교란 이동 플랫폼", en: "Motorized Perturbation Platform" },
       desc: {
-        ko: "예기치 않은 지면 이동을 유발하고 내장 지면반력기와 천장 안전 하네스로 낙상저항력과 자세 회복 반응을 안전하게 계측합니다.",
-        en: "Triggers unexpected surface translations with an embedded force plate and safety harness to quantify fall resistance."
+        ko: "예기치 않은 지면 이동을 정밀 속도로 유발하고 내장 지면반력기와 천장 안전 하네스로 낙상저항력과 자세 회복 반응을 안전하게 계측합니다.",
+        en: "Triggers controlled unexpected surface translations with an embedded force plate and safety harness to quantify fall resistance."
       },
       specs: [
         { k: { ko: "주요 기능", en: "Function" }, v: { ko: "선형 구동 지면 이동 유발, 내장 지면반력기 및 천장 하네스 연동", en: "Linear surface translation with embedded force plate & safety harness" } }
@@ -1151,8 +1178,8 @@ window.MSLAB_DATA = {
       category: { ko: "무선 초음파 영상", en: "Wireless Ultrasound" },
       name: { ko: "SONON 300L 무선 초음파", en: "SONON 300L Wireless Ultrasound" },
       desc: {
-        ko: "무선 초음파 탐촉자와 태블릿을 연동해 배가로근 등 심부 근육의 두께와 연부조직 형태를 비침습적으로 확인합니다.",
-        en: "Wireless linear ultrasound linked to a tablet for non-invasive deep muscle thickness and soft-tissue imaging."
+        ko: "무선 초음파 탐촉자와 태블릿을 연동해 배가로근 등 심부 근육의 두께와 연부조직 형태를 비침습적으로 실시간 확인합니다.",
+        en: "Wireless linear ultrasound linked to a tablet for real-time non-invasive deep muscle thickness and soft-tissue imaging."
       },
       specs: [
         { k: { ko: "장비 모델", en: "Model" }, v: { ko: "HEALCERION SONON 300L 선형 무선 초음파", en: "HEALCERION SONON 300L Linear Wireless Ultrasound" } }
@@ -1160,16 +1187,124 @@ window.MSLAB_DATA = {
       tracks: ["biomechanics", "digital"]
     },
     {
+      id: "esync-daq",
+      mediaStyle: "photo-dark",
+      src: "assets/eq-esync-motive.jpg",
+      width: 1257,
+      height: 884,
+      category: { ko: "데이터 통합 동기화 시스템", en: "Hardware Sync & DAQ" },
+      name: { ko: "OptiTrack eSync 2 및 NIDAQ 통합 동기화", en: "OptiTrack eSync 2 & NIDAQ Sync System" },
+      desc: {
+        ko: "광학 카메라 14대, 지면반력기 4대, 16채널 무선 근전도의 샘플링 클럭과 트리거 신호를 밀리초 단위로 완벽하게 동기화하여 동시 기록합니다.",
+        en: "Hardware clock and trigger synchronization hub aligning 14 optical cameras, 4 force plates, and 16-channel EMG to millisecond precision."
+      },
+      specs: [
+        { k: { ko: "동기화 구성", en: "Sync Setup" }, v: { ko: "OptiTrack eSync 2 + National Instruments DAQ (1,000 Hz 아날로그 동기)", en: "OptiTrack eSync 2 + NI-DAQ (1,000 Hz Analog Sync)" } }
+      ],
+      tracks: ["biomechanics", "synergy"]
+    }
+  ],
+
+  /* ========================================================================
+     그룹 3: 운동생리, 체성분 및 근력, 감각 평가 장비 (11종)
+     ======================================================================== */
+  assessmentEquipment: [
+    {
+      id: "metabolic-treadmill",
+      mediaStyle: "photo",
+      src: "assets/eq-cpet-real.jpg",
+      width: 1000,
+      height: 1233,
+      category: { ko: "심폐운동부하, 호흡대사", en: "Cardiopulmonary / CPET" },
+      name: { ko: "호흡가스 분석기 및 운동부하 트레드밀 (Ultima Series)", en: "Metabolic Gas Analyzer & Treadmill (MGC Ultima Series)" },
+      desc: {
+        ko: "MGC Diagnostics Ultima 호흡가스 분석기, 12유도 심전도, 운동부하 트레드밀을 연동해 최대산소섭취량(VO2max), 환기역치 및 심폐 대사 반응을 정밀 측정합니다.",
+        en: "Integrated MGC Ultima metabolic gas analyzer, 12-lead ECG, and stress-test treadmill measuring VO2max, ventilatory threshold, and cardiopulmonary responses."
+      },
+      specs: [
+        { k: { ko: "주요 구성", en: "System" }, v: { ko: "MGC Diagnostics Ultima Series 호흡가스 분석기, 심전도부하기, 트레드밀 연동", en: "MGC Diagnostics Ultima Series CPET, 12-Lead ECG & Stress Treadmill" } }
+      ],
+      tracks: ["digital", "biomechanics"]
+    },
+    {
+      id: "wingate-ergometer",
+      mediaStyle: "schematic",
+      src: "assets/sch-wingate-ergometer.svg",
+      width: 800,
+      height: 600,
+      category: { ko: "무산소성 파워 평가", en: "Anaerobic Power Testing" },
+      name: { ko: "자전거 에르고미터 (Lode Excalibur Sport, 윈게이트)", en: "Cycle Ergometer (Lode Excalibur Sport, Wingate)" },
+      desc: {
+        ko: "정밀 전자부하 제어 자전거 에르고미터로 30초 윈게이트(Wingate) 무산소성 파워 검사, 최대 및 평균 출력, 근피로 지수 측정에 활용합니다.",
+        en: "Precision electronically braked cycle ergometer (Lode Excalibur Sport) for 30-second Wingate anaerobic power and fatigue index testing."
+      },
+      specs: [
+        { k: { ko: "장비 모델", en: "Model" }, v: { ko: "Lode Excalibur Sport 자전거 에르고미터 (윈게이트 무산소성 파워 평가)", en: "Lode Excalibur Sport Cycle Ergometer (Wingate Anaerobic Power)" } }
+      ],
+      tracks: ["biomechanics"]
+    },
+    {
+      id: "inbody-analyzer",
+      mediaStyle: "schematic",
+      src: "assets/sch-inbody.svg",
+      width: 800,
+      height: 600,
+      category: { ko: "체성분, 신체계측", en: "Body Composition" },
+      name: { ko: "체성분 분석기 (InBody, 신장계 연동)", en: "Body Composition Analyzer (InBody & Stadiometer)" },
+      desc: {
+        ko: "다주파수 생체전기임피던스 방식으로 골격근량, 체지방률, 부위별 근육 균형 및 체수분을 정밀 분석해 운동 중재 전후 신체 조성 변화를 평가합니다.",
+        en: "Multi-frequency bioelectrical impedance analyzer quantifying skeletal muscle mass, body fat percentage, segmental lean balance, and hydration."
+      },
+      specs: [
+        { k: { ko: "주요 측정", en: "Metrics" }, v: { ko: "골격근량, 체지방률, 부위별 좌우 근육 균형, 기초대사량 및 신장 측정", en: "Skeletal muscle mass, body fat %, segmental muscle balance & height" } }
+      ],
+      tracks: ["digital", "biomechanics"]
+    },
+    {
+      id: "blood-centrifuge",
+      mediaStyle: "schematic",
+      src: "assets/sch-blood-centrifuge.svg",
+      width: 800,
+      height: 600,
+      category: { ko: "혈액 대사, 생화학 분석", en: "Blood & Centrifuge Analysis" },
+      name: { ko: "혈액 분석기 및 원심분리기", en: "Blood Analyzer & Laboratory Centrifuge" },
+      desc: {
+        ko: "운동 부하 전후 혈액 시료의 원심분리 전처리와 대사, 피로 관련 혈액 지표 분석에 활용하는 운동생리 생화학 분석 장비입니다.",
+        en: "Laboratory centrifuge and blood analysis instrumentation supporting pre/post-exercise metabolic and fatigue biomarker evaluation."
+      },
+      specs: [
+        { k: { ko: "주요 활용", en: "Applications" }, v: { ko: "혈액 검체 원심분리 및 운동 생리, 대사 지표 분석", en: "Blood sample centrifugation and exercise metabolic biomarker assays" } }
+      ],
+      tracks: ["digital"]
+    },
+    {
+      id: "reagent-fridge",
+      mediaStyle: "schematic",
+      src: "assets/sch-reagent-fridge.svg",
+      width: 800,
+      height: 600,
+      category: { ko: "시약, 검체 정온 보관", en: "Reagent & Sample Storage" },
+      name: { ko: "시약 및 검체 전용 냉장 보관장비", en: "Laboratory Reagent & Sample Refrigerator" },
+      desc: {
+        ko: "혈액 분석 시약과 생화학 검체를 정밀 제어 온도에서 안전하게 보관하여 실험 데이터의 재현성과 신뢰도를 유지합니다.",
+        en: "Temperature-controlled laboratory refrigerator ensuring safe storage of assay reagents and biological specimens."
+      },
+      specs: [
+        { k: { ko: "주요 기능", en: "Function" }, v: { ko: "연구용 시약 및 검체 정온 냉장 보관 설비", en: "Precision cold storage for laboratory reagents and samples" } }
+      ],
+      tracks: ["digital"]
+    },
+    {
       id: "microfet2",
       mediaStyle: "cutout",
       src: "assets/eq-microfet2.jpg",
       width: 598,
       height: 359,
-      category: { ko: "디지털 근력계", en: "Digital Dynamometer" },
+      category: { ko: "디지털 휴대용 근력계", en: "Digital HHD" },
       name: { ko: "Hoggan MicroFET2 근력계", en: "Hoggan MicroFET2 Dynamometer" },
       desc: {
-        ko: "관절별 최대 근력을 디지털 수치로 정밀하게 측정하는 휴대용 도수 근력계(Handheld Dynamometer)입니다.",
-        en: "Portable digital handheld dynamometer for precise quantitative joint strength testing."
+        ko: "관절별 최대 등척성 근력을 디지털 수치로 정밀하게 측정하는 임상 표준 휴대용 도수 근력계(Handheld Dynamometer)입니다.",
+        en: "Clinical-standard digital handheld dynamometer for precise quantitative joint isometric strength testing."
       },
       specs: [
         { k: { ko: "장비 모델", en: "Model" }, v: { ko: "Hoggan Scientific MicroFET2 디지털 휴대용 근력계", en: "Hoggan Scientific MicroFET2 Digital Handheld Dynamometer" } }
@@ -1182,16 +1317,16 @@ window.MSLAB_DATA = {
       src: "assets/eq-dynamometer.jpg",
       width: 900,
       height: 603,
-      category: { ko: "밀기/당기기 동력계", en: "Push-Pull Dynamometer" },
-      name: { ko: "Baseline Push-Pull 동력계", en: "Baseline Push-Pull Dynamometer" },
+      category: { ko: "밀기, 당기기, 압통 겸용 동력계", en: "Push-Pull & PPT Gauge" },
+      name: { ko: "Baseline Push-Pull 다기능 동력계", en: "Baseline Push-Pull & PPT Dynamometer" },
       desc: {
-        ko: "밀기와 당기기 근력, 작업 현장의 인체공학적 힘 부하를 간편하게 측정하는 기계식 동력계입니다.",
-        en: "Mechanical push-pull force gauge used for muscle strength and ergonomic load assessments."
+        ko: "다양한 어댑터를 교체해 밀기(Push), 당기기(Pull) 근력, 압통역치(PPT) 및 산업 현장의 인체공학적 힘 부하를 다목적으로 측정하는 동력계입니다.",
+        en: "Multi-attachment force gauge measuring push strength, pull force, pressure pain threshold (PPT), and ergonomic workplace loads."
       },
       specs: [
-        { k: { ko: "장비 모델", en: "Model" }, v: { ko: "Baseline Push-Pull Force Gauge 동력계", en: "Baseline Push-Pull Force Gauge Dynamometer" } }
+        { k: { ko: "장비 구성", en: "Configuration" }, v: { ko: "Baseline Push-Pull Force Gauge (밀기 패드, 당기기 후크, 압통 팁 세트)", en: "Baseline Push-Pull Force Gauge with push pads, pull hooks & PPT tip" } }
       ],
-      tracks: ["biomechanics"]
+      tracks: ["biomechanics", "tini"]
     },
     {
       id: "vonfrey",
@@ -1199,16 +1334,191 @@ window.MSLAB_DATA = {
       src: "assets/eq-vonfrey.jpg",
       width: 800,
       height: 410,
-      category: { ko: "감각 역치 평가 (20종)", en: "Sensory Threshold (20-Piece)" },
+      category: { ko: "피부 감각 역치 (20종)", en: "Sensory Threshold (20-Piece)" },
       name: { ko: "Aesthesio Von Frey 필라멘트", en: "Aesthesio Von Frey Filaments" },
       desc: {
-        ko: "20단계 규격 압력 필라멘트로 피부 촉각 역치와 전기자극 전후 말초 감각 민감도를 정량 평가합니다.",
+        ko: "20단계 규격 압력 필라멘트로 피부 촉각 역치와 전기자극 전후 말초 감각 민감도 변화를 정량 평가합니다.",
         en: "20-piece calibrated monofilament set for cutaneous tactile threshold assessment."
       },
       specs: [
         { k: { ko: "장비 구성", en: "Configuration" }, v: { ko: "Aesthesio Precision Tactile Sensory Evaluator (20종 풀세트)", en: "Aesthesio 20-Piece Tactile Sensory Kit" } }
       ],
       tracks: ["tini"]
+    },
+    {
+      id: "algometer-ppt",
+      mediaStyle: "schematic",
+      src: "assets/sch-algometer-ppt.svg",
+      width: 800,
+      height: 600,
+      category: { ko: "압통역치(PPT) 정량 평가", en: "Pressure Pain Threshold" },
+      name: { ko: "압통역치 측정기 (FPK 20 Pressure Algometer)", en: "Pressure Algometer (FPK 20 PPT Evaluator)" },
+      desc: {
+        ko: "1 cm² 표준 압력 탐촉자로 근막통증 유발점과 말초 부위의 압통 역치(PPT)를 정량 측정하며, TINI 전기자극 진통 효과 검증 연구에 핵심 활용합니다.",
+        en: "Calibrated 1 cm² pressure algometer quantifying pressure pain threshold (PPT) in myofascial trigger-point and TINI hypoalgesia studies."
+      },
+      specs: [
+        { k: { ko: "검증 활용", en: "Research Use" }, v: { ko: "FPK 20 Pressure Algometer (Scientific Reports 2023 등 임상 검증 활용)", en: "FPK 20 Pressure Algometer (Validated in Scientific Reports 2023)" } }
+      ],
+      tracks: ["tini"]
+    },
+    {
+      id: "handgrip-digital",
+      mediaStyle: "schematic",
+      src: "assets/sch-handgrip-digital.svg",
+      width: 800,
+      height: 600,
+      category: { ko: "상지, 전신 근력 지표", en: "Grip Strength Assessment" },
+      name: { ko: "전자 악력계 (Digital Handgrip Dynamometer)", en: "Digital Handgrip Dynamometer" },
+      desc: {
+        ko: "디지털 로드셀 방식으로 좌우 손아귀 최대 악력과 대칭성을 0.1 kg 단위로 정밀 측정하며, 노인 근감소증 선별과 선수 기초체력 평가에 활용합니다.",
+        en: "Digital load-cell handgrip dynamometer measuring bilateral peak grip force to 0.1 kg precision for sarcopenia screening and athletic assessment."
+      },
+      specs: [
+        { k: { ko: "주요 활용", en: "Applications" }, v: { ko: "좌우 최대 악력 측정, 근감소증 및 상지 재활 경과 평가", en: "Bilateral peak grip strength, sarcopenia & upper-limb rehab tracking" } }
+      ],
+      tracks: ["biomechanics", "digital"]
+    },
+    {
+      id: "back-dynamometer",
+      mediaStyle: "schematic",
+      src: "assets/sch-back-dynamometer.svg",
+      width: 800,
+      height: 600,
+      category: { ko: "체간, 하지 신전 근력", en: "Back-Leg Dynamometry" },
+      name: { ko: "배근력 측정장비 (Back-Leg Dynamometer)", en: "Back-Leg Strength Dynamometer" },
+      desc: {
+        ko: "기립 자세에서 당기는 힘을 통해 허리, 등 및 하지 전체의 신전 근력(배근력)을 측정하여 체간 안정성과 기초 근력 수준을 정량 평가합니다.",
+        en: "Standing pull-up dynamometer evaluating isometric trunk, back, and lower-limb extension strength for core stability and baseline fitness."
+      },
+      specs: [
+        { k: { ko: "주요 활용", en: "Applications" }, v: { ko: "체간 및 전신 신전 근력(배근력) 측정, 선수 및 일반인 기초 체력 평가", en: "Isometric back/leg extension force and athletic baseline profiling" } }
+      ],
+      tracks: ["biomechanics"]
+    }
+  ],
+
+  /* ========================================================================
+     그룹 4: 연구 및 전공 실습 공간 (5실 — 대표 1실 전폭 + 2x2 실습실 실사진)
+     ======================================================================== */
+  environments: [
+    {
+      id: "space-biomech-lab",
+      featured: true,
+      src: "assets/photo-lab-3d-render.jpg",
+      width: 1200,
+      height: 675,
+      fit: "cover",
+      category: { ko: "대표 전용 연구 공간", en: "Flagship Biomechanics Lab" },
+      name: {
+        ko: "1. 생체역학 분석 실험실 (3D 동작, 근전도, 자세교란 통합 계측)",
+        en: "1. Biomechanics Analysis Lab (3D Motion, EMG & Perturbation)"
+      },
+      desc: {
+        ko: "14대 OptiTrack 광학 카메라, 바닥 매립형 지면반력기 4대, 16채널 무선 근전도, 천장 안전 하네스 및 자세교란 플랫폼이 통합 구축된 연구 및 동작분석 실습 공간입니다.",
+        en: "Flagship facility housing 14 OptiTrack cameras, 4 force plates, 16-channel wireless EMG, an overhead safety harness, and motorized perturbation platform."
+      },
+      specs: [
+        { k: { ko: "주요 활용", en: "Usage" }, v: { ko: "국가 R&D 생체역학 계측, 대학원 연구, 4학년 동작분석(AI활용) 전공 실습", en: "National R&D testing, graduate research, and undergraduate motion analysis labs" } }
+      ],
+      tracks: ["synergy", "biomechanics"]
+    },
+    {
+      id: "space-sling-rehab",
+      src: "assets/space-sling-real.jpg",
+      width: 880,
+      height: 660,
+      fit: "cover",
+      category: { ko: "임상, 스포츠재활 실습 공간", en: "Clinical Rehab Simulation Lab" },
+      name: {
+        ko: "2. 스포츠재활센터 시뮬레이션 실습실 (슬링, 운동치료)",
+        en: "2. Sports Rehabilitation Center Simulation Lab (Sling & Therapy)"
+      },
+      desc: {
+        ko: "천장 현수 슬링(Sling) 시스템과 다수의 운동치료 베드를 갖춘 실제 스포츠재활센터 규모 시뮬레이션 공간으로, 코어 안정화, 도수 및 운동치료를 실습, 연구합니다.",
+        en: "Full-scale simulated sports rehabilitation center with overhead sling systems and treatment plinths for core stabilization and therapeutic exercise."
+      },
+      specs: [
+        { k: { ko: "주요 설비", en: "Facilities" }, v: { ko: "천장 현수 슬링(Sling) 시스템, 다인용 운동치료 베드, 해부학 모형 및 재활 소도구", en: "Overhead sling suspension systems, therapeutic plinths & rehab equipment" } }
+      ],
+      tracks: ["synergy", "tini"]
+    },
+    {
+      id: "space-weight-pt",
+      src: "assets/space-weight-real.jpg",
+      width: 880,
+      height: 660,
+      fit: "cover",
+      category: { ko: "웨이트, 트레이닝 실습 공간", en: "PT & Weight Training Lab" },
+      name: {
+        ko: "3. 퍼스널트레이닝센터 시뮬레이션 실습실 (웨이트 트레이닝)",
+        en: "3. Personal Training Center Simulation Lab (Weight Training)"
+      },
+      desc: {
+        ko: "파워랙, 프리웨이트, 저항성 트레이닝 기구와 트레드밀을 갖춘 퍼스널트레이닝 시뮬레이션 실습실로, 스쿼트 등 웨이트 동작 분석 및 근력 트레이닝을 연구합니다.",
+        en: "Simulated PT studio outfitted with power racks, free weights, and treadmills for resistance exercise mechanics and training research."
+      },
+      specs: [
+        { k: { ko: "주요 설비", en: "Facilities" }, v: { ko: "파워랙, 프리웨이트, 저항성 머신, 트레드밀 및 트레이닝 실기 장비", en: "Power racks, free weights, resistance machines & treadmills" } }
+      ],
+      tracks: ["biomechanics", "synergy"]
+    },
+    {
+      id: "space-golf",
+      src: "assets/space-golf-real.jpg",
+      width: 880,
+      height: 660,
+      fit: "cover",
+      category: { ko: "종목 특화 실기, 분석 공간", en: "Screen Golf Practice Lab" },
+      name: {
+        ko: "4. 골프 실습실 (스크린골프 스윙 분석)",
+        en: "4. Golf Practice Lab (Screen Golf & Swing Analysis)"
+      },
+      desc: {
+        ko: "실내 스크린골프 시뮬레이터(GTR)를 갖춘 전용 골프 실습실로, 골프 스윙과 퍼팅의 생체역학적 분석 및 골프 상해 예방, 맞춤형 운동 지도를 연구합니다.",
+        en: "Dedicated indoor screen golf simulator bay (GTR) supporting biomechanical swing/putting evaluation and golf injury-prevention studies."
+      },
+      specs: [
+        { k: { ko: "주요 설비", en: "Facilities" }, v: { ko: "GTR 스크린골프 시뮬레이터 타석, 스윙 궤적 및 임팩트 분석 환경", en: "GTR screen golf simulator bay with swing & impact tracking" } }
+      ],
+      tracks: ["biomechanics"]
+    },
+    {
+      id: "space-physiology",
+      src: "assets/space-physio-real.jpg",
+      width: 880,
+      height: 660,
+      fit: "cover",
+      category: { ko: "운동생리, 심폐부하 측정 공간", en: "Exercise Physiology Lab" },
+      name: {
+        ko: "5. 운동생리 실습실 (호흡가스, 트레드밀, 에르고미터, 인바디)",
+        en: "5. Exercise Physiology Lab (CPET, Treadmill, Ergometer & InBody)"
+      },
+      desc: {
+        ko: "MGC Ultima 호흡가스 분석기 연동 트레드밀, Lode Excalibur Sport 자전거 에르고미터, InBody 체성분 분석기, 혈액 및 원심분리 설비를 활용해 심폐기능과 운동 대사를 평가합니다.",
+        en: "Houses the MGC Ultima metabolic analyzer, stress treadmill, Lode Excalibur Sport ergometer, InBody, and blood/centrifuge systems for physiological assessment."
+      },
+      specs: [
+        { k: { ko: "주요 설비", en: "Facilities" }, v: { ko: "호흡가스 분석기, 연동 트레드밀, Lode 자전거 에르고미터, InBody, 혈액 분석 및 원심분리기", en: "Metabolic cart, treadmill, Lode ergometer, InBody & blood/centrifuge systems" } }
+      ],
+      tracks: ["digital", "biomechanics"]
+    }
+  ],
+
+  auxiliaryTools: [
+    {
+      label: { ko: "재활, 균형 및 근막이완 소도구", en: "Rehab, Balance & Mobility Tools" },
+      items: {
+        ko: "보수볼(BOSU), 토구(TOGU) 밸런스 패드, 폼롤러, 굿볼(Goodball), 저항성 탄력밴드(세라밴드), 짐볼, 밸런스 보드 등",
+        en: "BOSU balance trainers, TOGU balance pads, foam rollers, Goodball myofascial tools, resistance bands, stability balls, and balance boards"
+      }
+    },
+    {
+      label: { ko: "트레이닝 및 현장 실기 기자재", en: "Strength & Field Practical Equipment" },
+      items: {
+        ko: "파워랙 및 프리웨이트(바벨, 덤벨), 케틀벨, 메디신볼, 천장 현수 슬링(Sling) 소도구, 도수 및 스포츠 테이핑 실습 기자재 등",
+        en: "Power racks, free weights (barbells & dumbbells), kettlebells, medicine balls, overhead sling accessories, and manual/sports taping kits"
+      }
     }
   ],
 

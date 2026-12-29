@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#d1d5db"/>
+  <!-- High-visibility full-bleed deep charcoal top banner -->
+  <rect x="0" y="0" width="800" height="88" fill="#1f2937"/>
+  <rect x="0" y="84" width="800" height="4" fill="#9ca3af"/>
+  <text x="400" y="55" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="32" font-weight="900" letter-spacing="0.01em">임시 예시 이미지 (실물 사진 준비 중)</text>
+  <!-- Bold dashed grey inner schematic frame -->
+  <rect x="14" y="102" width="772" height="422" fill="#e5e7eb" stroke="#4b5563" stroke-width="3.5" stroke-dasharray="14 8"/>
+  <!-- Subtle diagonal watermark -->
+  <text x="400" y="340" text-anchor="middle" fill="#111827" opacity="0.065" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="88" font-weight="900" transform="rotate(-16 400 325)">임시 예시</text>
+  <!-- Inner schematic diagram -->
+  <g transform="translate(0, 18)">
+  
+  <g stroke="#111827" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="95" y1="450" x2="480" y2="450" stroke-width="6"/>
+    <circle cx="215" cy="348" r="74" fill="#d1d5db"/>
+    <circle cx="215" cy="348" r="24" fill="#ffffff"/>
+    <path d="M215 348 L380 385 L426 245 L260 234 Z"/>
+    <line x1="215" y1="348" x2="173" y2="450"/>
+    <line x1="380" y1="385" x2="450" y2="450"/>
+    <line x1="426" y1="245" x2="438" y2="200"/>
+    <path d="M402 200 L476 200" stroke-width="7"/>
+    <path d="M260 234 L247 168 L302 156"/>
+    <circle cx="380" cy="385" r="22" fill="#ffffff"/>
+    <line x1="380" y1="385" x2="420" y2="415" stroke-width="5"/>
+  </g>
+  <rect x="498" y="156" width="260" height="248" fill="#ffffff" stroke="#4b5563" stroke-width="2.5"/>
+  <text x="518" y="196" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="19" font-weight="800">30초 윈게이트 파워</text>
+  <path d="M518 324 L544 234 L578 244 L624 274 L676 298 L732 316" fill="none" stroke="#1f2937" stroke-width="4.5"/>
+  <text x="518" y="368" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="16" font-weight="700">최대 파워, 평균 파워, 피로지수</text>
+        
+  </g>
+  <!-- Dark neutral grey bottom title strip -->
+  <rect x="0" y="536" width="800" height="64" fill="#374151"/>
+  <text x="400" y="576" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="22" font-weight="700">자전거 에르고미터 (Lode Excalibur Sport, 윈게이트)</text>
+</svg>

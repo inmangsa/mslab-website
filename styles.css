@@ -3400,6 +3400,10 @@ html[lang="en"] .hero__title {
   gap: 12px;
   margin: 14px 0 12px;
 }
+.track-gallery--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
 .track-gallery__item {
   margin: 0;
   display: flex;
@@ -3706,5 +3710,150 @@ html[lang="en"] .hero__title {
   }
   .research-card-v7__head {
     flex-direction: column;
+  }
+}
+
+
+/* ==========================================================================
+   v7.1 추가 스타일 (소프트웨어/도식 카드 및 실습공간 커버)
+   ========================================================================== */
+.equip-card__media--contain {
+  background: #ffffff;
+  padding: 10px;
+}
+.equip-card__media--contain img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.equip-card__media--schematic {
+  background: #d1d5db;
+  padding: 0;
+}
+.equip-card__media--schematic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.env-card__media--cover {
+  padding: 0;
+  background: #f4f5f7;
+}
+.env-card__media--cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   v7.3 그리드 여백 및 단독 카드 보더 개선 (8개 항목에도 빈 회색 칸 없음)
+   ========================================================================== */
+.equip-grid {
+  background: transparent;
+  border: 0;
+  gap: 14px;
+}
+.equip-card {
+  border: 1px solid var(--line);
+}
+.equip-card:hover {
+  border-color: var(--navy-900);
+}
+
+/* ==========================================================================
+   v7.4 현임/전임 구분 배지, 대표 실험실 전폭 카드, 소도구 요약 바
+   ========================================================================== */
+.pi-badge {
+  display: inline-block;
+  min-width: 44px;
+  text-align: center;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: 2px;
+}
+.pi-badge--current {
+  background: #0c2d57;
+  color: #ffffff;
+  border: 1px solid #0c2d57;
+}
+.pi-badge--former {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+.env-card--featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: stretch;
+}
+.env-card--featured .env-card__media {
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+  aspect-ratio: 16 / 9;
+  height: 100%;
+}
+.env-card--featured .env-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 24px;
+}
+.env-card--featured .env-card__name {
+  font-size: 1.04rem;
+}
+.aux-tools {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  padding: 14px 18px;
+}
+.aux-tools__title {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0c2d57;
+}
+.aux-tools__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.aux-tools__row {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+}
+.aux-tools__row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.aux-tools__label {
+  font-weight: 600;
+  color: #1e293b;
+}
+.aux-tools__items {
+  color: #475569;
+}
+@media (max-width: 760px) {
+  .track-gallery--4 {
+    grid-template-columns: 1fr;
+  }
+  .env-card--featured {
+    grid-template-columns: 1fr;
+  }
+  .env-card--featured .env-card__media {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .aux-tools__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 }

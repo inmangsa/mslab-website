@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#d1d5db"/>
+  <!-- High-visibility full-bleed deep charcoal top banner -->
+  <rect x="0" y="0" width="800" height="88" fill="#1f2937"/>
+  <rect x="0" y="84" width="800" height="4" fill="#9ca3af"/>
+  <text x="400" y="55" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="32" font-weight="900" letter-spacing="0.01em">임시 예시 이미지 (실물 사진 준비 중)</text>
+  <!-- Bold dashed grey inner schematic frame -->
+  <rect x="14" y="102" width="772" height="422" fill="#e5e7eb" stroke="#4b5563" stroke-width="3.5" stroke-dasharray="14 8"/>
+  <!-- Subtle diagonal watermark -->
+  <text x="400" y="340" text-anchor="middle" fill="#111827" opacity="0.065" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="88" font-weight="900" transform="rotate(-16 400 325)">임시 예시</text>
+  <!-- Inner schematic diagram -->
+  <g transform="translate(0, 18)">
+  
+  <g stroke="#111827" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="95" y1="450" x2="480" y2="450" stroke-width="6"/>
+    <circle cx="215" cy="348" r="72" fill="#d1d5db"/>
+    <circle cx="215" cy="348" r="28" fill="#ffffff" stroke="#1f2937" stroke-width="3.5"/>
+    <path d="M219 330 L206 349 L217 349 L211 365 L226 345 L215 345 Z" fill="#1f2937" stroke="none"/>
+    <path d="M215 348 L380 385 L425 245 L260 234 Z"/>
+    <line x1="215" y1="348" x2="173" y2="450"/>
+    <line x1="380" y1="385" x2="448" y2="450"/>
+    <line x1="425" y1="245" x2="438" y2="202"/>
+    <path d="M402 202 L474 202" stroke-width="7"/>
+    <path d="M260 234 L245 174 L296 162"/>
+    <rect x="268" y="116" width="52" height="82" rx="7" fill="#ffffff" stroke="#1f2937" stroke-width="3.5"/>
+    <path d="M296 138 L286 158 L294 158 L290 174 L303 154 L295 154 Z" fill="#111827" stroke="none"/>
+    <path d="M215 276 C198 212, 220 157, 266 157" stroke="#374151" stroke-width="3.5" stroke-dasharray="7 5"/>
+  </g>
+  <rect x="498" y="150" width="260" height="260" fill="#ffffff" stroke="#4b5563" stroke-width="2.5"/>
+  <text x="518" y="190" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="19" font-weight="800">핵심 특허 기능</text>
+  <line x1="518" y1="206" x2="738" y2="206" stroke="#9ca3af" stroke-width="2"/>
+  <text x="518" y="246" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="17" font-weight="700">• 페달링 회전 전력 발전</text>
+  <text x="518" y="284" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="17" font-weight="700">• 스마트폰 직접 충전</text>
+  <text x="518" y="322" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="17" font-weight="700">• 기계적 저항 정밀 조절</text>
+  <text x="518" y="374" fill="#374151" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="16" font-weight="800">실물 촬영 후 사진 교체</text>
+        
+  </g>
+  <!-- Dark neutral grey bottom title strip -->
+  <rect x="0" y="536" width="800" height="64" fill="#374151"/>
+  <text x="400" y="576" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="22" font-weight="700">발전 보조 충전 운동기기 (특허 등록 제 10-2757993 호)</text>
+</svg>

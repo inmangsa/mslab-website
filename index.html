@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=7.0">
+  <link rel="stylesheet" href="styles.css?v=7.7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -179,10 +179,10 @@
           </a>
           <a class="ledger-cell" href="#equipment">
             <span class="ledger-cell__val">
-              <span class="ledger-cell__num" id="stat-equip-num">15</span>
+              <span class="ledger-cell__num" id="stat-equip-num">27</span>
               <span class="ledger-cell__unit" data-ko="종" data-en="Systems">종</span>
             </span>
-            <span class="ledger-cell__label" data-ko="자체개발 기술 6종 및 주요 계측장비 9종" data-en="6 In-House Technologies & 9 Core Lab Systems">자체개발 기술 6종 및 주요 계측장비 9종</span>
+            <span class="ledger-cell__label" id="stat-equip-label" data-ko="자체개발 7종, 계측장비 및 S/W 20종, 실습공간 5실" data-en="7 In-House Tech, 20 Systems & S/W, 5 Practice Labs">자체개발 7종, 계측장비 및 S/W 20종, 실습공간 5실</span>
           </a>
         </div>
 
@@ -300,22 +300,30 @@
       </div>
     </section>
 
-    <!-- 04 보유 장비 및 자체개발 기술 -->
+    <!-- 04 보유 장비, 분석 소프트웨어 및 실습 공간 -->
     <section class="editorial-section" id="equipment">
       <div class="container editorial-grid">
         <aside class="section-rail">
-          <h2 class="rail-title" data-ko="보유 장비 및 개발 기술" data-en="Facilities & Tech">보유 장비 및 개발 기술</h2>
-          <p class="rail-sub" data-ko="연구실이 직접 개발한 3D 인체 모델링, AI 앱, 특허 재활기기부터 연구실과 학과가 보유한 정밀 동작분석, 근전도, 지면반력 계측 장비까지 한눈에 소개합니다." data-en="From in-house 3D human modeling, AI apps, and patented rehab hardware to 3D motion capture, dual wireless EMG, and 4 force plates.">연구실이 직접 개발한 3D 인체 모델링, AI 앱, 특허 재활기기부터 연구실과 학과가 보유한 정밀 동작분석, 근전도, 지면반력 계측 장비까지 한눈에 소개합니다.</p>
+          <h2 class="rail-title" data-ko="보유 장비 및 실습 환경" data-en="Facilities & Tech">보유 장비 및 실습 환경</h2>
+          <p class="rail-sub" data-ko="자체개발 3D 모델링과 특허 재활기기, 3차원 동작분석 및 생체역학 소프트웨어(Motive, Visual3D), 운동생리 및 근력 평가 장비, 전공 실습 공간까지 통합 인프라를 운영합니다." data-en="Comprehensive infrastructure spanning in-house patented tech, 3D motion capture & biomechanics software (Motive, Visual3D), physiology & strength testing, and specialized practice labs.">자체개발 3D 모델링과 특허 재활기기, 3차원 동작분석 및 생체역학 소프트웨어(Motive, Visual3D), 운동생리 및 근력 평가 장비, 전공 실습 공간까지 통합 인프라를 운영합니다.</p>
         </aside>
         <div class="section-body">
-          <h3 class="sub-label" data-ko="연구실 자체개발 기술 및 특허 시제품 (6종)" data-en="In-House Technologies & Patented Prototypes (6)">연구실 자체개발 기술 및 특허 시제품 (6종)</h3>
+          <h3 class="sub-label" data-ko="자체개발 기술 및 특허 시제품 (7종)" data-en="In-House Technologies & Patented Prototypes (7)">자체개발 기술 및 특허 시제품 (7종)</h3>
           <div class="equip-grid" id="dev-grid"></div>
 
-          <h3 class="sub-label equip-subhead" data-ko="통합 계측 및 생체역학 분석 환경" data-en="Integrated Measurement & Analysis Environment">통합 계측 및 생체역학 분석 환경</h3>
+          <h3 class="sub-label equip-subhead" data-ko="생체역학 계측장비 및 분석 소프트웨어 (9종)" data-en="Biomechanics Instrumentation & Analysis Software (9)">생체역학 계측장비 및 분석 소프트웨어 (9종)</h3>
+          <div class="equip-grid" id="equip-grid"></div>
+
+          <h3 class="sub-label equip-subhead" data-ko="운동생리, 체성분 및 근력, 감각 평가 장비 (11종)" data-en="Exercise Physiology, Body Composition & Strength Assessment (11)">운동생리, 체성분 및 근력, 감각 평가 장비 (11종)</h3>
+          <div class="equip-grid" id="assess-grid"></div>
+
+          <h3 class="sub-label equip-subhead" data-ko="연구 및 전공 실습 공간 (5실)" data-en="Research & Specialized Practice Facilities (5 Spaces)">연구 및 전공 실습 공간 (5실)</h3>
           <div class="env-grid" id="env-grid"></div>
 
-          <h3 class="sub-label equip-subhead" data-ko="연구실 및 학과 보유 계측장비 (9종)" data-en="Lab & Department Instrumentation (9 Systems)">연구실 및 학과 보유 계측장비 (9종)</h3>
-          <div class="equip-grid" id="equip-grid"></div>
+          <div class="aux-tools" id="aux-tools-wrap">
+            <h4 class="aux-tools__title" data-ko="기타 보유 재활 소도구 및 트레이닝 기자재" data-en="Additional Rehab Accessories & Training Gear">기타 보유 재활 소도구 및 트레이닝 기자재</h4>
+            <div class="aux-tools__list" id="aux-tools-mount"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -482,7 +490,7 @@
   <!-- 알림 토스트 -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script defer src="data.js?v=7.0"></script>
-  <script defer src="app.js?v=7.0"></script>
+  <script defer src="data.js?v=7.7"></script>
+  <script defer src="app.js?v=7.7"></script>
 </body>
 </html>

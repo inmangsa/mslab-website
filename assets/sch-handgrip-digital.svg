@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#d1d5db"/>
+  <!-- High-visibility full-bleed deep charcoal top banner -->
+  <rect x="0" y="0" width="800" height="88" fill="#1f2937"/>
+  <rect x="0" y="84" width="800" height="4" fill="#9ca3af"/>
+  <text x="400" y="55" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="32" font-weight="900" letter-spacing="0.01em">임시 예시 이미지 (실물 사진 준비 중)</text>
+  <!-- Bold dashed grey inner schematic frame -->
+  <rect x="14" y="102" width="772" height="422" fill="#e5e7eb" stroke="#4b5563" stroke-width="3.5" stroke-dasharray="14 8"/>
+  <!-- Subtle diagonal watermark -->
+  <text x="400" y="340" text-anchor="middle" fill="#111827" opacity="0.065" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="88" font-weight="900" transform="rotate(-16 400 325)">임시 예시</text>
+  <!-- Inner schematic diagram -->
+  <g transform="translate(0, 18)">
+  
+  <g stroke="#111827" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="176" y="148" width="164" height="94" rx="14" fill="#ffffff"/>
+    <rect x="196" y="166" width="124" height="48" rx="4" fill="#e5e7eb" stroke="#374151" stroke-width="2.5"/>
+    <text x="258" y="200" text-anchor="middle" fill="#111827" stroke="none" font-family="IBM Plex Sans, sans-serif" font-size="25" font-weight="800">48.6 kg</text>
+    <path d="M206 242 L192 436 C192 454, 214 466, 234 466 L282 466 C302 466, 324 454, 324 436 L310 242" fill="#ffffff"/>
+    <rect x="238" y="276" width="40" height="144" rx="14" fill="#1f2937"/>
+    <path d="M164 348 L212 348 M198 336 L212 348 L198 360" stroke="#1f2937" stroke-width="4"/>
+    <path d="M352 348 L304 348 M318 336 L304 348 L318 360" stroke="#1f2937" stroke-width="4"/>
+  </g>
+  <rect x="406" y="152" width="354" height="258" fill="#ffffff" stroke="#4b5563" stroke-width="2.5"/>
+  <text x="426" y="192" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="19" font-weight="800">디지털 악력 정밀 측정</text>
+  <line x1="426" y1="208" x2="738" y2="208" stroke="#9ca3af" stroke-width="2"/>
+  <text x="426" y="248" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="17" font-weight="700">• 0.1 kg 단위 디지털 로드셀</text>
+  <text x="426" y="286" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="17" font-weight="700">• 좌우 최대 악력, 대칭성 비교</text>
+  <text x="426" y="324" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="17" font-weight="700">• 근감소증 및 상지 재활 평가</text>
+  <text x="426" y="372" fill="#374151" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="16" font-weight="800">기초 체력 및 임상 근력 평가</text>
+        
+  </g>
+  <!-- Dark neutral grey bottom title strip -->
+  <rect x="0" y="536" width="800" height="64" fill="#374151"/>
+  <text x="400" y="576" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="22" font-weight="700">전자 악력계 (Digital Handgrip Dynamometer)</text>
+</svg>

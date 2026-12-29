@@ -226,14 +226,18 @@
         tracks: e.tracks || []
       });
     });
-    (D.equipment || []).forEach(function (eq) {
+    (D.equipment || []).concat(D.assessmentEquipment || []).forEach(function (eq) {
+      var fitMode = "cover";
+      if (eq.mediaStyle === "cutout") fitMode = "cutout";
+      else if (eq.mediaStyle === "photo-dark") fitMode = "contain-dark";
+      else if (eq.mediaStyle === "photo-contain" || eq.mediaStyle === "schematic") fitMode = "contain";
       pushUnique({
         id: eq.id,
         kind: "equipment",
         src: eq.src,
         width: eq.width,
         height: eq.height,
-        fit: eq.mediaStyle === "cutout" ? "cutout" : "cover",
+        fit: fitMode,
         category: eq.category,
         name: eq.name,
         desc: eq.desc,
@@ -486,7 +490,8 @@
     var ongoingCount = D.grants.filter(function (g) { return g.status === "ongoing"; }).length;
     var completedCount = grantCount - ongoingCount;
     var devCount = (D.selfDeveloped || []).length;
-    var eqCount = (D.equipment || []).length;
+    var eqCount = (D.equipment || []).length + (D.assessmentEquipment || []).length;
+    var spaceCount = (D.environments || []).length;
 
     var elMslab = byId("count-mslab");
     var elPrior = byId("count-prior");
@@ -520,6 +525,12 @@
         : ("Patents (" + regCount + " Registered, " + filedCount + " Filed)");
     }
     if (sEquip) sEquip.textContent = String(devCount + eqCount);
+    var sEquipLbl = byId("stat-equip-label");
+    if (sEquipLbl) {
+      sEquipLbl.textContent = state.lang === "ko"
+        ? ("자체개발 " + devCount + "종, 계측장비 및 S/W " + eqCount + "종, 실습공간 " + spaceCount + "실")
+        : (devCount + " In-House Tech, " + eqCount + " Systems & S/W, " + spaceCount + " Practice Labs");
+    }
 
     var linkPubs = byId("hero-link-pubs");
     var linkProj = byId("hero-link-projects");
@@ -610,7 +621,7 @@
           "</div>" +
           '<p class="research-card-v7__question">' + esc(L(tr.easyQuestion)) + "</p>" +
           '<p class="research-row__desc">' + esc(L(tr.desc)) + "</p>" +
-          '<div class="track-gallery">' + galleryHtml + "</div>" +
+          '<div class="track-gallery' + ((tr.gallery && tr.gallery.length === 4) ? " track-gallery--4" : "") + '">' + galleryHtml + "</div>" +
           '<div class="research-row__foot">' +
             '<span class="inline-tags">' + tagsLine + "</span>" +
           "</div>" +
@@ -726,9 +737,16 @@
     return (
       '<ul class="pi-timeline">' +
       items.map(function (item) {
+        var pText = L(item.period);
+        var pHtml = '<span class="pi-timeline__period">' + esc(pText) + "</span>";
+        if (pText === "현임" || pText === "Current") {
+          pHtml = '<span class="pi-timeline__period"><span class="pi-badge pi-badge--current">' + esc(pText) + "</span></span>";
+        } else if (pText === "전임" || pText === "Former") {
+          pHtml = '<span class="pi-timeline__period"><span class="pi-badge pi-badge--former">' + esc(pText) + "</span></span>";
+        }
         return (
           "<li>" +
-            '<span class="pi-timeline__period">' + esc(L(item.period)) + "</span>" +
+            pHtml +
             '<span class="pi-timeline__text">' + esc(L(item.text)) + "</span>" +
           "</li>"
         );
@@ -918,6 +936,8 @@
     var mediaClass = "equip-card__media--photo";
     if (eq.mediaStyle === "cutout") mediaClass = "equip-card__media--cutout";
     else if (eq.mediaStyle === "photo-dark") mediaClass = "equip-card__media--dark";
+    else if (eq.mediaStyle === "photo-contain") mediaClass = "equip-card__media--contain";
+    else if (eq.mediaStyle === "schematic") mediaClass = "equip-card__media--schematic";
     return (
       '<button type="button" class="equip-card" data-media-id="' + esc(eq.id) + '">' +
         '<div class="equip-card__media ' + mediaClass + '">' +
@@ -945,11 +965,12 @@
         if (env.fit === "contain-dark") mediaMod = " env-card__media--dark";
         else if (env.fit === "contain") mediaMod = " env-card__media--contain";
         return (
-          '<button type="button" class="env-card" data-media-id="' + esc(env.id) + '">' +
-            '<div class="env-card__media' + mediaMod + '">' +
+          '<button type="button" class="env-card' + (env.featured ? " env-card--featured" : "") + '" data-media-id="' + esc(env.id) + '">' +
+            '<div class="env-card__media' + mediaMod + (env.fit === "cover" ? " env-card__media--cover" : "") + '">' +
               '<img src="' + esc(env.src) + '" alt="' + esc(L(env.name)) + '" width="' + env.width + '" height="' + env.height + '" loading="lazy" decoding="async">' +
             "</div>" +
             '<div class="env-card__body">' +
+              '<span class="equip-card__cat">' + esc(L(env.category)) + "</span>" +
               '<h4 class="env-card__name">' + esc(L(env.name)) + "</h4>" +
               '<p class="env-card__desc">' + esc(L(env.desc)) + "</p>" +
             "</div>" +
@@ -961,6 +982,23 @@
     var eqGrid = byId("equip-grid");
     if (eqGrid) {
       eqGrid.innerHTML = D.equipment.map(renderEquipCardHtml).join("");
+    }
+
+    var assessGrid = byId("assess-grid");
+    if (assessGrid && D.assessmentEquipment) {
+      assessGrid.innerHTML = D.assessmentEquipment.map(renderEquipCardHtml).join("");
+    }
+
+    var auxMount = byId("aux-tools-mount");
+    if (auxMount && D.auxiliaryTools) {
+      auxMount.innerHTML = D.auxiliaryTools.map(function (row) {
+        return (
+          '<div class="aux-tools__row">' +
+            '<span class="aux-tools__label">' + esc(L(row.label)) + "</span>" +
+            '<span class="aux-tools__items">' + esc(L(row.items)) + "</span>" +
+          "</div>"
+        );
+      }).join("");
     }
   }
 

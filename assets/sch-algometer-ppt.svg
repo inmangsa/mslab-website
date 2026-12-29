@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#d1d5db"/>
+  <!-- High-visibility full-bleed deep charcoal top banner -->
+  <rect x="0" y="0" width="800" height="88" fill="#1f2937"/>
+  <rect x="0" y="84" width="800" height="4" fill="#9ca3af"/>
+  <text x="400" y="55" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="32" font-weight="900" letter-spacing="0.01em">임시 예시 이미지 (실물 사진 준비 중)</text>
+  <!-- Bold dashed grey inner schematic frame -->
+  <rect x="14" y="102" width="772" height="422" fill="#e5e7eb" stroke="#4b5563" stroke-width="3.5" stroke-dasharray="14 8"/>
+  <!-- Subtle diagonal watermark -->
+  <text x="400" y="340" text-anchor="middle" fill="#111827" opacity="0.065" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="88" font-weight="900" transform="rotate(-16 400 325)">임시 예시</text>
+  <!-- Inner schematic diagram -->
+  <g transform="translate(0, 18)">
+  
+  <g stroke="#111827" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="265" cy="272" r="92" fill="#ffffff"/>
+    <circle cx="265" cy="272" r="76" stroke="#6b7280" stroke-width="2"/>
+    <path d="M203 272 A62 62 0 1 1 327 272" stroke="#1f2937" stroke-width="4"/>
+    <line x1="265" y1="272" x2="309" y2="228" stroke="#b91c1c" stroke-width="4.5"/>
+    <circle cx="265" cy="272" r="8" fill="#111827"/>
+    <text x="265" y="320" text-anchor="middle" fill="#111827" stroke="none" font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="800">kg/cm², N</text>
+    <rect x="247" y="364" width="36" height="54" fill="#d1d5db"/>
+    <line x1="265" y1="418" x2="265" y2="458" stroke-width="6"/>
+    <rect x="245" y="458" width="40" height="20" rx="4" fill="#111827"/>
+    <rect x="239" y="138" width="52" height="42" rx="6" fill="#d1d5db"/>
+  </g>
+  <rect x="420" y="152" width="340" height="258" fill="#ffffff" stroke="#4b5563" stroke-width="2.5"/>
+  <text x="440" y="192" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="19" font-weight="800">압통 역치 (PPT) 정량 평가</text>
+  <line x1="440" y1="208" x2="738" y2="208" stroke="#9ca3af" stroke-width="2"/>
+  <text x="440" y="248" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="17" font-weight="700">• 1 cm² 표준 원형 압력 탐촉자</text>
+  <text x="440" y="286" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="17" font-weight="700">• 근막통증 유발점 압통 측정</text>
+  <text x="440" y="324" fill="#111827" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="17" font-weight="700">• TINI 전기자극 진통 효과 검증</text>
+  <text x="440" y="372" fill="#374151" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="16" font-weight="800">Scientific Reports (2023) 활용</text>
+        
+  </g>
+  <!-- Dark neutral grey bottom title strip -->
+  <rect x="0" y="536" width="800" height="64" fill="#374151"/>
+  <text x="400" y="576" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Malgun Gothic, sans-serif" font-size="22" font-weight="700">압통역치 측정기 (FPK 20 Pressure Algometer)</text>
+</svg>
