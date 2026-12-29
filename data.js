@@ -1,26 +1,8 @@
 /* ==========================================================================
-   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js)
-   ==========================================================================
-   [20초 업데이트 가이드]
-   1. 새 논문 추가: 아래 `publications` 배열 맨 위에 아래 템플릿을 복사해 넣으세요.
-      (연도 필터, 등재 배지, 저자 필터, 통계 숫자, 연구 트랙 연동, APA/BibTeX 인용이 자동 반영됩니다.)
-      {
-        id: "2026-new-id",
-        era: "mslab",                  // "mslab" (2018~) | "prior" (2010~2017)
-        year: 2026,
-        index: "intl",                 // "intl" (국제 저널) | "kci" (국내 KCI) | "invited" (초청 기고)
-        title: "Paper Title",
-        authors: "DaHoon Park, Yushin Kim",
-        memberIds: ["park-dahoon", "kim-yushin"],
-        journal: "Journal Name",
-        journalEn: "",                 // 국내 학술지일 때 영문 모드 표시명
-        volume: "10", issue: "1", pages: "1-10",
-        doi: "10.xxxx/xxxxx",
-        tracks: ["synergy"],           // "synergy" | "tini" | "biomechanics" | "digital"
-        featured: false
-      }
-   2. 새 소식 추가: `news` 배열 맨 위에 객체 1건 추가.
-   3. 새 과제 추가: `grants` 배열 맨 위에 객체 1건 추가.
+   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js v7.0)
+   - 코멘트 21건 및 기존 홈페이지/특허자료/장비자료 전면 통합
+   - 고등학생도 이해하기 쉬운 시각 중심 연구 소개 + 엄선 대표 논문 쇼케이스
+   - 국내외 특허 18건(등록 9건, 출원 9건), 자체개발 기술 6종 + 계측장비 9종
    ========================================================================== */
 
 window.MSLAB_DATA = {
@@ -34,24 +16,18 @@ window.MSLAB_DATA = {
       en: "Movement Science Lab (MSLab), Cheongju University"
     },
     description: {
-      ko: "청주대학교 보건의료과학대학 스포츠재활학과 운동과학연구실(Movement Science Lab, MSLab) 공식 웹사이트. 자세 조절, 근육시너지, 경피 전기신경억제(TINI), 3차원 생체역학 연구.",
-      en: "Official website of Movement Science Lab (MSLab), Department of Sports Rehabilitation, Cheongju University. Research in postural control, muscle synergy, TINI, and 3D biomechanics."
+      ko: "청주대학교 보건의료과학대학 스포츠재활학과 운동과학연구실(Movement Science Lab, MSLab) 공식 웹사이트. 자세 조절, 근육시너지, 경피 전기신경억제(TINI), 3차원 생체역학, 디지털 재활 연구.",
+      en: "Official website of Movement Science Lab (MSLab), Department of Sports Rehabilitation, Cheongju University. Research in postural control, muscle synergy, TINI, 3D biomechanics, and digital rehabilitation."
     },
     dept: {
       ko: "청주대학교 보건의료과학대학 스포츠재활학과",
       en: "Department of Sports Rehabilitation, Cheongju University"
     },
-    established: 2018,
     priorTotalCount: 32,
     email: "kimy@cju.ac.kr",
-    phone: "043-229-7868",
     office: {
       ko: "교수연구동(10동) 115호",
       en: "Room 115, Faculty Bldg. (Bldg. 10)"
-    },
-    labRoom: {
-      ko: "보건의료과학대학(08동) 이전 예정 (임시 공간 운영 중, 방문 전 사전 문의)",
-      en: "Relocating to Bldg. 08, College of Health Sciences (Temporary space in operation; email before visit)"
     },
     deptOffice: {
       ko: "보건의료과학대학(08동) 121호 (043-229-8624)",
@@ -66,53 +42,52 @@ window.MSLAB_DATA = {
   },
 
   /* ========================================================================
-     최신 소식 (News & Highlights, 7건, 최신순)
+     최신 소식 (News & Highlights, 7건)
      ======================================================================== */
   news: [
     {
       id: "news-2026-cho-nrf",
-      date: "2026.09",
+      date: "2026",
       category: { ko: "과제선정", en: "Grant" },
       catKey: "grant",
       title: {
-        ko: "조민석 석사과정, 2026 한국연구재단(NRF) 석사과정생 연구장려금 선정",
-        en: "Minseok Cho selected for 2026 NRF Master's Student Research Grant"
+        ko: "조민석 석사과정, 한국연구재단(NRF) 석사과정생 연구장려금 선정",
+        en: "Minseok Cho selected for NRF Master's Student Research Grant"
       },
       summary: {
-        ko: "근육시너지 분석과 CNN을 활용한 노인의 낙상 위험도 예측 연구 (2026.09~2027.08)",
-        en: "Fall-risk prediction in older adults using muscle synergy analysis and CNN (2026-2027)."
+        ko: "근육시너지 분석과 인공지능(CNN)을 활용한 노인의 낙상 위험도 예측 연구",
+        en: "Fall-risk prediction in older adults using muscle synergy analysis and CNN."
       },
       link: "#projects",
       action: { type: "openProjects", cat: "student", projectId: "grant-2026-nrf-ms-cho" }
     },
     {
       id: "news-2026-kasrat-cert",
-      date: "2026.09",
-      period: "2026.09 ~ 2031.08",
+      date: "2026",
       category: { ko: "교육인증", en: "Accreditation" },
       catKey: "accreditation",
       title: {
         ko: "청주대 스포츠재활학과, (사)대한스포츠재활사협회(KASRaT) 교육인증 학과 선정",
-        en: "Dept. of Sports Rehabilitation accredited by KASRaT (2026 - 2031)"
+        en: "Dept. of Sports Rehabilitation accredited by KASRaT"
       },
       summary: {
-        ko: "인증기간 2026.09~2031.08, 졸업 시 스포츠재활사 자격시험 응시 연계",
-        en: "Certified Sept 2026 - Aug 2031, granting graduates eligibility for the Sport Rehabilitator exam."
+        ko: "졸업 시 스포츠재활사 자격시험 응시 연계 교육과정 인증 획득",
+        en: "Curriculum accredited for Sport Rehabilitator certification eligibility."
       },
       link: "#contact"
     },
     {
       id: "news-2026-kdca",
-      date: "2026.01",
+      date: "2026",
       category: { ko: "국가용역", en: "National Project" },
       catKey: "grant",
       title: {
-        ko: "질병관리청 국민건강영양조사 신체활동량 측정조사 운영 3년 연속 주관 (2024~2026)",
+        ko: "질병관리청 국민건강영양조사 신체활동량 측정조사 운영 3년 연속 주관",
         en: "Selected 3 consecutive years by KDCA for KNHANES physical activity monitoring"
       },
       summary: {
-        ko: "제9기 3차년도(2024) ~ 제10기 2차년도(2026) 신체활동량 측정조사 운영 및 질 관리",
-        en: "Leading national physical activity data operations and quality control (2024 - 2026)."
+        ko: "전국 단위 신체활동량 측정조사 운영 및 데이터 질 관리 수행",
+        en: "Leading national physical activity data operations and quality control."
       },
       link: "#projects",
       action: { type: "openProjects", cat: "public", projectId: "grant-2024-kdca-knhanes" }
@@ -123,28 +98,28 @@ window.MSLAB_DATA = {
       category: { ko: "학술논문", en: "Publication" },
       catKey: "paper",
       title: {
-        ko: "스쿼트 근육 협응 비교(JAB) 및 자세조절 방법론 고찰(AOSPT) 2편 게재",
-        en: "Two 2026 papers published in Journal of Applied Biomechanics and AOSPT"
+        ko: "스쿼트 근육 협응 비교(JAB) 및 자세조절 방법론 고찰(AOSPT) 게재",
+        en: "Published squat coordination (JAB) and postural control review (AOSPT)"
       },
       summary: {
-        ko: "숙련도별 스쿼트 근육시너지 비교와 지지면 이동 근전도 연구 방법론 체계적 고찰 발표",
-        en: "Published squat coordination analysis in JAB and perturbation EMG methodology review in AOSPT."
+        ko: "숙련도별 스쿼트 근육시너지 비교와 지지면 이동 자세조절 연구 발표",
+        en: "Published squat coordination analysis in JAB and perturbation EMG review in AOSPT."
       },
       link: "#publications",
       action: { type: "filterYear", value: "2026" }
     },
     {
       id: "news-2025-nrf-dual",
-      date: "2025.09",
+      date: "2025",
       category: { ko: "과제선정", en: "Grants" },
       catKey: "grant",
       title: {
-        ko: "한국연구재단(NRF) 핵심연구(유형A) 및 박사과정생 연구장려금 동시 선정",
+        ko: "한국연구재단(NRF) 핵심연구 및 박사과정생 연구장려금 동시 선정",
         en: "Simultaneous NRF Core Research Grant & Ph.D. Research Fellowship Awarded"
       },
       summary: {
-        ko: "김유신 교수 낙상저항력 예측모델(3년) 및 박다훈 박사과정 비예측적 균형상실 연구(2년) 선정",
-        en: "Prof. Yushin Kim (3-year Core Research) and DaHoon Park (2-year Ph.D. Fellowship)."
+        ko: "김유신 교수 낙상저항력 예측모델 개발 및 박다훈 박사과정 균형상실 운동조절 연구 선정",
+        en: "Prof. Yushin Kim (Core Research) and DaHoon Park (Ph.D. Research Fellowship)."
       },
       link: "#projects",
       action: { type: "openProjects", cat: "national", projectId: "grant-2025-nrf-core" }
@@ -155,27 +130,27 @@ window.MSLAB_DATA = {
       category: { ko: "학술논문", en: "Publication" },
       catKey: "paper",
       title: {
-        ko: "Human Movement Science, 미국 NIH 공동연구 등 2025년 논문 5편 발표",
+        ko: "Human Movement Science, 미국 NIH 공동연구 등 학술 논문 5편 발표",
         en: "Five peer-reviewed 2025 articles including HMS and NIH collaboration"
       },
       summary: {
-        ko: "Frontiers in Rehabilitation Sciences(NIH 공동연구), 연구원 전원 참여 수동운반장비 생체역학 등",
-        en: "Covers squat synergy variability, pediatric gait with NIH, and full-lab occupational ergonomics."
+        ko: "스쿼트 근육시너지, 뇌성마비 아동 보행(NIH 공동연구), 수동운반장비 생체역학 연구 게재",
+        en: "Covers squat synergy, pediatric gait with NIH, and ergonomic equipment biomechanics."
       },
       link: "#publications",
       action: { type: "filterYear", value: "2025" }
     },
     {
       id: "news-2024-ksspt",
-      date: "2024.11",
+      date: "2024",
       category: { ko: "학술수상", en: "Awards" },
       catKey: "award",
       title: {
         ko: "대한스포츠물리치료학회 학술대회 대상, 최우수상, 우수상 동시 수상",
-        en: "Triple Awards (Grand Prize, Top Excellence & Excellence) at 2024 KSSPT"
+        en: "Triple Awards (Grand Prize, Top Excellence & Excellence) at KSSPT"
       },
       summary: {
-        ko: "대상(육지연, 박다훈, 김유신), 최우수상(김종철), 우수상(박다훈, 김유신) 동시 수상",
+        ko: "대상(육지연, 박다훈, 김유신), 최우수상(김종철), 우수상(박다훈, 김유신) 수상",
         en: "Grand Prize (J. Yuk et al.), Top Excellence (J. Kim), and Excellence (D. Park et al.)."
       },
       link: "#publications",
@@ -184,262 +159,258 @@ window.MSLAB_DATA = {
   ],
 
   /* ========================================================================
-     4대 연구 분야 (Research Tracks + 실제 출판 데이터 표 + 원본 그림)
+     4대 연구 분야 (고등학생 눈높이 쉬운 설명 + 멀티 포토 3장 + 엄선 대표 논문)
      ======================================================================== */
   researchTracks: [
     {
       id: "synergy",
       title: {
-        ko: "자세동요 및 근육시너지 분석",
-        en: "Postural Perturbation & Muscle Synergy"
+        ko: "자세 조절과 근육 협응 (근육시너지)",
+        en: "Postural Control & Muscle Synergy"
       },
       enSubtitle: "Postural Perturbation & Muscle Synergy",
-      cardFigure: {
-        mediaId: "study-synergy-clusters",
-        src: "assets/study-synergy-clusters.webp",
-        width: 1140,
-        height: 1280,
-        fit: "cover-top",
-        bg: "#ffffff",
-        alt: {
-          ko: "백스쿼트 5종 근육시너지 클러스터 활성 곡선 및 근육 가중치",
-          en: "Five back-squat muscle synergy cluster activation curves and weights"
-        },
-        caption: {
-          ko: "Eom, Park & Kim (2024), AOSPT",
-          en: "Eom, Park & Kim (2024), AOSPT"
-        }
+      easyQuestion: {
+        ko: "갑자기 발을 헛디뎠을 때, 우리 몸의 근육들은 어떻게 팀워크를 맞춰 넘어지지 않을까요?",
+        en: "How do dozens of muscles coordinate as a team to keep you upright when you slip?"
       },
       desc: {
-        ko: "예기치 않은 지지면 이동, 보행, 스쿼트 과제에서 다수의 근육이 협응하는 패턴을 비음수 행렬 분해(NMF) 기반 근육시너지로 정량화하고, 숙련도 및 신경계 손상에 따른 조절 전략의 차이를 분석합니다.",
-        en: "Quantifies multi-muscle coordination modules using Non-negative Matrix Factorization (NMF) during unexpected surface translations, gait, and squatting across proficiency levels and neurological conditions."
+        ko: "갑작스러운 바닥 흔들림, 걷기, 스쿼트처럼 복잡한 움직임 속에서 여러 근육이 하나의 팀처럼 함께 작동하는 패턴(근육시너지)을 무선 근전도와 모션캡처로 밝히고, 낙상 예방과 뇌성마비, 뇌졸중 보행 재활에 적용합니다.",
+        en: "We measure how multiple muscles coordinate together as functional teams (muscle synergies) during slips, walking, and squatting, applying these insights to fall prevention and neurorehabilitation."
       },
-      evidence: {
-        ko: "백스쿼트 주동 협응 시너지 발현율 숙련자 77.8% vs 비숙련자 25.0%(p = 0.029), 성인 스쿼트 1인당 평균 3.3 ± 0.4개 모듈(6종 군집) 및 지지면 이동 EMG 20편 체계적 고찰",
-        en: "Primary squat synergy prevalence 77.8% in trained vs. 25.0% in untrained adults (p = 0.029); 3.3 ± 0.4 modules per person (6 clusters) and 20-study perturbation EMG review."
-      },
-      metrics: [
+      easyPoints: [
         {
-          value: "77.8% vs 25.0%",
-          label: { ko: "숙련자 vs 비숙련자 백스쿼트 주동 협응 시너지 발현율 (p = 0.029)", en: "Trained vs. Untrained Primary Back-Squat Synergy (p = 0.029)" }
+          ko: "수십 개 근육을 따로따로 제어하는 대신, 뇌가 근육들을 몇 개의 팀(시너지)으로 묶어 움직임을 조절하는 원리를 연구합니다.",
+          en: "Reveals how the brain groups muscles into coordinated teams rather than controlling each muscle independently."
         },
         {
-          value: { ko: "3.3 ± 0.4개", en: "3.3 ± 0.4" },
-          label: { ko: "성인 스쿼트 1인당 근육시너지 모듈 (n = 16, 6종 군집)", en: "Squat Synergy Modules per Adult (n = 16, 6 Clusters)" }
+          ko: "갑자기 바닥이 움직이는 자세교란 플랫폼에서 어르신이나 환자가 넘어지지 않고 버티는 힘(낙상저항력)을 측정합니다.",
+          en: "Tests balance recovery and fall resistance on a motorized platform that triggers unexpected surface slips."
+        },
+        {
+          ko: "국가대표 선수, 일반인, 뇌성마비 아동의 근육 팀워크 차이를 비교해 맞춤형 재활 훈련법을 설계합니다.",
+          en: "Compares muscle coordination across elite athletes, typical adults, and children with cerebral palsy."
         }
       ],
-      studyDataTable: [
+      gallery: [
         {
-          study: "Eom, Park & Kim (2024), AOSPT",
-          sample: { ko: "남성 n = 17 (숙련 9 vs 비숙련 8), 백스쿼트", en: "17 males (9 trained vs. 8 untrained), back squat" },
-          finding: { ko: "Cluster 3 주동 협응 발현율 숙련자 77.8% vs 비숙련자 25.0% (z = 2.176, p = 0.029)", en: "Cluster 3 primary synergy prevalence 77.8% vs. 25.0% (z = 2.176, p = 0.029)" }
+          mediaId: "photo-lab-squat",
+          src: "assets/photo-lab-squat.jpg",
+          width: 1024,
+          height: 526,
+          fit: "cover",
+          bg: "#f4f5f7",
+          caption: { ko: "스쿼트 동작 중 근전도 및 3차원 모션캡처 측정 현장", en: "Live squat EMG & 3D motion capture experiment" }
         },
         {
-          study: "Kim (2025), Human Movement Science",
-          sample: { ko: "성인 n = 16, 스쿼트 20회 반복", en: "16 adults, 20 repeated squat trials" },
-          finding: { ko: "평균 3.3 ± 0.4개 시너지, 6종 군집 도출 (체간-하지 핵심 모듈 보편 발현)", en: "Mean 3.3 ± 0.4 synergies across 6 clusters with universal trunk-leg modules" }
+          mediaId: "photo-perturb-real",
+          src: "assets/photo-perturb-real.jpg",
+          width: 1100,
+          height: 804,
+          fit: "cover",
+          bg: "#f4f5f7",
+          caption: { ko: "안전 하네스를 착용한 자세교란 플랫폼 균형 회복 실험", en: "Balance recovery test on the perturbation platform with safety harness" }
         },
         {
-          study: "Kim (2026), AOSPT",
-          sample: { ko: "지지면 이동 EMG 118편 스크리닝 → 20편 고찰", en: "118 perturbation EMG studies screened → 20 reviewed" },
-          finding: { ko: "플랫폼 이동 프로파일 및 NMF 분석 파라미터 표준화 필요성 규명", en: "Established need to standardize perturbation waveforms and NMF parameters" }
-        }
-      ],
-      figures: [
-        {
-          mediaId: "study-synergy-clusters",
-          src: "assets/study-synergy-clusters.webp",
-          width: 1140,
-          height: 1280,
+          mediaId: "fig-synergy-concept",
+          src: "assets/fig-synergy-concept.jpg",
+          width: 850,
+          height: 574,
           fit: "contain",
           bg: "#ffffff",
-          title: {
-            ko: "백스쿼트 5종 근육시너지 클러스터 활성 곡선 및 근육 가중치",
-            en: "Five Back-Squat Muscle Synergy Cluster Activations & Weights"
-          },
-          caption: {
-            ko: "출처: Eom, Park & Kim (2024), AOSPT 20(1):91-102. 클릭하면 크게 확인하실 수 있습니다.",
-            en: "Source: Eom, Park & Kim (2024), AOSPT 20(1):91-102. Click to enlarge."
+          caption: { ko: "다채널 근전도 신호에서 근육 팀워크(시너지)를 추출하는 원리", en: "How multichannel EMG reveals muscle synergy teams" }
+        }
+      ],
+      tags: [
+        { ko: "근육시너지", en: "Muscle Synergy" },
+        { ko: "낙상 예방", en: "Fall Prevention" },
+        { ko: "자세 조절", en: "Postural Control" }
+      ],
+      equipmentIds: ["emg-delsys", "bts-freeemg", "perturbation", "optitrack"],
+      projectIds: ["grant-2025-nrf-core", "grant-2025-nrf-phd-park", "grant-2026-nrf-ms-cho", "grant-2024-nrf-ms-yuk"],
+      featuredPapers: [
+        {
+          pubId: "2018-kim-nnr",
+          badge: { ko: "재활의학 최상위 SCI", en: "Top Rehab SCI" },
+          figure: "assets/paper-cp-synergy.jpg",
+          plainSummary: {
+            ko: "뇌성마비 아동과 정상 발달 아동의 보행을 한 걸음마다 근육 시너지로 분석했습니다. 뇌성마비 아동은 걸음당 사용하는 시너지 수는 적었지만, 걸음마다 달라지는 변동성이 훨씬 크다는 사실을 밝혀냈습니다.",
+            en: "Analyzed stride-by-stride muscle synergies in children with cerebral palsy, revealing fewer synergies per stride but much higher variability across steps."
+          }
+        },
+        {
+          pubId: "2021-kim-fphys",
+          badge: { ko: "미국 NIH 공동연구 SCI", en: "NIH Collaboration SCI" },
+          figure: "",
+          plainSummary: {
+            ko: "뇌성마비 아동 보행에서만 주로 나타나는 고유 근육 시너지를 규명했습니다. 이러한 패턴에 많이 의존할수록 보행 속도와 보행 안정성 지표가 낮아진다는 근거를 제시했습니다.",
+            en: "Identified cerebral-palsy-specific muscle synergies and showed that greater reliance on them correlates with poorer gait performance."
+          }
+        },
+        {
+          pubId: "2025-kim-humov",
+          badge: { ko: "국제 저명 SCI", en: "International SCI" },
+          figure: "assets/photo-lab-squat.jpg",
+          plainSummary: {
+            ko: "스쿼트 동작에서 사람마다 근육을 조합하는 방식이 얼마나 다른지 분석했습니다. 몸통과 하체를 함께 펴는 핵심 시너지는 모두에게 공통으로 나타났고, 나머지 시너지는 개인마다 다르게 선택되었습니다.",
+            en: "Revealed that while a core trunk-and-leg extension synergy is shared across individuals during squats, secondary synergies vary by person."
+          }
+        },
+        {
+          pubId: "2018-kim-jss",
+          badge: { ko: "스포츠과학 SCI", en: "Sports Science SCI" },
+          figure: "",
+          plainSummary: {
+            ko: "국가대표 여자 아이스하키 선수와 일반인에게 갑작스러운 외부 흔들림을 주어 균형 회복 전략을 비교했습니다. 선수들은 불필요한 힘 빼기가 잘 되어 있어 무게중심을 훨씬 빠르게 회복했습니다.",
+            en: "Compared balance recovery in national elite ice hockey players vs. controls, showing faster center-of-mass recovery with less unnecessary co-contraction."
           }
         }
       ],
-      protocol: {
-        ko: "16채널 무선 표면근전도(1,000 Hz)와 자세교란 플랫폼을 동기화하여 지지면 이동, 보행, 스쿼트 과제 중 다근육 근활성 행렬을 수집하고 비음수 행렬 분해(NMF)를 적용합니다. 시너지 모듈 수(VAF 기준), 군집 유사도, 시행 간 변이성을 산출하여 숙련자와 신경계 손상군의 운동조절 전략을 규명합니다.",
-        en: "Synchronizes 16-channel wireless EMG (1,000 Hz) with a motorized perturbation platform and applies Non-negative Matrix Factorization (NMF) across surface translation, gait, and squatting to evaluate motor modules, cluster stability, and trial-to-trial variability."
-      },
-      tags: [
-        { ko: "자세동요 (Perturbation)", en: "Perturbation" },
-        { ko: "근육시너지 (NMF)", en: "Muscle Synergy (NMF)" },
-        { ko: "무선 근전도", en: "Wireless EMG" }
-      ],
-      equipmentIds: ["emg-delsys", "perturbation", "optitrack", "amti"],
-      projectIds: ["grant-2025-nrf-core", "grant-2025-nrf-phd-park", "grant-2026-nrf-ms-cho", "grant-2024-nrf-ms-yuk"],
-      featuredPubIds: ["2026-kim-jab", "2026-kim-aospt", "2025-kim-humov"]
+      featuredPubIds: ["2018-kim-nnr", "2021-kim-fphys", "2025-kim-humov", "2018-kim-jss"]
     },
     {
       id: "tini",
       title: {
-        ko: "경피 전기신경억제 및 감각 기반 중재",
-        en: "Electrical Nerve Inhibition & Sensory Modulation"
+        ko: "통증 없는 전기신경억제(TINI)와 재활 기기",
+        en: "Pain-Free Nerve Inhibition (TINI) & Rehab Devices"
       },
-      enSubtitle: "Transcutaneous Electrical Nerve Inhibition (TINI)",
-      cardFigure: {
-        mediaId: "study-tini-ppt",
-        src: "assets/study-tini-ppt.webp",
-        width: 1200,
-        height: 692,
-        fit: "contain",
-        bg: "#ffffff",
-        alt: {
-          ko: "경골신경 TINI vs TENS 4부위 압통 역치 변화 그래프",
-          en: "Pressure pain threshold changes across four sites for TINI vs. TENS"
-        },
-        caption: {
-          ko: "Park & Kim (2023), Scientific Reports (CC BY 4.0)",
-          en: "Park & Kim (2023), Scientific Reports (CC BY 4.0)"
-        }
+      enSubtitle: "Transcutaneous Electrical Nerve Inhibition & Rehab Systems",
+      easyQuestion: {
+        ko: "수술이나 통증 없이 피부 위 전기자극만으로 굳어진 근육과 통증을 부드럽게 풀 수 있을까요?",
+        en: "Can gentle surface electrical stimulation relax stiff muscles and relieve pain without surgery or discomfort?"
       },
       desc: {
-        ko: "킬로헤르츠 대역 간섭전류를 이용한 경피 전기신경억제(TINI)를 통해 통증 완화, 불수의적 근긴장 억제, 보행 보조 로봇 연계 및 말초 감각 피드백의 운동조절 기전을 연구합니다.",
-        en: "Investigates kilohertz interferential current nerve inhibition (TINI) for hypoalgesia, spasticity reduction, robotic gait-assist integration, and peripheral sensory modulation."
+        ko: "피부에 붙이는 전극으로 안전한 고주파 간섭전류(TINI)를 흘려보내, 뇌졸중이나 뇌성마비 환자의 굳어진 근육(경직)과 통증을 아프지 않게 줄여주는 원천 기술을 개발하고, 발목 재활 로봇 및 개량형 CPM 기기와 결합합니다.",
+        en: "We invent non-invasive kilohertz electrical stimulation (TINI) to comfortably suppress pain and spasticity, integrating it with wearable ankle robots and enhanced CPM rehabilitation devices."
       },
-      evidence: {
-        ko: "31명 교차실험에서 TINI 자극 불편감 VAS 3.81 vs TENS 5.18(p = 0.014), 압통 역치 최대 +14.7% 상승 및 30분 유지(이상반응 0건), 보행 로봇 결합 시 발등굽힘 유의 증가",
-        en: "In a 31-adult crossover trial, TINI discomfort VAS was 3.81 vs. 5.18 for TENS (p = 0.014), elevating PPT up to +14.7% through 30 min post-test (0 adverse events)."
-      },
-      metrics: [
+      easyPoints: [
         {
-          value: "VAS 3.81 vs 5.18",
-          label: { ko: "TINI가 기존 TENS 대비 자극 불편감 유의 감소 (n = 31, p = 0.014)", en: "Lower Discomfort VAS vs. TENS (n = 31, p = 0.014)" }
+          ko: "기존 전기치료(TENS)보다 따갑거나 불쾌한 느낌이 훨씬 적으면서도 통증과 과도한 근육 긴장을 효과적으로 줄여줍니다.",
+          en: "Provides comparable or better relief with significantly less tingling discomfort than conventional TENS."
         },
         {
-          value: { ko: "+14.7% / 30분", en: "+14.7% / 30 min" },
-          label: { ko: "TINI 압통 역치(PPT) 유의 상승 및 30분 유지 (이상반응 0건)", en: "PPT Elevation Maintained 30 min Post-Test (0 Adverse Events)" }
+          ko: "전기자극을 끄면 원래 근력이 곧바로 돌아오는 안전한 가역적 기술로, 국내외 원천 특허를 다수 보유하고 있습니다.",
+          en: "Safe and immediately reversible once stimulation stops, backed by multiple domestic and international patents."
+        },
+        {
+          ko: "발목 보조 로봇, 개량형 관절운동(CPM) 기기와 결합해 뇌손상 환자의 걷기 회복을 돕는 실물 재활 시스템을 개발합니다.",
+          en: "Combined with robotic ankle orthoses and modified CPM devices to help stroke survivors walk more smoothly."
         }
       ],
-      studyDataTable: [
+      gallery: [
         {
-          study: "Park & Kim (2023), Scientific Reports",
-          sample: { ko: "성인 n = 31 교차실험, 경골신경 TINI vs TENS 20분", en: "31-adult crossover, 20 min tibial-nerve TINI vs. TENS" },
-          finding: { ko: "불편감 VAS 3.81 ± 0.45 vs 5.18 ± 0.39 (p = 0.014), 엄지(+8.57%, p = 0.014) 및 새끼발가락(+14.65%, p = 0.025) PPT 상승, ICC 0.80~0.99, 이상반응 0건", en: "Discomfort VAS 3.81 ± 0.45 vs. 5.18 ± 0.39 (p = 0.014), PPT +8.57% great toe (p = 0.014) & +14.65% 5th toe (p = 0.025), ICC 0.80-0.99, 0 adverse events" }
-        },
-        {
-          study: "Kim & Cohen (2023), Gait & Posture",
-          sample: { ko: "성인 n = 11, 공압 발목로봇 + 경골신경 TINI", en: "11 adults, pneumatic ankle robot + tibial-nerve TINI" },
-          finding: { ko: "전유각기(보행주기 51~61%) 발목 발등굽힘 유의 증가 (p < 0.05), 로봇 단독은 비유의", en: "Significant pre-swing (51-61% gait cycle) ankle dorsiflexion increase (p < 0.05); robot alone non-significant" }
-        },
-        {
-          study: "Kim et al. (2019), J. Neural Engineering",
-          sample: { ko: "경피 고주파 간섭전류 말초신경 억제 검증", en: "Kilohertz interferential transcutaneous nerve block" },
-          finding: { ko: "비침습 표면전극 기반 심부 말초신경 전도 억제 가능성 실증", en: "Demonstrated non-invasive peripheral nerve conduction inhibition via surface electrodes" }
-        }
-      ],
-      figures: [
-        {
-          mediaId: "study-tini-ppt",
-          src: "assets/study-tini-ppt.webp",
+          mediaId: "dev-tini-system",
+          src: "assets/dev-tini-system.jpg",
           width: 1200,
-          height: 692,
+          height: 680,
           fit: "contain",
           bg: "#ffffff",
-          title: {
-            ko: "TINI vs TENS 4부위 압통 역치(PPT) 시계열 변화",
-            en: "TINI vs. TENS Pressure Pain Threshold (PPT) Across Four Sites"
-          },
-          caption: {
-            ko: "출처: Park & Kim (2023), Scientific Reports 13:8644 (CC BY 4.0). 클릭하면 크게 확인하실 수 있습니다.",
-            en: "Source: Park & Kim (2023), Scientific Reports 13:8644 (CC BY 4.0). Click to enlarge."
-          }
+          caption: { ko: "경피 전기신경억제(TINI) 전극 부착 원리 및 발목 실물 적용", en: "TINI electrode placement and real ankle stimulation setup" }
         },
         {
-          mediaId: "study-tini-vas",
-          src: "assets/study-tini-vas.webp",
-          width: 1200,
-          height: 477,
+          mediaId: "study-ankle-robot",
+          src: "assets/study-ankle-robot.webp",
+          width: 1100,
+          height: 828,
           fit: "contain",
           bg: "#ffffff",
-          title: {
-            ko: "TINI vs 기존 TENS 자극 불편감(VAS) 비교",
-            en: "Stimulation Discomfort (VAS) Comparison: TINI vs. TENS"
-          },
-          caption: {
-            ko: "출처: Park & Kim (2023), Scientific Reports 13:8644 (CC BY 4.0). 클릭하면 크게 확인하실 수 있습니다.",
-            en: "Source: Park & Kim (2023), Scientific Reports 13:8644 (CC BY 4.0). Click to enlarge."
-          }
+          caption: { ko: "TINI와 결합한 웨어러블 공압 발목 보행 보조 로봇 실물", en: "Wearable pneumatic ankle robot integrated with TINI" }
+        },
+        {
+          mediaId: "dev-cpm-tini",
+          src: "assets/dev-cpm-tini.jpg",
+          width: 500,
+          height: 500,
+          fit: "contain",
+          bg: "#ffffff",
+          caption: { ko: "전기신경억제 연계 개량형 발목 관절운동(CPM) 재활기기", en: "Modified ankle CPM rehabilitation system integrated with TINI" }
         }
       ],
-      protocol: {
-        ko: "킬로헤르츠 대역 간섭전류(TINI)를 말초신경 주행 부위에 비침습적으로 인가하여 압통 역치(PPT), 촉각 역치(Von Frey), 자극 불편감(VAS), 표면근전도 및 보행 보조 로봇 연계 시 관절 각도 변화를 정량 평가합니다.",
-        en: "Applies non-invasive kilohertz interferential current over peripheral nerves while measuring pressure pain threshold (PPT), Von Frey cutaneous sensitivity, VAS discomfort, surface EMG, and robotic ankle dorsiflexion kinematics."
-      },
       tags: [
-        { ko: "전기신경억제 (TINI)", en: "TINI" },
-        { ko: "통증 및 경직 완화", en: "Pain & Spasticity" },
-        { ko: "보행 보조 로봇", en: "Robotic Gait Assist" }
+        { ko: "전기신경억제 (TINI)", en: "TINI Technology" },
+        { ko: "재활 로봇 및 CPM", en: "Rehab Robotics & CPM" },
+        { ko: "통증, 경직 완화", en: "Pain & Spasticity" }
       ],
-      equipmentIds: ["vonfrey", "emg-delsys", "optitrack"],
+      equipmentIds: ["dev-tini", "dev-cpm", "dev-ankle-robot", "vonfrey"],
       projectIds: ["grant-2021-nrf-tini", "grant-2024-nrf-ms-kim", "grant-2018-nrf"],
-      featuredPubIds: ["2023-park-scirep", "2023-kim-gaitpost", "2019-kim-jne"]
+      featuredPapers: [
+        {
+          pubId: "2018-kim-jner",
+          badge: { ko: "재활공학 최상위 SCI", en: "Top Rehab Eng. SCI" },
+          figure: "assets/paper-tini-mfac.jpg",
+          plainSummary: {
+            ko: "중주파 교류전류를 피부에 가해 감각신경과 운동신경의 과도한 활성을 함께 억제하는 경피적 전기신경억제 기법을 처음 개발했습니다. 자극 중에는 불필요한 힘이 약 40% 줄었고, 자극을 멈추면 곧바로 회복되었습니다.",
+            en: "Pioneered non-invasive medium-frequency alternating current nerve inhibition, safely reducing involuntary force by ~40% with instant recovery upon cessation."
+          }
+        },
+        {
+          pubId: "2023-park-scirep",
+          badge: { ko: "Nature Portfolio SCI", en: "Nature Portfolio SCI" },
+          figure: "assets/paper-tini-sci.jpg",
+          plainSummary: {
+            ko: "간섭전류로 만든 킬로헤르츠 주파수 자극을 발목 신경(경골신경)에 적용해 통증 감각을 줄이는 효과를 확인했습니다. 진통 효과는 기존 전기치료(TENS)와 비슷하면서도 따가운 불편감은 훨씬 적었습니다.",
+            en: "Showed that kilohertz interferential stimulation over the tibial nerve produces effective pain relief with far less discomfort than conventional TENS."
+          }
+        },
+        {
+          pubId: "2019-kim-jne",
+          badge: { ko: "신경공학 핵심 SCI", en: "Core Neural Eng. SCI" },
+          figure: "assets/paper-tini-jne.jpg",
+          plainSummary: {
+            ko: "피부를 통해 고주파 교류전류를 가해 통증이 느껴지지 않는 강도에서 근력을 빠르게 줄였다가 되돌리는 기법을 검증했습니다. 주파수가 높을수록 불편감은 줄어들어 편안하게 근육 긴장을 완화할 수 있었습니다.",
+            en: "Verified rapid, reversible muscle force reduction below the pain threshold using high-frequency transcutaneous alternating current."
+          }
+        },
+        {
+          pubId: "2023-kim-gaitpost",
+          badge: { ko: "보행 생체역학 SCI", en: "Gait Biomechanics SCI" },
+          figure: "assets/paper-tini-robot.jpg",
+          plainSummary: {
+            ko: "경피적 전기신경억제 기법을 착용형 발목 로봇과 함께 적용해 걸을 때 발목이 더 잘 들어 올려지는지 확인했습니다. 두 기술을 결합하자 로봇만 단독으로 썼을 때보다 발목 움직임이 뚜렷하게 개선되었습니다.",
+            en: "Combined TINI with a wearable ankle robot during walking, achieving significantly greater ankle dorsiflexion than robotic assistance alone."
+          }
+        }
+      ],
+      featuredPubIds: ["2018-kim-jner", "2023-park-scirep", "2019-kim-jne", "2023-kim-gaitpost"]
     },
     {
       id: "biomechanics",
       title: {
-        ko: "3차원 생체역학 및 산업, 스포츠 동작 분석",
-        en: "3D Biomechanics & Applied Movement Analysis"
+        ko: "3차원 동작분석과 인체 생체역학 모델링",
+        en: "3D Motion Analysis & Human Biomechanics Modeling"
       },
-      enSubtitle: "3D Biomechanics & Kinematics",
-      cardFigure: {
-        mediaId: "wf-03-visual3d",
-        src: "assets/wf-03-visual3d.jpg",
-        width: 1280,
-        height: 785,
-        fit: "contain",
-        bg: "#0a1019",
-        alt: {
-          ko: "Visual3D v6 6-DOF 전신 골격 및 역동역학 모델링 화면",
-          en: "Visual3D v6 6-DOF full-body skeletal and inverse dynamics modeling"
-        },
-        caption: {
-          ko: "Visual3D v6 6-DOF / Cho et al. (2025), AOSPT",
-          en: "Visual3D v6 6-DOF / Cho et al. (2025), AOSPT"
-        }
+      enSubtitle: "3D Biomechanics, Modeling & Ergonomics",
+      easyQuestion: {
+        ko: "운동하거나 무거운 물건을 들 때, 내 허리와 무릎 관절에는 실제로 어느 정도의 힘이 걸릴까요?",
+        en: "How much force actually acts on your spine and knees when you exercise or lift heavy loads?"
       },
       desc: {
-        ko: "14대 광학식 모션캡처 카메라, AMTI 지면반력기 2대 및 Visual3D 역동역학 분석을 통해 스쿼트, 뇌성마비 아동 보행, 산업 현장 수동운반장비 작업의 관절 각도와 근부하를 정량 비교합니다.",
-        en: "Evaluates 3D joint kinematics, inverse dynamics kinetics, and muscular load in squatting, clinical gait, and ergonomic manual-handling tasks using 14-camera OptiTrack, 2 AMTI force plates, and Visual3D."
+        ko: "14대 적외선 모션캡처 카메라와 바닥 지면반력기로 사람의 움직임을 3차원 컴퓨터 골격 모델로 정밀하게 재현합니다. 스포츠 동작, 산업 현장 작업자의 허리 부담을 측정하고, 연구실 자체 3D 인체 모델링과 특허 운동기기도 직접 개발합니다.",
+        en: "Using 14 infrared cameras and 4 force plates, we reconstruct human motion in 3D to evaluate sports techniques, prevent workplace musculoskeletal injury, and build custom 3D human models."
       },
-      evidence: {
-        ko: "28명 대상 개선형 수동운반장비 흉추 척추기립근(T7 ES) 근부하 -12.6%(p = 0.002) 및 당기기 가자미근 감소(p < 0.01), 뇌성마비 아동 20% 체중지지 보행편차지수(GDI) 개선",
-        en: "12.6% lower thoracic erector spinae load (p = 0.002) and lower soleus load (p < 0.01) across 28 adults; 20% BWS improved Gait Deviation Index in pediatric cerebral palsy."
-      },
-      metrics: [
+      easyPoints: [
         {
-          value: "-12.6% T7 ES",
-          label: { ko: "개선형 수동운반장비 흉추 척추기립근 근부하 감소 (n = 28, p = 0.002)", en: "Thoracic Erector Spinae Load Reduction (n = 28, p = 0.002)" }
+          ko: "영화 CG에 쓰이는 모션캡처 기술과 바닥 힘 센서(지면반력기)를 결합해 눈에 보이지 않는 관절 부담을 숫자와 3D 영상으로 보여줍니다.",
+          en: "Combines cinema-grade motion capture and floor force plates to visualize invisible joint loads in 3D."
         },
         {
-          value: "0.94 vs 1.26",
-          label: { ko: "당기기 가자미근 근부하(%RVC) 감소 (p < 0.01), 뇌성마비 20% BWS 개선", en: "Soleus Pulling Load %RVC (p < 0.01) & CP 20% BWS GDI Gain" }
+          ko: "스쿼트, 태권도 발차기 같은 스포츠 동작부터 청소카트 등 산업 현장의 허리, 어깨 피로를 줄이는 인체공학 연구를 수행합니다.",
+          en: "Evaluates everything from squats and martial arts kicks to ergonomic workplace tools that protect the lower back."
+        },
+        {
+          ko: "연구실 자체개발 인체 3D 생체역학 모델(Kine-3D)과 페달링으로 스마트폰을 충전하는 특허 운동기기까지 직접 설계합니다.",
+          en: "Develops in-house 3D human biomechanics modeling tools (Kine-3D) and patented exercise hardware."
         }
       ],
-      studyDataTable: [
+      gallery: [
         {
-          study: "Cho et al. (2025), AOSPT",
-          sample: { ko: "성인 n = 28 (20 kg 하중, 밀기, 당기기, 들기)", en: "28 adults (20 kg load, pushing, pulling, lifting)" },
-          finding: { ko: "개선형 긴 손잡이 적용 시 흉추 척추기립근(T7 ES) 2.41 vs 2.76 %RVC (-12.6%, p = 0.002), 당기기 가자미근 0.94 vs 1.26 %RVC (p < 0.01)", en: "Extended handle lowered T7 ES to 2.41 vs. 2.76 %RVC (-12.6%, p = 0.002) and pulling soleus to 0.94 vs. 1.26 %RVC (p < 0.01)" }
+          mediaId: "photo-lab-3d-render",
+          src: "assets/photo-lab-3d-render.jpg",
+          width: 1200,
+          height: 675,
+          fit: "cover",
+          bg: "#f4f5f7",
+          caption: { ko: "14대 모션캡처, 지면반력기, 하네스가 통합된 3차원 실험 환경", en: "Integrated 3D biomechanics lab with 14 cameras and force plates" }
         },
-        {
-          study: "Banerjee, Kim et al. (2025), Frontiers",
-          sample: { ko: "편측 뇌성마비 아동 n = 8 vs 정형발달 n = 10", en: "8 children with unilateral CP vs. 10 typically developing" },
-          finding: { ko: "20% 체중지지(BWS)에서 뇌성마비 아동 우세측 보행편차지수(GDI) 개선 및 EEG 베타 활성 상호작용 확인", en: "20% body-weight support improved dominant-limb Gait Deviation Index (GDI) and EEG beta modulation" }
-        },
-        {
-          study: "Kim (2024), AOSPT",
-          sample: { ko: "스쿼트 숙련도별 운동학, 운동역학 분석", en: "Squat kinematic and kinetic analysis by proficiency" },
-          finding: { ko: "숙련도 차이에 따른 관절가동범위, 모멘트 및 근활성 패턴 규명", en: "Characterized joint ROM, moments, and muscle activation differences by skill level" }
-        }
-      ],
-      figures: [
         {
           mediaId: "wf-03-visual3d",
           src: "assets/wf-03-visual3d.jpg",
@@ -447,150 +418,181 @@ window.MSLAB_DATA = {
           height: 785,
           fit: "contain",
           bg: "#0a1019",
-          title: {
-            ko: "Visual3D v6 6-DOF 전신 골격 및 역동역학 모델링",
-            en: "Visual3D v6 6-DOF Full-Body Skeletal & Inverse Dynamics"
-          },
-          caption: {
-            ko: "6자유도 관절 각도 및 모멘트 연산 화면. 클릭하면 크게 확인하실 수 있습니다.",
-            en: "6-DOF joint kinematics and inverse dynamics interface. Click to enlarge."
+          caption: { ko: "Visual3D 기반 3차원 전신 골격 및 관절 힘 분석 화면", en: "Visual3D 3D full-body skeletal and joint moment analysis" }
+        },
+        {
+          mediaId: "dev-kine3d",
+          src: "assets/dev-kine3d.jpg",
+          width: 1200,
+          height: 680,
+          fit: "contain",
+          bg: "#0f1724",
+          caption: { ko: "연구실 자체개발 인체 3D 생체역학 모델링 (스쿼트 및 허리 정밀 모델)", en: "In-house 3D human biomechanics model (Kine-3D)" }
+        }
+      ],
+      tags: [
+        { ko: "3D 모션캡처", en: "3D Motion Capture" },
+        { ko: "자체개발 3D 모델링", en: "3D Human Modeling" },
+        { ko: "스포츠, 산업 인체공학", en: "Sports & Ergonomics" }
+      ],
+      equipmentIds: ["dev-kine3d", "dev-patent-bike", "optitrack", "amti"],
+      projectIds: ["grant-2025-barup", "grant-2026-boardingpass", "grant-2021-keit", "grant-2018-goodball"],
+      featuredPapers: [
+        {
+          pubId: "2026-kim-jab",
+          badge: { ko: "응용생체역학 SCI", en: "Applied Biomechanics SCI" },
+          figure: "assets/photo-lab-squat.jpg",
+          plainSummary: {
+            ko: "숙련자와 비숙련자의 스쿼트 동작을 3차원 생체역학과 근육 시너지로 비교했습니다. 숙련자는 가장 깊이 앉았을 때 몸통과 다리 근육을 함께 사용해 상체를 곧게 유지한 반면, 비숙련자는 다리 근육에만 의존하는 경향을 보였습니다.",
+            en: "Compared trained vs. untrained squatters in 3D, showing trained lifters coordinate trunk and leg muscles at the bottom to keep a safer upright torso."
           }
         },
         {
-          mediaId: "study-ankle-robot",
-          src: "assets/study-ankle-robot.webp",
-          width: 1100,
-          height: 828,
-          fit: "cover",
-          bg: "#ffffff",
-          title: {
-            ko: "웨어러블 공압 발목 보조 로봇 및 FSR 족저압 깔창 실물",
-            en: "Wearable Pneumatic Ankle-Assist Robot & FSR Insole"
-          },
-          caption: {
-            ko: "출처: Kim & Cohen (2023), Gait & Posture 연구실 자체 촬영 실물. 클릭하면 크게 확인하실 수 있습니다.",
-            en: "Source: Lab hardware photo for Kim & Cohen (2023), Gait & Posture. Click to enlarge."
+          pubId: "2013-kim-ejap",
+          badge: { ko: "응용생리학 저명 SCI", en: "Top Physiology SCI" },
+          figure: "assets/paper-core-train.jpg",
+          plainSummary: {
+            ko: "약한 쪽 허리 근육을 집중 단련하는 편측 신경근 훈련을 8주간 적용했습니다. 훈련 후 갑작스러운 몸통 흔들림에 대한 좌우 허리 근육 비대칭이 크게 줄고 척추 안정성이 높아졌습니다.",
+            en: "Demonstrated that 8 weeks of targeted unilateral core training dramatically reduces left-right back muscle asymmetry and improves spinal stability."
+          }
+        },
+        {
+          pubId: "2019-kim-ctim",
+          badge: { ko: "임상 중재 SCI", en: "Clinical Therapy SCI" },
+          figure: "assets/paper-goodball.jpg",
+          plainSummary: {
+            ko: "목 통증이 있는 어르신을 대상으로 부드러운 공기주입 마사지 볼과 단단한 마사지 공의 효과를 비교했습니다. 부드러운 공이 깊은 연부조직을 더 잘 누르면서도 근육 긴장과 통증은 훨씬 적었습니다.",
+            en: "Compared soft vs. hard massage balls for neck pain, proving soft balls compress deep tissue more effectively with less muscle guarding and discomfort."
+          }
+        },
+        {
+          pubId: "2025-cho-aospt-mhe",
+          badge: { ko: "산업 현장 실증", en: "Industrial Ergonomics" },
+          figure: "",
+          plainSummary: {
+            ko: "손잡이 길이와 각도를 개선한 수동운반장비(청소카트)를 사용할 때 작업자의 허리와 다리 근육 부담이 얼마나 줄어드는지 측정했습니다. 개선된 장비는 밀기, 당기기, 들기 모든 작업에서 척추기립근 부담을 뚜렷하게 낮췄습니다.",
+            en: "Measured real muscular loads during pushing, pulling, and lifting, confirming an ergonomic handle redesign significantly lowers spine muscle strain."
           }
         }
       ],
-      protocol: {
-        ko: "전신 반사 마커와 14대 적외선 모션캡처 카메라(OptiTrack Prime 13), 바닥 매립형 AMTI 지면반력기 2대로 3차원 관절 궤적과 지면반력을 수집하고, Visual3D 역동역학 모델과 무선 초음파, 근전도를 통합하여 분석합니다.",
-        en: "Collects full-body 3D marker trajectories via 14 OptiTrack Prime 13 cameras and ground reaction forces via 2 floor-embedded AMTI force plates, integrating Visual3D inverse dynamics with EMG and ultrasound."
-      },
-      tags: [
-        { ko: "OptiTrack 3D", en: "OptiTrack 3D" },
-        { ko: "Visual3D 역동역학", en: "Visual3D Dynamics" },
-        { ko: "작업 생체역학", en: "Occupational Ergonomics" }
-      ],
-      equipmentIds: ["optitrack", "amti", "emg-delsys", "sonon"],
-      projectIds: ["grant-2025-barup", "grant-2026-boardingpass", "grant-2021-keit"],
-      featuredPubIds: ["2025-cho-aospt-mhe", "2025-banerjee-fresc", "2024-eom-aospt"]
+      featuredPubIds: ["2026-kim-jab", "2013-kim-ejap", "2019-kim-ctim", "2025-cho-aospt-mhe"]
     },
     {
       id: "digital",
       title: {
-        ko: "스마트 기기 및 지역사회 데이터 기반 재활",
-        en: "Digital & Community Data-Driven Rehabilitation"
+        ko: "디지털 헬스케어와 지역사회 재활",
+        en: "Digital Healthcare & Community Rehabilitation"
       },
-      enSubtitle: "Digital & Community Rehabilitation",
-      cardFigure: {
-        mediaId: "study-knhanes-actigraph",
-        src: "assets/study-knhanes-actigraph.webp",
-        width: 1080,
-        height: 592,
-        fit: "cover-center",
-        bg: "#ffffff",
-        alt: {
-          ko: "질병관리청 국민건강영양조사 ActiGraph 허리 가속도계 표준 착용",
-          en: "KDCA KNHANES waist-worn ActiGraph accelerometer protocol"
-        },
-        caption: {
-          ko: "질병관리청 국민건강영양조사(KNHANES) / Park & Hong (2024)",
-          en: "KDCA KNHANES Monitoring / Park & Hong (2024)"
-        }
+      enSubtitle: "AI Apps, Wearables & Public Health",
+      easyQuestion: {
+        ko: "비싼 병원 장비 없이 스마트폰이나 스마트워치만으로도 내 움직임과 재활 운동을 정확히 평가할 수 있을까요?",
+        en: "Can an everyday smartphone or smartwatch accurately track your joint motion and home rehab?"
       },
       desc: {
-        ko: "스마트폰 단일 카메라 기반 관절 가동범위 추정, 스마트워치 가정 재활, 치매 디지털치료제 및 근전도 국가 R&D 동향, 질병관리청 국민건강영양조사 신체활동량 측정조사 운영 연구를 수행합니다.",
-        en: "Explores smartphone single-camera ROM estimation, wearable home rehab, digital therapeutics R&D mapping, and KDCA KNHANES national physical activity monitoring."
+        ko: "스마트폰 카메라와 AI 앱으로 목과 허리 관절 각도를 자동 측정하고, 스마트워치로 뇌졸중 환자의 집 안 재활 운동을 추적하는 자체 소프트웨어를 개발합니다. 또한 질병관리청 국민건강영양조사 등 국가 단위 신체활동 연구를 이끌고 있습니다.",
+        en: "We build AI smartphone apps for spinal joint assessment and smartwatch home-rehab systems, while leading national-scale physical activity monitoring with the Korea Disease Control and Prevention Agency."
       },
-      evidence: {
-        ko: "단일 스마트폰 6방향 경부 ROM 추정 R² = 0.75~0.85(RMSE 4.4~5.9°), 국내 근전도(271건) 및 치매 디지털치료제(34건) 국가 R&D 분석, 스마트워치 가정 재활 99.9% 분류 정확도",
-        en: "Single-smartphone 6-direction cervical ROM R² = 0.75-0.85 (RMSE 4.4-5.9°); national R&D mapping of 271 EMG and 34 dementia DTx grants; 99.9% wearable rehab accuracy."
-      },
-      metrics: [
+      easyPoints: [
         {
-          value: "R² = 0.75~0.85",
-          label: { ko: "단일 스마트폰 6방향 경부 ROM 추정 타당도 (n = 15, RMSE 4.4~5.9°)", en: "Single-Smartphone 6-Way Cervical ROM Validity (n = 15, RMSE 4.4-5.9°)" }
+          ko: "집에서도 스마트폰 앱으로 척추 가동범위(ROM)를 스스로 재고 운동 기록을 관리할 수 있는 AI 재활 앱을 직접 개발합니다.",
+          en: "Develops in-house AI smartphone apps that measure spinal range of motion and track home rehabilitation."
         },
         {
-          value: { ko: "271건 / 34건", en: "271 / 34 Grants" },
-          label: { ko: "국내 근전도(271건) 및 치매 디지털치료제(34건) 국가 R&D 분석", en: "Korean National R&D Mapped: EMG (271) & Dementia DTx (34)" }
+          ko: "스마트워치와 인공지능으로 뇌졸중 환자의 집 안 운동 종류와 횟수를 자동 인식해 병원 밖 재활을 돕습니다.",
+          en: "Uses smartwatches and machine learning to automatically recognize home exercises for chronic stroke survivors."
+        },
+        {
+          ko: "질병관리청 국민건강영양조사, 국립재활원 장애인 지역사회 연계 등 실제 국민 건강과 정책으로 이어지는 연구를 수행합니다.",
+          en: "Leads national public-health monitoring (KNHANES) and community disability rehabilitation programs."
         }
       ],
-      studyDataTable: [
+      gallery: [
         {
-          study: "Park & Hong (2024), AOSPT",
-          sample: { ko: "남성 n = 15, 단일 스마트폰 카메라 vs OptiTrack 14대", en: "15 males, single smartphone camera vs. 14-cam OptiTrack" },
-          finding: { ko: "6방향 경부 ROM 추정 Adjusted R² = 0.747~0.851, RMSE = 4.43~5.85° (전 방향 p < 0.01)", en: "6-direction cervical ROM Adjusted R² = 0.747-0.851, RMSE = 4.43-5.85° (all p < 0.01)" }
+          mediaId: "dev-rom-app",
+          src: "assets/dev-rom-app.jpg",
+          width: 1200,
+          height: 720,
+          fit: "contain",
+          bg: "#f4f6f9",
+          caption: { ko: "연구실 자체개발 AI 척추 관절각도(ROM) 측정 및 맥켄지 재활 앱", en: "In-house AI spinal ROM measurement & McKenzie rehab app" }
         },
         {
-          study: "Kim (2025), AOSPT",
-          sample: { ko: "2020~2024 국내 근전도 국가 R&D 2,095건 → 271건", en: "2020-2024 Korean EMG R&D: 2,095 screened → 271 analyzed" },
-          finding: { ko: "과기정통부, 대학 중심 연구 분포 및 생체신호 센싱, 재활 중재 융합 동향 도출", en: "Mapped MSIT/university funding distribution and biosignal-rehab convergence trends" }
-        },
-        {
-          study: "Yoon & Kim (2023), KJCG",
-          sample: { ko: "2010~2022 치매 디지털치료제 국가 R&D 34건", en: "2010-2022 national dementia digital therapeutics R&D (34 projects)" },
-          finding: { ko: "과기정통부 28건(237억 원) 중심 VR, AI 편중 및 임상 근거 강화 과제 제시", en: "Identified VR/AI concentration across 28 MSIT grants (23.7B KRW) and clinical validation gaps" }
-        },
-        {
-          study: "Chae, Kim et al. (2020), JMIR mHealth",
-          sample: { ko: "스마트워치 IMU + CNN 가정 재활 동작 인식", en: "Smartwatch IMU + CNN home-rehab exercise recognition" },
-          finding: { ko: "가속도+자이로 조합 99.9% (가속도 단독 98.1%) 분류 정확도 달성", en: "Achieved 99.9% classification accuracy with accel+gyro (98.1% accel-only)" }
-        }
-      ],
-      figures: [
-        {
-          mediaId: "study-knhanes-actigraph",
-          src: "assets/study-knhanes-actigraph.webp",
-          width: 1080,
-          height: 592,
+          mediaId: "paper-smartwatch",
+          src: "assets/paper-smartwatch.jpg",
+          width: 800,
+          height: 359,
           fit: "contain",
           bg: "#ffffff",
-          title: {
-            ko: "질병관리청 국민건강영양조사 ActiGraph 허리 가속도계 표준 착용",
-            en: "KDCA KNHANES Standard Waist-Worn ActiGraph Protocol"
-          },
-          caption: {
-            ko: "청주대학교 운동과학연구실 3년 연속 주관(2024~2026) 신체활동량 측정조사 표준 착용 안내. 클릭하면 크게 확인하실 수 있습니다.",
-            en: "Standard protocol for KDCA KNHANES physical activity monitoring led by MSLab (2024-2026). Click to enlarge."
+          caption: { ko: "스마트워치, 스마트폰, AI 기반 뇌졸중 가정 재활 시스템 구조", en: "Smartwatch and ML-based home rehabilitation system" }
+        },
+        {
+          mediaId: "photo-prof-lecture",
+          src: "assets/photo-prof-lecture.jpg",
+          width: 707,
+          height: 530,
+          fit: "cover",
+          bg: "#f4f5f7",
+          caption: { ko: "질병관리청 국민건강영양조사 신체활동량 측정 성과공유회 현장", en: "KDCA KNHANES physical activity monitoring symposium" }
+        }
+      ],
+      tags: [
+        { ko: "자체개발 AI 앱", en: "AI Rehab Apps" },
+        { ko: "웨어러블 가정 재활", en: "Wearable Home Rehab" },
+        { ko: "국민건강영양조사", en: "Public Health" }
+      ],
+      equipmentIds: ["dev-rom-app", "dev-kine3d", "sonon", "optitrack"],
+      projectIds: ["grant-2024-kdca-knhanes", "grant-hong-ai-rom", "grant-2023-nrf-mckenzie", "grant-2021-nrc"],
+      featuredPapers: [
+        {
+          pubId: "2020-chae-jmir",
+          badge: { ko: "디지털헬스 최상위 SCI", en: "Top Digital Health SCI" },
+          figure: "assets/paper-smartwatch.jpg",
+          plainSummary: {
+            ko: "스마트워치와 스마트폰 앱, 머신러닝 모델로 집에서 하는 재활운동의 종류와 횟수를 자동으로 인식하고 기록하는 시스템을 개발했습니다. 만성 뇌졸중 환자 대상 임상 비교연구에서 높은 인식 정확도와 재활 효과를 입증했습니다.",
+            en: "Built a smartwatch and machine-learning home rehab system that automatically tracks upper-limb exercises, validated clinically in chronic stroke survivors."
+          }
+        },
+        {
+          pubId: "2019-park-apmr",
+          badge: { ko: "재활의학 최상위 SCI", en: "Top Rehab Med SCI" },
+          figure: "assets/paper-ann-mas.jpg",
+          plainSummary: {
+            ko: "인공신경망이 임상 전문가가 근육 경직(Modified Ashworth Scale)을 평가하는 판단 과정을 학습하도록 했습니다. 인공지능은 여러 명의 전문가와 82.2% 수준으로 일치하며 객관적인 경직 평가의 가능성을 열었습니다.",
+            en: "Trained an artificial neural network to replicate clinician spasticity ratings (MAS), achieving 82.2% agreement with clinical evaluators."
+          }
+        },
+        {
+          pubId: "2024-park-aospt-ai",
+          badge: { ko: "AI 스마트폰 동작평가", en: "Smartphone AI ROM" },
+          figure: "assets/dev-rom-app.jpg",
+          plainSummary: {
+            ko: "일반 스마트폰 카메라 1대만으로 목 관절의 6방향 움직임 각도를 측정해 고가의 3차원 모션캡처 장비와 비교했습니다. 간편한 스마트폰 촬영만으로도 임상에서 활용할 수 있는 높은 정확도를 확인했습니다.",
+            en: "Validated a single-smartphone AI camera system against 14-camera 3D motion capture for 6-direction cervical range of motion."
+          }
+        },
+        {
+          pubId: "2025-banerjee-fresc",
+          badge: { ko: "미국 NIH 공동연구", en: "NIH Collaboration" },
+          figure: "",
+          plainSummary: {
+            ko: "편측 뇌성마비 아동이 트레드밀을 걸을 때 체중을 일부 지지해 주면 뇌파, 근육 시너지, 보행 패턴이 어떻게 달라지는지 분석했습니다. 20% 체중지지 조건에서 보행의 질이 뚜렷하게 향상됨을 확인했습니다.",
+            en: "Demonstrated that 20% body-weight support improves gait quality and neural modulation during treadmill walking in children with unilateral cerebral palsy."
           }
         }
       ],
-      protocol: {
-        ko: "고가 실험실 장비 없이 임상과 가정에서 활용 가능한 컴퓨터비전 관절 추적, 웨어러블 머신러닝 홈트레이닝 평가, 국가 R&D 과제 데이터 분석 및 질병관리청, 국립재활원 연계 지역사회 신체활동 조사를 수행합니다.",
-        en: "Develops accessible computer-vision ROM tracking, wearable ML home rehabilitation evaluation, national R&D trend mapping, and KDCA/NRC community physical activity programs."
-      },
-      tags: [
-        { ko: "스마트폰 동작평가", en: "Smartphone ROM" },
-        { ko: "디지털치료제 R&D", en: "Digital Therapeutics R&D" },
-        { ko: "국민건강영양조사", en: "KNHANES Activity" }
-      ],
-      equipmentIds: ["sonon", "optitrack", "emg-delsys"],
-      projectIds: ["grant-2024-kdca-knhanes", "grant-2023-nrf-mckenzie", "grant-2021-nrc", "grant-2020-nrf-spine"],
-      featuredPubIds: ["2025-kim-emg-rd", "2024-park-aospt-ai", "2023-yoon-kjcg"]
+      featuredPubIds: ["2020-chae-jmir", "2019-park-apmr", "2024-park-aospt-ai", "2025-banerjee-fresc"]
     }
   ],
 
   /* ========================================================================
-     지도교수 (Principal Investigator)
+     지도교수 (Principal Investigator — 코멘트 8~17 전면 반영, 간결화)
      ======================================================================== */
   pi: {
     id: "kim-yushin",
     photo: "assets/prof-kim-yushin.jpg",
     photoAlt: {
-      ko: "김유신 지도교수 공식 프로필 사진",
-      en: "Official portrait of Prof. Yushin Kim"
+      ko: "김유신 지도교수 프로필 사진",
+      en: "Portrait of Prof. Yushin Kim"
     },
     name: { ko: "김유신 교수", en: "Yushin Kim, PT, Ph.D." },
     enSubtitle: "Yushin Kim, PT, Ph.D.",
@@ -598,12 +600,7 @@ window.MSLAB_DATA = {
       ko: "청주대학교 보건의료과학대학 스포츠재활학과 부교수, 운동과학연구실 지도교수",
       en: "Associate Professor, Dept. of Sports Rehabilitation, Cheongju University (PI, MSLab)"
     },
-    credentials: [
-      { ko: "미국 NIH Associate Investigator", en: "NIH Associate Investigator" },
-      { ko: "KAIST Post-Doc", en: "KAIST Post-Doc" },
-      { ko: "고려대 이학박사", en: "Ph.D., Korea University" },
-      { ko: "KASRaT 수석부회장", en: "SVP, KASRaT" }
-    ],
+    credentials: [],
     orcid: "0000-0002-2003-5740",
     links: [
       { label: "ORCID", url: "https://orcid.org/0000-0002-2003-5740" },
@@ -613,44 +610,34 @@ window.MSLAB_DATA = {
         url: "https://pubmed.ncbi.nlm.nih.gov/?term=Kim+Yushin%5BAuthor%5D+AND+%28Cheongju%5BAffiliation%5D+OR+Bulea%5BAuthor%5D+OR+Damiano%5BAuthor%5D%29"
       }
     ],
-    interests: [
-      { ko: "근육시너지", en: "Muscle Synergy" },
-      { ko: "자세 조절", en: "Postural Control" },
-      { ko: "전기신경억제 (TINI)", en: "TINI" },
-      { ko: "뇌졸중 및 뇌성마비 보행", en: "Neurorehabilitation Gait" },
-      { ko: "스포츠생체역학", en: "Sports Biomechanics" }
-    ],
-    courses: [
-      { ko: "해부학", en: "Human Anatomy" },
-      { ko: "운동학", en: "Kinesiology" },
-      { ko: "운동처방", en: "Exercise Prescription" }
-    ],
+    interests: [],
+    courses: [],
     education: [
       {
-        period: { ko: "2010 ~ 2014", en: "2010 - 2014" },
+        period: { ko: "박사", en: "Ph.D." },
         text: {
-          ko: "고려대학교 보건과학과 재활과학전공 이학박사 (응용신경역학)",
-          en: "Ph.D. in Rehabilitation Science, Korea University"
+          ko: "고려대학교 보건과학과 재활과학전공 이학박사 (신경역학)",
+          en: "Ph.D. in Rehabilitation Science (Neuromechanics), Korea University"
         }
       },
       {
-        period: { ko: "2008 ~ 2010", en: "2008 - 2010" },
+        period: { ko: "석사", en: "M.S." },
         text: {
-          ko: "고려대학교 보건과학과 재활과학전공 보건과학석사",
-          en: "M.S. in Rehabilitation Science, Korea University"
+          ko: "고려대학교 보건과학과 재활과학전공 보건과학석사 (신경역학)",
+          en: "M.S. in Rehabilitation Science (Neuromechanics), Korea University"
         }
       },
       {
-        period: { ko: "2011 ~ 2012", en: "2011 - 2012" },
+        period: { ko: "학부", en: "B.H.S." },
         text: {
-          ko: "삼육대학교 물리치료학과 학사 (학사편입)",
-          en: "B.S. in Physical Therapy, Sahmyook University (Transfer)"
+          ko: "고려대학교 병설 보건대학 물리치료과",
+          en: "Dept. of Physical Therapy, Korea University College of Health Science"
         }
       }
     ],
     career: [
       {
-        period: { ko: "2018 ~ 현재", en: "2018 - Present" },
+        period: { ko: "현임", en: "Current" },
         text: {
           ko: "청주대학교 보건의료과학대학 스포츠재활학과 부교수",
           en: "Associate Professor, Dept. of Sports Rehabilitation, Cheongju University"
@@ -659,22 +646,22 @@ window.MSLAB_DATA = {
       {
         period: { ko: "현임", en: "Current" },
         text: {
-          ko: "미국 국립보건원(NIH) Associate Investigator (#13-CC-0110)",
-          en: "Associate Investigator, NIH Clinical Center (#13-CC-0110)"
+          ko: "미국 국립보건원(NIH) Associate Investigator",
+          en: "Associate Investigator, National Institutes of Health (NIH)"
         }
       },
       {
-        period: { ko: "2016 ~ 2018", en: "2016 - 2018" },
+        period: { ko: "전임", en: "Former" },
         text: {
           ko: "한국과학기술원(KAIST) 기계기술연구소 연수연구원 (Post-Doc.)",
           en: "Postdoctoral Fellow, KAIST Institute for Mechanical Technology"
         }
       },
       {
-        period: { ko: "2014 ~ 2016", en: "2014 - 2016" },
+        period: { ko: "전임", en: "Former" },
         text: {
           ko: "미국 국립보건원(NIH) Clinical Center 재활의학과 Research Fellow",
-          en: "Research Fellow, Dept. of Rehabilitation Medicine, NIH Clinical Center (USA)"
+          en: "Research Fellow, Dept. of Rehabilitation Medicine, NIH Clinical Center"
         }
       },
       {
@@ -687,7 +674,7 @@ window.MSLAB_DATA = {
     ],
     activities: [
       {
-        period: { ko: "2025 ~ 현재", en: "2025 - Present" },
+        period: { ko: "현임", en: "Current" },
         text: {
           ko: "(사)대한스포츠재활사협회(KASRaT) 수석부회장",
           en: "Senior Vice President, Korean Association of Sport Rehabilitators (KASRaT)"
@@ -711,7 +698,7 @@ window.MSLAB_DATA = {
         period: { ko: "전임", en: "Former" },
         text: {
           ko: "식품의약품안전처 의료기기 전문위원",
-          en: "Medical Device Advisory Committee Member, MFDS (Korea)"
+          en: "Medical Device Advisory Committee Member, MFDS"
         }
       },
       {
@@ -725,7 +712,7 @@ window.MSLAB_DATA = {
   },
 
   /* ========================================================================
-     연구원 명단 (Full-time Researchers, 4명 + 저자명 정규화 aliases)
+     대학원생 및 연구원 명단 (4명 + 실사 사진, 과제번호 등 과도한 디테일 제거)
      ======================================================================== */
   members: [
     {
@@ -738,81 +725,130 @@ window.MSLAB_DATA = {
     {
       id: "park-dahoon",
       isPi: false,
+      photo: "assets/member-park-dahoon.jpg",
       name: { ko: "박다훈", en: "DaHoon Park" },
-      role: { ko: "박사과정 (2025~)", en: "Ph.D. (2025-)" },
+      role: { ko: "박사과정, 연구실 실장", en: "Ph.D. Candidate, Lab Manager" },
       affiliation: {
-        ko: "일반대학원 보건의료학과 물리치료전공 (전일제, 본 연구실 석사 2019~2024)",
-        en: "Dept. of Health & Medical Sciences (Physical Therapy), Full-time (M.S. 2019-2024, MSLab)"
+        ko: "일반대학원 보건의료학과 물리치료전공",
+        en: "Dept. of Health & Medical Sciences (Physical Therapy)"
       },
       focus: {
-        ko: "경피 전기신경억제(TINI), 근육시너지, 자세동요, 스마트폰 AI 동작평가 (2025 NRF 박사과정생 연구장려금 PI RS-2025-25434201, 2026 한국장학재단 박사우수장학금)",
-        en: "TINI, Muscle Synergy, Perturbation, Smartphone AI Motion Assessment (2025 NRF Ph.D. Grant PI RS-2025-25434201, 2026 KOSAF Ph.D. Excellence Scholarship)"
+        ko: "경피 전기신경억제(TINI), 근육시너지, 자세동요, 스마트폰 AI 동작평가",
+        en: "TINI, Muscle Synergy, Postural Perturbation, Smartphone AI Motion Assessment"
       },
       aliases: ["DaHoon Park", "Dahoon Park", "Da-Hoon Park", "박다훈"]
     },
     {
       id: "yoon-uiyeol",
       isPi: false,
+      photo: "assets/member-yoon-uiyeol.jpg",
       name: { ko: "윤의열", en: "Ui Yeol Yoon" },
-      role: { ko: "박사과정 (2025~)", en: "Ph.D. (2025-)" },
+      role: { ko: "박사과정", en: "Ph.D. Candidate" },
       affiliation: {
-        ko: "일반대학원 보건의료학과 물리치료전공 (전일제, 본 연구실 석사 2019~2021)",
-        en: "Dept. of Health & Medical Sciences (Physical Therapy), Full-time (M.S. 2019-2021, MSLab)"
+        ko: "일반대학원 보건의료학과 물리치료전공",
+        en: "Dept. of Health & Medical Sciences (Physical Therapy)"
       },
       focus: {
-        ko: "지역사회 재활운동, 치매 디지털치료제 R&D, 골다공증 저항운동, 산학 임상 효용성 검증",
-        en: "Community Rehab, Dementia Digital Therapeutics, Osteoporosis Exercise, Clinical Device Validation"
+        ko: "지역사회 재활운동, 치매 디지털치료제, 골다공증 저항운동, 임상 효용성 검증",
+        en: "Community Rehab, Dementia Digital Therapeutics, Clinical Device Validation"
       },
       aliases: ["Ui Yeol Yoon", "Uiyeol Yoon", "윤의열"]
     },
     {
       id: "cho-minseok",
       isPi: false,
+      photo: "assets/member-cho-minseok.jpg",
       name: { ko: "조민석", en: "Minseok Cho" },
-      role: { ko: "석사과정 (2024~)", en: "M.S. (2024-)" },
+      role: { ko: "석사과정", en: "M.S. Student" },
       affiliation: {
-        ko: "보건의료대학원 스포츠의학과 (전일제)",
-        en: "Dept. of Sports Medicine, Full-time"
+        ko: "보건의료대학원 스포츠의학과",
+        en: "Dept. of Sports Medicine"
       },
       focus: {
-        ko: "비음수 행렬 분해(NMF) 근육시너지, CNN 기반 노인 낙상 위험도 예측, 수동운반장비 생체역학 (2026 NRF 석사과정생 연구장려금 PI)",
-        en: "NMF Muscle Synergy, CNN Fall-Risk Prediction in Older Adults, Ergonomics (2026 NRF M.S. Grant PI)"
+        ko: "근육시너지 분석, AI 기반 노인 낙상 위험도 예측, 수동운반장비 생체역학",
+        en: "Muscle Synergy, AI Fall-Risk Prediction in Older Adults, Ergonomics"
       },
       aliases: ["Minseok Cho", "조민석"]
     },
     {
       id: "yuk-jiyeon",
       isPi: false,
+      photo: "assets/member-yuk-jiyeon.jpg",
       name: { ko: "육지연", en: "Jiyeon Yuk" },
-      role: { ko: "연구원 (2025~)", en: "Researcher (2025-)" },
+      role: { ko: "연구원", en: "Researcher" },
       affiliation: {
-        ko: "청주대학교 산학협력단 소속 전일제 연구원 (본 연구실 석사 2023~2025)",
-        en: "Full-time Researcher, CJU Industry-Academic Cooperation Foundation (M.S. 2023-2025, MSLab)"
+        ko: "청주대학교 산학협력단 연구원",
+        en: "Researcher, CJU Industry-Academic Cooperation Foundation"
       },
       focus: {
-        ko: "뇌손상 보행 근육시너지, 표면근전도 동시활성 패턴 분석 (2024 NRF 연구장려금 PI RS-2024-00466214, 학술대회 대상)",
-        en: "Pathological Gait Muscle Synergy, EMG Co-activation Analysis (2024 NRF Grant PI RS-2024-00466214, KSSPT Grand Prize)"
+        ko: "뇌손상 보행 근육시너지, 표면근전도 동시활성 패턴 분석",
+        en: "Pathological Gait Muscle Synergy, Surface EMG Co-activation Analysis"
       },
       aliases: ["Jiyeon Yuk", "육지연"]
     }
   ],
 
   /* ========================================================================
-     졸업생 명단 (Verified MSLab Master's Alumni, 2명)
+     학부연구원 명단 (기존 홈페이지 5명 + 권순재 포함 6명, 추가 인원 확장 가능)
+     ======================================================================== */
+  undergrads: [
+    {
+      id: "park-jinwoo",
+      photo: "assets/member-park-jinwoo.jpg",
+      name: { ko: "박진우", en: "Jinwoo Park" },
+      role: { ko: "학부연구원", en: "Undergraduate Researcher" },
+      dept: { ko: "스포츠재활학과", en: "Dept. of Sports Rehabilitation" }
+    },
+    {
+      id: "shin-dongseok",
+      photo: "assets/member-shin-dongseok.jpg",
+      name: { ko: "신동석", en: "Dongseok Shin" },
+      role: { ko: "학부연구원", en: "Undergraduate Researcher" },
+      dept: { ko: "스포츠재활학과", en: "Dept. of Sports Rehabilitation" }
+    },
+    {
+      id: "bang-juwon",
+      photo: "assets/member-bang-juwon.jpg",
+      name: { ko: "방주원", en: "Juwon Bang" },
+      role: { ko: "학부연구원", en: "Undergraduate Researcher" },
+      dept: { ko: "스포츠재활학과", en: "Dept. of Sports Rehabilitation" }
+    },
+    {
+      id: "yu-jaewon",
+      photo: "assets/member-yu-jaewon.jpg",
+      name: { ko: "유재원", en: "Jaewon Yu" },
+      role: { ko: "학부연구원", en: "Undergraduate Researcher" },
+      dept: { ko: "스포츠재활학과", en: "Dept. of Sports Rehabilitation" }
+    },
+    {
+      id: "ahn-hyogyun",
+      photo: "assets/member-ahn-hyogyun.jpg",
+      name: { ko: "안효균", en: "Hyogyun Ahn" },
+      role: { ko: "학부연구원", en: "Undergraduate Researcher" },
+      dept: { ko: "스포츠재활학과", en: "Dept. of Sports Rehabilitation" }
+    },
+    {
+      id: "kwon-soonjae",
+      photo: "",
+      name: { ko: "권순재", en: "Soonjae Kwon" },
+      role: { ko: "학부연구원", en: "Undergraduate Researcher" },
+      dept: { ko: "스포츠재활학과", en: "Dept. of Sports Rehabilitation" }
+    }
+  ],
+
+  /* ========================================================================
+     연구실 출신 동문 (현재 소속 기관 명시 — 기존 홈페이지 정보 통합)
      ======================================================================== */
   alumni: [
     {
       id: "kim-jongcheol",
       isAlumni: true,
       name: { ko: "김종철", en: "Jongcheol Kim" },
-      degree: { ko: "석사 졸업 (2024~2026)", en: "M.S. (2024-2026)" },
-      affiliation: {
-        ko: "보건의료대학원 스포츠의학과",
-        en: "Dept. of Sports Medicine"
-      },
+      degree: { ko: "석사 졸업", en: "M.S. Graduate" },
+      currentOrg: { ko: "고려대학교의료원", en: "Korea University Medical Center" },
       focus: {
-        ko: "2024 NRF 석사과정생 연구장려금 PI(RS-2024-00397049), TINI 관절운동시스템 개발, 2024 대한스포츠물리치료학회 최우수상",
-        en: "2024 NRF M.S. Research Grant PI (RS-2024-00397049), TINI Joint Motor System Development, 2024 KSSPT Top Excellence Award"
+        ko: "TINI 관절운동 재활시스템 개발, 한국연구재단 석사과정생 연구장려금 수행",
+        en: "TINI Joint Motor Rehab System, NRF Master's Research Grant"
       },
       actionType: "project",
       projectId: "grant-2024-nrf-ms-kim",
@@ -822,21 +858,160 @@ window.MSLAB_DATA = {
       id: "jeon-yuho",
       isAlumni: true,
       name: { ko: "전유호", en: "Yuho Jeon" },
-      degree: { ko: "석사 졸업 (2019~2021)", en: "M.S. (2019-2021)" },
-      affiliation: {
-        ko: "보건의료대학원 스포츠의학과",
-        en: "Dept. of Sports Medicine"
-      },
+      degree: { ko: "석사 졸업", en: "M.S. Graduate" },
+      currentOrg: { ko: "충북체육회", en: "Chungbuk Sports Council" },
       focus: {
-        ko: "숙련도별 스쿼트 근육 협응 패턴 분석(석사학위논문), 태권도 3D 동작분석, 2021 우수논문상",
-        en: "Squat Muscle Coordination by Skill Level (M.S. Thesis), Taekwondo 3D Motion Analysis, 2021 Best Paper Award"
+        ko: "숙련도별 스쿼트 근육 협응 패턴 분석, 태권도 3차원 동작분석",
+        en: "Squat Muscle Coordination & Taekwondo 3D Motion Analysis"
       },
       aliases: ["Yuho Jeon", "Yu-Ho Jeon", "전유호"]
+    },
+    {
+      id: "jeong-hyeyoung",
+      isAlumni: true,
+      name: { ko: "정혜영", en: "Hyeyoung Jeong" },
+      degree: { ko: "석사 졸업", en: "M.S. Graduate" },
+      currentOrg: { ko: "괴산군보건소", en: "Goesan Public Health Center" },
+      focus: {
+        ko: "농촌 고령자 대상 스마트 홈트레이닝 재활운동 효과 검증",
+        en: "Smart Home-Training Rehabilitation in Rural Older Adults"
+      },
+      actionType: "pub",
+      pubId: "2023-jeong-aospt",
+      aliases: ["Hyeyoung Jeong", "정혜영"]
+    },
+    {
+      id: "eom-geonhee",
+      isAlumni: true,
+      name: { ko: "엄건희", en: "GeonHee Eom" },
+      degree: { ko: "석사 졸업", en: "M.S. Graduate" },
+      currentOrg: { ko: "ABC피트니스", en: "ABC Fitness" },
+      focus: {
+        ko: "숙련자와 비숙련자의 백스쿼트 근육시너지 비교 분석",
+        en: "Back Squat Muscle Synergy Comparison by Training Proficiency"
+      },
+      actionType: "pub",
+      pubId: "2024-eom-aospt",
+      aliases: ["GeonHee Eom", "엄건희"]
     }
   ],
 
   /* ========================================================================
-     실험 및 생체역학 분석 환경 (상단 2열 와이드, 100% 실사 및 실화면)
+     그룹 1: 연구실 자체개발 기술 및 특허 시제품 (6종, 3x2 그리드)
+     ======================================================================== */
+  selfDeveloped: [
+    {
+      id: "dev-kine3d",
+      mediaStyle: "photo-dark",
+      src: "assets/dev-kine3d.jpg",
+      width: 1200,
+      height: 680,
+      category: { ko: "자체개발 3D 모델링", en: "In-House 3D Modeling" },
+      name: { ko: "인체 3D 생체역학 모델링 (Kine-3D)", en: "3D Human Biomechanics Modeling (Kine-3D)" },
+      desc: {
+        ko: "스쿼트, 들기 등 다양한 동작에서 전신 근육과 허리(척추, 디스크)에 걸리는 힘을 3차원 인체 모델로 직관적으로 시각화하는 자체개발 소프트웨어입니다.",
+        en: "In-house 3D human musculoskeletal and lumbar spine modeling software visualizing movement mechanics and spinal loads."
+      },
+      specs: [
+        { k: { ko: "개발 구분", en: "Type" }, v: { ko: "운동과학연구실 자체개발 3D 인체 생체역학 시각화 모델", en: "MSLab In-House 3D Human Biomechanics Visualization Tool" } },
+        { k: { ko: "주요 기능", en: "Features" }, v: { ko: "전신 동작별 근육 활성 및 허리 부담 시각화, 요추 정밀 해부학 모델", en: "Full-body muscle & lumbar load visualization, detailed spine anatomy" } }
+      ],
+      tracks: ["biomechanics", "digital"]
+    },
+    {
+      id: "dev-rom-app",
+      mediaStyle: "cutout",
+      src: "assets/dev-rom-app.jpg",
+      width: 1200,
+      height: 720,
+      category: { ko: "자체개발 재활 앱", en: "In-House Mobile App" },
+      name: { ko: "AI 척추 관절가동범위(ROM) 측정 앱", en: "AI Spinal ROM & McKenzie Rehab App" },
+      desc: {
+        ko: "스마트폰 센서와 AI 알고리즘을 활용해 집에서도 스스로 척추 각도와 재활 운동 수행 기록을 측정하고 추적할 수 있는 자체개발 어플리케이션입니다.",
+        en: "In-house smartphone application using AI and sensors to automatically assess spinal range of motion and track home rehab."
+      },
+      specs: [
+        { k: { ko: "개발 구분", en: "Type" }, v: { ko: "연구실 자체개발 스마트폰 AI 동작 및 ROM 평가 어플리케이션", en: "MSLab In-House AI Motion & Spinal ROM Mobile App" } },
+        { k: { ko: "주요 기능", en: "Features" }, v: { ko: "실시간 관절가동범위(ROM) 자동 판정, 단계별 운동 가이드, 통증(NRS) 및 추이 기록", en: "Automated ROM measurement, exercise guidance, pain & progress tracking" } }
+      ],
+      tracks: ["digital"]
+    },
+    {
+      id: "dev-tini",
+      mediaStyle: "cutout",
+      src: "assets/dev-tini-system.jpg",
+      width: 1200,
+      height: 680,
+      category: { ko: "특허 원천기술", en: "Patented Technology" },
+      name: { ko: "경피 전기신경억제(TINI) 자극 시스템", en: "TINI Electrical Nerve Inhibition System" },
+      desc: {
+        ko: "킬로헤르츠 대역 간섭전류를 피부 위로 안전하게 인가해 통증과 불수의적 근긴장을 편안하게 억제하는 연구실 자체개발 자극 시스템입니다.",
+        en: "Non-invasive kilohertz interferential current system developed in-house for comfortable peripheral nerve inhibition."
+      },
+      specs: [
+        { k: { ko: "관련 특허", en: "Patent" }, v: { ko: "국내 등록 제 10-2238627 호 (말초신경전도 억제를 위한 경피성 전기 신경 자극 장치)", en: "KR Patent No. 10-2238627 (Transcutaneous Electrical Nerve Stimulation Device)" } },
+        { k: { ko: "주요 활용", en: "Application" }, v: { ko: "통증 완화, 뇌졸중 및 뇌성마비 발목 경직 억제 임상 연구", en: "Hypoalgesia and spasticity suppression clinical studies" } }
+      ],
+      tracks: ["tini"]
+    },
+    {
+      id: "dev-cpm",
+      mediaStyle: "cutout",
+      src: "assets/dev-cpm-tini.jpg",
+      width: 500,
+      height: 500,
+      category: { ko: "개량형 재활기기 (특허)", en: "Patented Rehab Device" },
+      name: { ko: "개량형 발목 관절운동(CPM) 재활시스템", en: "Modified Ankle CPM Rehabilitation System" },
+      desc: {
+        ko: "지속적 수동 관절운동(CPM) 기기를 개량하여 경피 전기신경억제(TINI) 자극과 동기화한 관절 가동성 회복 재활기기입니다.",
+        en: "Enhanced continuous passive motion (CPM) ankle device synchronized with TINI nerve inhibition for spasticity rehab."
+      },
+      specs: [
+        { k: { ko: "관련 특허", en: "Patent" }, v: { ko: "국내 등록 제 10-2681128 호 및 국제 PCT 출원 (PCT/KR2023/000285)", en: "KR Patent No. 10-2681128 & PCT/KR2023/000285" } },
+        { k: { ko: "주요 활용", en: "Application" }, v: { ko: "뇌손상 환자의 발목 경직 완화 및 관절가동범위 회복 중재", en: "Ankle spasticity relief and joint mobility recovery" } }
+      ],
+      tracks: ["tini"]
+    },
+    {
+      id: "dev-patent-bike",
+      mediaStyle: "cutout",
+      src: "assets/dev-patent-bike.jpg",
+      width: 1200,
+      height: 680,
+      category: { ko: "특허 개발 운동기기", en: "Patented Exercise Bike" },
+      name: { ko: "발전 보조 충전 운동기기 (특허 자전거)", en: "Power-Generating Smart Exercise Bike (Patented)" },
+      desc: {
+        ko: "연구실 아이디어로 개발해 특허 등록을 마친 실내 운동 자전거로, 페달링 회전력으로 전력을 만들어 스마트폰을 직접 충전하며 기계적 저항을 조절할 수 있습니다.",
+        en: "Patented exercise bicycle conceived by MSLab that converts pedaling power to charge smartphones while offering adjustable mechanical resistance."
+      },
+      specs: [
+        { k: { ko: "관련 특허", en: "Patent" }, v: { ko: "국내 등록 제 10-2757993 호 (발전 보조 및 기계적 저항 조절 기능을 포함하는 운동기기)", en: "KR Patent No. 10-2757993 (Exercise Equipment with Power Generation & Resistance Control)" } },
+        { k: { ko: "핵심 기능", en: "Key Feature" }, v: { ko: "페달링 자체 발전 스마트폰 충전 기능, 운동 속도별 LED 피드백, 기계적 저항 조절", en: "Pedal-powered smartphone charging, LED speed feedback, mechanical resistance control" } }
+      ],
+      tracks: ["biomechanics", "digital"]
+    },
+    {
+      id: "dev-ankle-robot",
+      mediaStyle: "cutout",
+      src: "assets/study-ankle-robot.webp",
+      width: 1100,
+      height: 828,
+      category: { ko: "웨어러블 보행 시제품", en: "Wearable Gait Prototype" },
+      name: { ko: "TINI 연계 웨어러블 발목 보조 로봇", en: "TINI-Integrated Wearable Ankle Robot" },
+      desc: {
+        ko: "공압 구동기, 발바닥 압력 깔창 센서, 전기신경억제(TINI)를 결합해 걸을 때 발목 처짐을 막고 발등굽힘을 보조하는 연구실 실물 시스템입니다.",
+        en: "Wearable prototype integrating pneumatic actuation, pressure insoles, and TINI stimulation to assist ankle dorsiflexion during gait."
+      },
+      specs: [
+        { k: { ko: "핵심 구성", en: "Components" }, v: { ko: "공압 발목 구동기, FSR 족저압 깔창 센서, 경골신경 TINI 모듈", en: "Pneumatic Ankle Actuator, FSR Insole, Tibial-Nerve TINI Module" } },
+        { k: { ko: "검증 연구", en: "Publication" }, v: { ko: "Gait & Posture (2023) 게재, 보행 중 발목 발등굽힘 개선 검증", en: "Published in Gait & Posture (2023)" } }
+      ],
+      tracks: ["tini", "biomechanics"]
+    }
+  ],
+
+  /* ========================================================================
+     그룹 2: 연구실 및 학과 보유 계측장비 (9종, 3x3 무결점 그리드)
      ======================================================================== */
   environments: [
     {
@@ -845,48 +1020,42 @@ window.MSLAB_DATA = {
       width: 1280,
       height: 785,
       fit: "contain-dark",
-      category: { ko: "3차원 역동역학 모델링", en: "3D Inverse Dynamics" },
+      category: { ko: "3차원 역동역학 소프트웨어", en: "3D Inverse Dynamics" },
       name: {
-        ko: "1. 3차원 역동역학 및 근육시너지 분석 (Visual3D v6)",
-        en: "1. 3D Inverse Dynamics & Muscle Synergy Analysis (Visual3D v6)"
+        ko: "1. 3차원 역동역학 및 근육시너지 통합 분석 (Visual3D v6)",
+        en: "1. 3D Inverse Dynamics & Synergy Analysis (Visual3D v6)"
       },
       desc: {
-        ko: "14대 광학식 모션캡처, AMTI 지면반력기 2대, 16채널 무선 표면근전도 데이터를 Visual3D에서 통합하여 6자유도 관절 각도와 모멘트, NMF 근육시너지 지표를 정밀 산출합니다.",
-        en: "Integrates 14-camera 3D motion capture, dual AMTI force plates, and 16-channel wireless EMG in Visual3D to compute 6-DOF joint kinematics, inverse dynamics moments, and NMF muscle synergies."
+        ko: "14대 광학식 모션캡처, 4대 지면반력기(AMTI 2대 + Bertec 2대), 무선 근전도 데이터를 Visual3D에서 통합해 관절 각도, 관절 힘(모멘트), 근육시너지를 정밀하게 계산합니다.",
+        en: "Integrates 14-camera motion capture, 4 force plates (2 AMTI + 2 Bertec), and wireless EMG in Visual3D for full-body joint kinematics and kinetics."
       },
       specs: [
-        { k: { ko: "소프트웨어", en: "Software" }, v: { ko: "C-Motion Visual3D v6 Professional", en: "C-Motion Visual3D v6 Professional" } },
-        { k: { ko: "분석 파이프라인", en: "Pipeline" }, v: { ko: "6자유도(6-DOF) 전신 골격 모델, 역동역학 관절 모멘트 연산", en: "6-DOF Full-Body Skeletal Model & Inverse Dynamics Moments" } },
-        { k: { ko: "연계 분석", en: "Downstream" }, v: { ko: "MATLAB 및 Python 기반 NMF 근육시너지, 신호처리 파이프라인 연동", en: "MATLAB / Python NMF Muscle Synergy & Signal Processing Pipelines" } }
+        { k: { ko: "소프트웨어", en: "Software" }, v: { ko: "C-Motion Visual3D v6 Professional, MATLAB, Python", en: "C-Motion Visual3D v6 Professional, MATLAB, Python" } }
       ],
       tracks: ["biomechanics", "synergy"]
     },
     {
-      id: "study-ankle-robot",
-      src: "assets/study-ankle-robot.webp",
-      width: 1100,
-      height: 828,
-      fit: "contain",
-      category: { ko: "웨어러블 보행 중재 시스템", en: "Wearable Gait Assist" },
+      id: "photo-lab-3d-render",
+      src: "assets/photo-lab-3d-render.jpg",
+      width: 1200,
+      height: 675,
+      fit: "cover",
+      category: { ko: "통합 실험 공간", en: "Integrated Facility" },
       name: {
-        ko: "2. 전기신경억제(TINI) 연계 웨어러블 보행 보조 시스템",
-        en: "2. TINI-Integrated Wearable Pneumatic Gait-Assist System"
+        ko: "2. 동작분석, 지면반력 및 자세교란 통합 계측 환경",
+        en: "2. Integrated Motion, Force-Plate & Perturbation Lab"
       },
       desc: {
-        ko: "공압 구동기, FSR 족저압 깔창, 경골신경 TINI 자극을 통합하여 전유각기 발목 발등굽힘 개선을 검증한 연구실 실물 시스템입니다.",
-        en: "Lab-built system combining pneumatic actuation, FSR pressure insoles, and tibial-nerve TINI stimulation validated for pre-swing ankle dorsiflexion enhancement."
+        ko: "상부 트러스 적외선 카메라, 바닥 매립형 지면반력기, 낙상 방지 천장 하네스, 자세교란 플랫폼이 하나로 연동되어 안전한 실전 움직임 실험을 수행합니다.",
+        en: "Combines overhead optical cameras, floor-embedded force plates, safety harness, and a motorized perturbation platform."
       },
       specs: [
-        { k: { ko: "핵심 구성", en: "Components" }, v: { ko: "웨어러블 공압 발목 구동기, FSR 족저압 깔창 센서, 경골신경 TINI 자극 모듈", en: "Wearable Pneumatic Ankle Actuator, FSR Insole Sensor, Tibial-Nerve TINI Module" } },
-        { k: { ko: "검증 연구", en: "Published Study" }, v: { ko: "Kim & Cohen (2023), Gait & Posture (전유각기 51~61% 발등굽힘 유의 증가, p < 0.05)", en: "Kim & Cohen (2023), Gait & Posture (Significant pre-swing 51-61% dorsiflexion gain, p < 0.05)" } }
+        { k: { ko: "통합 구성", en: "Setup" }, v: { ko: "OptiTrack 14대 + AMTI 2대 + Bertec 2대 + 무선 EMG + 천장 하네스", en: "14 OptiTrack + 2 AMTI + 2 Bertec + Wireless EMG + Safety Harness" } }
       ],
-      tracks: ["tini", "biomechanics"]
+      tracks: ["synergy", "biomechanics"]
     }
   ],
 
-  /* ========================================================================
-     핵심 측정장비 (6종 3x2 무결점 그리드, 공통 #f4f5f7 스튜디오 매트)
-     ======================================================================== */
   equipment: [
     {
       id: "optitrack",
@@ -897,13 +1066,11 @@ window.MSLAB_DATA = {
       category: { ko: "3D 동작분석 (14대)", en: "3D Motion Capture (14 Cams)" },
       name: { ko: "OptiTrack Prime 13", en: "OptiTrack Prime 13" },
       desc: {
-        ko: "상부 트러스에 설치된 14대 적외선 카메라로 전신 반사 마커의 3차원 좌표를 100~240 Hz 고속으로 정밀 계측합니다.",
-        en: "14 truss-mounted infrared optical cameras capturing 3D full-body marker trajectories at 100-240 Hz."
+        ko: "상부 트러스에 설치된 14대 적외선 카메라로 전신 반사 마커의 3차원 움직임을 고속 정밀 계측합니다.",
+        en: "14 infrared optical cameras capturing full-body 3D marker trajectories at high speed."
       },
       specs: [
-        { k: { ko: "보유 규모", en: "Configuration" }, v: { ko: "OptiTrack Prime 13 광학식 적외선 카메라 14대", en: "14 OptiTrack Prime 13 Optical Infrared Cameras" } },
-        { k: { ko: "수집 주파수", en: "Sampling Rate" }, v: { ko: "100~240 Hz 고속 3차원 마커 궤적 추적", en: "100-240 Hz Sub-Millimeter 3D Marker Tracking" } },
-        { k: { ko: "주요 지표", en: "Key Metrics" }, v: { ko: "3차원 관절 각도, 가동범위(ROM), 동작 가변성, 보행 시공간 변수", en: "3D Joint Angles, ROM, Movement Variability, Gait Kinematics" } }
+        { k: { ko: "보유 규모", en: "Configuration" }, v: { ko: "OptiTrack Prime 13 적외선 카메라 14대 (100~240 Hz)", en: "14 OptiTrack Prime 13 Cameras (100-240 Hz)" } }
       ],
       tracks: ["biomechanics", "synergy", "digital"]
     },
@@ -916,15 +1083,30 @@ window.MSLAB_DATA = {
       category: { ko: "무선 근전도 (16채널)", en: "Wireless EMG (16 Ch)" },
       name: { ko: "DELSYS Trigno Avanti", en: "DELSYS Trigno Avanti" },
       desc: {
-        ko: "최대 16개 근육의 표면근전도 신호를 1,000 Hz로 동시 수집하여 NMF 근육시너지와 근협응을 분석합니다.",
-        en: "16-channel wireless surface EMG at 1,000 Hz for NMF muscle synergy and coordination analysis."
+        ko: "최대 16개 근육의 표면근전도 신호를 무선으로 동시 수집해 근육시너지와 근협응을 분석합니다.",
+        en: "16-channel wireless surface EMG system for muscle synergy and coordination analysis."
       },
       specs: [
-        { k: { ko: "채널 구성", en: "Channels" }, v: { ko: "무선 표면근전도 16채널 동시 계측", en: "16-Channel Wireless Surface EMG" } },
-        { k: { ko: "샘플링 속도", en: "Sampling Rate" }, v: { ko: "1,000 Hz 고해상도 근전도 동기 수집", en: "1,000 Hz Synchronized Acquisition" } },
-        { k: { ko: "주요 지표", en: "Key Metrics" }, v: { ko: "NMF 근육시너지, %MVIC 정규화 근활성도, 주동/길항 동시활성", en: "NMF Muscle Synergy, %MVIC Activation, Co-activation Ratio" } }
+        { k: { ko: "채널 구성", en: "Channels" }, v: { ko: "무선 표면근전도 16채널 동시 계측 (1,000 Hz)", en: "16-Channel Wireless Surface EMG (1,000 Hz)" } }
       ],
       tracks: ["synergy", "biomechanics", "tini"]
+    },
+    {
+      id: "bts-freeemg",
+      mediaStyle: "cutout",
+      src: "assets/eq-bts-freeemg.jpg",
+      width: 426,
+      height: 376,
+      category: { ko: "학과 보유 무선 근전도", en: "Dept. Wireless EMG" },
+      name: { ko: "BTS FREEEMG 1000", en: "BTS FREEEMG 1000" },
+      desc: {
+        ko: "스포츠재활학과가 보유한 초소형, 경량 무선 표면근전도 시스템으로 동작 방해 없이 현장 및 실습 근활성 측정에 활용합니다.",
+        en: "Ultralight wireless surface EMG system owned by the department for unrestricted field and lab muscle activity assessment."
+      },
+      specs: [
+        { k: { ko: "보유 구분", en: "Ownership" }, v: { ko: "청주대학교 스포츠재활학과 보유 무선 표면근전도 (BTS Bioengineering)", en: "Dept. of Sports Rehabilitation Wireless sEMG (BTS Bioengineering)" } }
+      ],
+      tracks: ["synergy", "biomechanics"]
     },
     {
       id: "amti",
@@ -932,54 +1114,16 @@ window.MSLAB_DATA = {
       src: "assets/eq-amti-forceplate.jpg",
       width: 1024,
       height: 695,
-      category: { ko: "지면반력기 (2대)", en: "Force Plates (2 Units)" },
-      name: { ko: "AMTI 지면반력기 2대", en: "Dual AMTI Force Plates" },
+      category: { ko: "지면반력기 (총 4대)", en: "Force Plates (4 Units)" },
+      name: { ko: "지면반력기 (AMTI 2대, Bertec 2대)", en: "Force Plates (2 AMTI + 2 Bertec)" },
       desc: {
-        ko: "보행로 바닥에 매립된 BP400600, BMS400600 2대로 보행 및 스쿼트 중 3축 지면반력(GRF)과 관절 모멘트를 계측합니다.",
-        en: "Floor-embedded AMTI BP400600 and BMS400600 force plates capturing 3-axis ground reaction forces and joint moments."
+        ko: "보행로 매립형 AMTI 2대(BP400600, BMS400600)와 Bertec 지면반력기 2대, 총 4대로 보행, 스쿼트, 점프 시 3축 지면반력과 관절 모멘트를 계측합니다.",
+        en: "Four 3-axis force plates (2 floor-embedded AMTI + 2 Bertec) measuring ground reaction forces, CoP, and joint moments."
       },
       specs: [
-        { k: { ko: "보유 모델", en: "Models" }, v: { ko: "AMTI BP400600, BMS400600 바닥 매립형 지면반력기 2대", en: "2 Floor-Embedded AMTI Plates (BP400600, BMS400600)" } },
-        { k: { ko: "계측 채널", en: "Channels" }, v: { ko: "3축 힘(Fx, Fy, Fz) 및 3축 모멘트(Mx, My, Mz), 압력중심(CoP)", en: "6-Component Forces (Fx, Fy, Fz), Moments (Mx, My, Mz) & CoP" } },
-        { k: { ko: "주요 활용", en: "Primary Use" }, v: { ko: "OptiTrack, Visual3D 동기화 역동역학 보행 및 스쿼트 분석", en: "Synchronized Inverse Dynamics for Gait & Squat Biomechanics" } }
+        { k: { ko: "보유 규모", en: "Configuration" }, v: { ko: "AMTI 지면반력기 2대 + Bertec 지면반력기 2대 (총 4대)", en: "2 AMTI Force Plates + 2 Bertec Force Plates (4 Total)" } }
       ],
       tracks: ["biomechanics", "synergy"]
-    },
-    {
-      id: "sonon",
-      mediaStyle: "cutout",
-      src: "assets/eq-sonon.jpg",
-      width: 721,
-      height: 558,
-      category: { ko: "무선 초음파 영상", en: "Wireless Ultrasound" },
-      name: { ko: "SONON 300L 무선 초음파", en: "SONON 300L Wireless Ultrasound" },
-      desc: {
-        ko: "선형 무선 초음파 탐촉자와 태블릿을 연동하여 배가로근 등 심부 근육의 두께와 연부조직 형태를 비침습적으로 측정합니다.",
-        en: "Linear wireless ultrasound probe linked to a tablet for non-invasive deep muscle thickness and soft-tissue imaging."
-      },
-      specs: [
-        { k: { ko: "장비 모델", en: "Model" }, v: { ko: "HEALCERION SONON 300L 선형 무선 초음파", en: "HEALCERION SONON 300L Linear Wireless Ultrasound" } },
-        { k: { ko: "주요 지표", en: "Key Metrics" }, v: { ko: "배가로근 등 심부 근육 두께, 좌우 근비대칭, 연부조직 압박 특성", en: "Deep Muscle Thickness (TrA), Asymmetry, Soft-Tissue Compression" } }
-      ],
-      tracks: ["biomechanics", "digital"]
-    },
-    {
-      id: "vonfrey",
-      mediaStyle: "photo",
-      src: "assets/eq-vonfrey.jpg",
-      width: 800,
-      height: 410,
-      category: { ko: "감각 역치 평가 (20종)", en: "Sensory Threshold (20-Piece)" },
-      name: { ko: "Aesthesio Von Frey 필라멘트", en: "Aesthesio Von Frey Filaments" },
-      desc: {
-        ko: "20단계 규격화 압력 필라멘트 세트로 피부 촉각 역치와 TINI 전기자극 전후 말초 감각 민감도를 정량 평가합니다.",
-        en: "20-piece calibrated monofilament set quantifying cutaneous tactile thresholds before and after TINI modulation."
-      },
-      specs: [
-        { k: { ko: "장비 구성", en: "Configuration" }, v: { ko: "Aesthesio Precision Tactile Sensory Evaluator (20종 풀세트)", en: "Aesthesio Precision Tactile Sensory Evaluator (20-Piece Kit)" } },
-        { k: { ko: "주요 지표", en: "Key Metrics" }, v: { ko: "피부 촉각 역치(g), TINI 적용 전후 말초 감각 억제 평가", en: "Cutaneous Tactile Threshold (g), Peripheral Nerve Inhibition" } }
-      ],
-      tracks: ["tini"]
     },
     {
       id: "perturbation",
@@ -990,23 +1134,84 @@ window.MSLAB_DATA = {
       category: { ko: "자세교란 플랫폼", en: "Perturbation Platform" },
       name: { ko: "자세교란 이동 플랫폼", en: "Motorized Perturbation Platform" },
       desc: {
-        ko: "선형 구동부로 예기치 않은 지지면 이동을 유발하고, 내장 Bertec 지면반력기(1,000 Hz)와 천장 하네스로 낙상저항력을 계측합니다.",
-        en: "Linear-actuator support-surface translator with a built-in Bertec force plate (1,000 Hz) and overhead safety harness."
+        ko: "예기치 않은 지면 이동을 유발하고 내장 지면반력기와 천장 안전 하네스로 낙상저항력과 자세 회복 반응을 안전하게 계측합니다.",
+        en: "Triggers unexpected surface translations with an embedded force plate and safety harness to quantify fall resistance."
       },
       specs: [
-        { k: { ko: "구동 및 내장 지면반력기", en: "Actuator & Force Plate" }, v: { ko: "선형 구동부 + 플랫폼 내장 Bertec 지면반력기 (1,000 Hz)", en: "Linear Translation Actuator + Built-in Bertec Force Plate (1,000 Hz)" } },
-        { k: { ko: "안전 설비", en: "Safety" }, v: { ko: "천장 레일 안전 하네스 및 비상 정지 안전 장치", en: "Overhead Ceiling Safety Harness & Emergency Stop Interlock" } },
-        { k: { ko: "주요 지표", en: "Key Metrics" }, v: { ko: "압력중심(CoP) 이동, 반사적 근활성 개시 지연, 자세 조절 시너지", en: "CoP Excursion, Reflex Onset Latency, Reactive Muscle Synergy" } }
+        { k: { ko: "주요 기능", en: "Function" }, v: { ko: "선형 구동 지면 이동 유발, 내장 지면반력기 및 천장 하네스 연동", en: "Linear surface translation with embedded force plate & safety harness" } }
       ],
-      tracks: ["synergy", "biomechanics"]
+      tracks: ["synergy"]
+    },
+    {
+      id: "sonon",
+      mediaStyle: "cutout",
+      src: "assets/eq-sonon.jpg",
+      width: 721,
+      height: 558,
+      category: { ko: "무선 초음파 영상", en: "Wireless Ultrasound" },
+      name: { ko: "SONON 300L 무선 초음파", en: "SONON 300L Wireless Ultrasound" },
+      desc: {
+        ko: "무선 초음파 탐촉자와 태블릿을 연동해 배가로근 등 심부 근육의 두께와 연부조직 형태를 비침습적으로 확인합니다.",
+        en: "Wireless linear ultrasound linked to a tablet for non-invasive deep muscle thickness and soft-tissue imaging."
+      },
+      specs: [
+        { k: { ko: "장비 모델", en: "Model" }, v: { ko: "HEALCERION SONON 300L 선형 무선 초음파", en: "HEALCERION SONON 300L Linear Wireless Ultrasound" } }
+      ],
+      tracks: ["biomechanics", "digital"]
+    },
+    {
+      id: "microfet2",
+      mediaStyle: "cutout",
+      src: "assets/eq-microfet2.jpg",
+      width: 598,
+      height: 359,
+      category: { ko: "디지털 근력계", en: "Digital Dynamometer" },
+      name: { ko: "Hoggan MicroFET2 근력계", en: "Hoggan MicroFET2 Dynamometer" },
+      desc: {
+        ko: "관절별 최대 근력을 디지털 수치로 정밀하게 측정하는 휴대용 도수 근력계(Handheld Dynamometer)입니다.",
+        en: "Portable digital handheld dynamometer for precise quantitative joint strength testing."
+      },
+      specs: [
+        { k: { ko: "장비 모델", en: "Model" }, v: { ko: "Hoggan Scientific MicroFET2 디지털 휴대용 근력계", en: "Hoggan Scientific MicroFET2 Digital Handheld Dynamometer" } }
+      ],
+      tracks: ["biomechanics", "tini"]
+    },
+    {
+      id: "dynamometer",
+      mediaStyle: "cutout",
+      src: "assets/eq-dynamometer.jpg",
+      width: 900,
+      height: 603,
+      category: { ko: "밀기/당기기 동력계", en: "Push-Pull Dynamometer" },
+      name: { ko: "Baseline Push-Pull 동력계", en: "Baseline Push-Pull Dynamometer" },
+      desc: {
+        ko: "밀기와 당기기 근력, 작업 현장의 인체공학적 힘 부하를 간편하게 측정하는 기계식 동력계입니다.",
+        en: "Mechanical push-pull force gauge used for muscle strength and ergonomic load assessments."
+      },
+      specs: [
+        { k: { ko: "장비 모델", en: "Model" }, v: { ko: "Baseline Push-Pull Force Gauge 동력계", en: "Baseline Push-Pull Force Gauge Dynamometer" } }
+      ],
+      tracks: ["biomechanics"]
+    },
+    {
+      id: "vonfrey",
+      mediaStyle: "photo",
+      src: "assets/eq-vonfrey.jpg",
+      width: 800,
+      height: 410,
+      category: { ko: "감각 역치 평가 (20종)", en: "Sensory Threshold (20-Piece)" },
+      name: { ko: "Aesthesio Von Frey 필라멘트", en: "Aesthesio Von Frey Filaments" },
+      desc: {
+        ko: "20단계 규격 압력 필라멘트로 피부 촉각 역치와 전기자극 전후 말초 감각 민감도를 정량 평가합니다.",
+        en: "20-piece calibrated monofilament set for cutaneous tactile threshold assessment."
+      },
+      specs: [
+        { k: { ko: "장비 구성", en: "Configuration" }, v: { ko: "Aesthesio Precision Tactile Sensory Evaluator (20종 풀세트)", en: "Aesthesio 20-Piece Tactile Sensory Kit" } }
+      ],
+      tracks: ["tini"]
     }
   ],
 
-  /* ========================================================================
-     학술 논문 (MSLab 2018~2026: 52편 + 이전 주요 업적 2010~2017: 12편 = 64편)
-     - 2018~2026 분류 검증 완료: intl 24편 + kci 27편 + invited 1편 = 52편
-     - 2023 Gait & Posture 저자명 교정 반영: "Yushin Kim, Ezra Cohen"
-     ======================================================================== */
   publications: [
     /* ---------- 2026 (2편: intl 1, kci 1) ---------- */
     {
@@ -2063,80 +2268,244 @@ window.MSLAB_DATA = {
   ],
 
   /* ========================================================================
-     특허 (4건), 학술 수상 (4건), 저서 (1건) — 총 9건
+     국내외 특허 전체 (총 18건: 국내 등록 9건 + 국제 PCT/미국 및 국내 출원 9건)
      ======================================================================== */
   patents: [
+    // --- 국내 등록 특허 (9건) ---
+    {
+      id: "patent-10-3041808",
+      group: "registered",
+      year: "2026",
+      title: {
+        ko: "장애인과 부처간 연계를 위한 통합 건강관리 플랫폼 서비스 제공시스템 및 방법",
+        en: "Integrated Health Management Platform System and Method for Connecting People with Disabilities and Government Ministries"
+      },
+      inventors: { ko: "특허권자: 대한민국(국립재활원장), 청주대학교 산학협력단", en: "Assignees: Republic of Korea (NRC), Cheongju Univ. IACF" },
+      detail: { ko: "등록 제 10-3041808 호", en: "KR Patent No. 10-3041808" },
+      status: { ko: "특허 등록", en: "Registered" },
+      accent: true
+    },
+    {
+      id: "patent-10-2776439",
+      group: "registered",
+      year: "2025",
+      title: {
+        ko: "평발 교정기",
+        en: "Flatfoot Correction Orthosis"
+      },
+      inventors: { ko: "특허권자: 청주대학교 산학협력단", en: "Assignee: Cheongju Univ. IACF" },
+      detail: { ko: "등록 제 10-2776439 호", en: "KR Patent No. 10-2776439" },
+      status: { ko: "특허 등록", en: "Registered" },
+      accent: true
+    },
+    {
+      id: "patent-10-2757993",
+      group: "registered",
+      year: "2025",
+      title: {
+        ko: "발전 보조 및 기계적 저항 조절 기능을 포함하는 운동기기",
+        en: "Exercise Equipment with Electric Power Generation Assistance and Mechanical Resistance Control"
+      },
+      inventors: { ko: "특허권자: 청주대학교 산학협력단", en: "Assignee: Cheongju Univ. IACF" },
+      detail: { ko: "등록 제 10-2757993 호 (페달링 스마트폰 충전 특허 자전거)", en: "KR Patent No. 10-2757993 (Pedal-Powered Smart Charging Bike)" },
+      status: { ko: "특허 등록", en: "Registered" },
+      accent: true
+    },
+    {
+      id: "patent-10-2694054",
+      group: "registered",
+      year: "2024",
+      title: {
+        ko: "장애인 재활 및 건강관리를 위한 연계서비스 제공시스템 및 방법",
+        en: "Linked Rehabilitation and Health Management Service System and Method for People with Disabilities"
+      },
+      inventors: { ko: "특허권자: 대한민국", en: "Assignee: Republic of Korea" },
+      detail: { ko: "등록 제 10-2694054 호", en: "KR Patent No. 10-2694054" },
+      status: { ko: "특허 등록", en: "Registered" },
+      accent: true
+    },
+    {
+      id: "patent-10-2681128",
+      group: "registered",
+      year: "2024",
+      title: {
+        ko: "전기신경전도억제를 이용한 관절운동 재활시스템 및 방법",
+        en: "System and Method for Joint Movement Rehabilitation Using Transcutaneous Interferential-Current Nerve Inhibition"
+      },
+      inventors: { ko: "특허권자: 청주대학교 산학협력단", en: "Assignee: Cheongju Univ. IACF" },
+      detail: { ko: "등록 제 10-2681128 호 (TINI 연계 개량형 CPM 재활시스템)", en: "KR Patent No. 10-2681128 (TINI-Integrated CPM System)" },
+      status: { ko: "특허 등록", en: "Registered" },
+      accent: true
+    },
     {
       id: "patent-10-2238627",
+      group: "registered",
       year: "2021",
       title: {
         ko: "말초신경전도 억제를 위한 경피성 전기 신경 자극 장치 및 그 제어방법",
         en: "Transcutaneous Electrical Nerve Stimulation Device and Control Method for Peripheral Nerve Conduction Inhibition"
       },
-      inventors: {
-        ko: "발명자: 김유신",
-        en: "Inventor: Yushin Kim"
-      },
-      detail: {
-        ko: "등록 제 10-2238627 호 (출원 2019.01.16, 등록 2021.04.05)",
-        en: "KR Patent No. 10-2238627 (Filed 2019.01.16, Registered 2021.04.05)"
-      },
+      inventors: { ko: "특허권자: 청주대학교 산학협력단", en: "Assignee: Cheongju Univ. IACF" },
+      detail: { ko: "등록 제 10-2238627 호", en: "KR Patent No. 10-2238627" },
       status: { ko: "특허 등록", en: "Registered" },
       accent: true
     },
     {
       id: "patent-10-2122907",
+      group: "registered",
       year: "2020",
       title: {
         ko: "상지 관절 안정화 운동을 위한 운동보조기",
         en: "Exercise Assist Device for Upper Extremity Joint Stabilization Training"
       },
-      inventors: {
-        ko: "발명자: 김유신, 박성현",
-        en: "Inventors: Yushin Kim, Seong-Hyeon Park"
-      },
-      detail: {
-        ko: "등록 제 10-2122907 호 (출원 2018.12.28, 등록 2020.06.09)",
-        en: "KR Patent No. 10-2122907 (Filed 2018.12.28, Registered 2020.06.09)"
-      },
+      inventors: { ko: "특허권자: 청주대학교 산학협력단", en: "Assignee: Cheongju Univ. IACF" },
+      detail: { ko: "등록 제 10-2122907 호", en: "KR Patent No. 10-2122907" },
       status: { ko: "특허 등록", en: "Registered" },
       accent: true
     },
     {
       id: "patent-10-2110938",
+      group: "registered",
       year: "2020",
       title: {
         ko: "발 처짐 방지 기능을 갖는 보행 재활 보조 장치",
         en: "Gait Rehabilitation Assistive Device with Foot-Drop Prevention"
       },
-      inventors: {
-        ko: "발명자: 김유신, 박성현",
-        en: "Inventors: Yushin Kim, Seong-Hyeon Park"
-      },
-      detail: {
-        ko: "등록 제 10-2110938 호 (출원 2018.12.28, 등록 2020.05.08)",
-        en: "KR Patent No. 10-2110938 (Filed 2018.12.28, Registered 2020.05.08)"
-      },
+      inventors: { ko: "특허권자: 청주대학교 산학협력단", en: "Assignee: Cheongju Univ. IACF" },
+      detail: { ko: "등록 제 10-2110938 호", en: "KR Patent No. 10-2110938" },
       status: { ko: "특허 등록", en: "Registered" },
       accent: true
     },
     {
       id: "patent-10-2073093",
+      group: "registered",
       year: "2020",
       title: {
         ko: "신체 균형 측정 시스템",
         en: "Body Balance Measurement System"
       },
-      inventors: {
-        ko: "발명자: 김유신, 박성현",
-        en: "Inventors: Yushin Kim, Seong-Hyeon Park"
-      },
-      detail: {
-        ko: "등록 제 10-2073093 호 (출원 2018.07.10, 등록 2020.01.29)",
-        en: "KR Patent No. 10-2073093 (Filed 2018.07.10, Registered 2020.01.29)"
-      },
+      inventors: { ko: "특허권자: 청주대학교 산학협력단", en: "Assignee: Cheongju Univ. IACF" },
+      detail: { ko: "등록 제 10-2073093 호", en: "KR Patent No. 10-2073093" },
       status: { ko: "특허 등록", en: "Registered" },
       accent: true
+    },
+    // --- 국제(PCT, 미국) 및 국내 출원 특허 (9건) ---
+    {
+      id: "patent-pct-2023-000285",
+      group: "filed",
+      year: "2023",
+      title: {
+        ko: "전기신경전도억제를 이용한 관절운동 재활시스템 및 방법 (PCT 국제출원)",
+        en: "System and Method for Joint Movement Rehabilitation Using Transcutaneous Nerve Inhibition (PCT)"
+      },
+      inventors: { ko: "출원인: 청주대학교 산학협력단", en: "Applicant: Cheongju Univ. IACF" },
+      detail: { ko: "국제출원 PCT/KR2023/000285", en: "PCT/KR2023/000285" },
+      status: { ko: "PCT 국제출원", en: "PCT Filed" },
+      accent: false
+    },
+    {
+      id: "patent-10-2019-0073323",
+      group: "filed",
+      year: "2019",
+      title: {
+        ko: "근육시너지 라이브러리를 이용한 운동 코칭 시스템 및 근육시너지 특성 산출방법",
+        en: "Motor Performance Coaching System Based on Muscle Synergy Library"
+      },
+      inventors: { ko: "출원인: 청주대학교 산학협력단", en: "Applicant: Cheongju Univ. IACF" },
+      detail: { ko: "출원 제 10-2019-0073323 호", en: "KR Application No. 10-2019-0073323" },
+      status: { ko: "특허 출원", en: "Filed" },
+      accent: false
+    },
+    {
+      id: "patent-10-2017-0178687",
+      group: "filed",
+      year: "2017",
+      title: {
+        ko: "전극 어레이를 구비하는 운동 보조 장치 및 그 제어 방법",
+        en: "Exercise Assist Device with Electrode Array and Control Method"
+      },
+      inventors: { ko: "출원인: 한국과학기술원(KAIST)", en: "Applicant: KAIST" },
+      detail: { ko: "출원 제 10-2017-0178687 호", en: "KR Application No. 10-2017-0178687" },
+      status: { ko: "특허 출원", en: "Filed" },
+      accent: false
+    },
+    {
+      id: "patent-10-2017-0078606",
+      group: "filed",
+      year: "2017",
+      title: {
+        ko: "하이브리드형 운동 보조 장치",
+        en: "Hybrid Exercise Assistive Device"
+      },
+      inventors: { ko: "출원인: 한국과학기술원(KAIST)", en: "Applicant: KAIST" },
+      detail: { ko: "출원 제 10-2017-0078606 호", en: "KR Application No. 10-2017-0078606" },
+      status: { ko: "특허 출원", en: "Filed" },
+      accent: false
+    },
+    {
+      id: "patent-10-2017-0051050",
+      group: "filed",
+      year: "2017",
+      title: {
+        ko: "운동 보조 장치 및 그 제어 방법 (분할출원)",
+        en: "Exercise Assistive Device and Control Method (Divisional)"
+      },
+      inventors: { ko: "출원인: 한국과학기술원(KAIST)", en: "Applicant: KAIST" },
+      detail: { ko: "출원 제 10-2017-0051050 호", en: "KR Application No. 10-2017-0051050" },
+      status: { ko: "특허 출원", en: "Filed" },
+      accent: false
+    },
+    {
+      id: "patent-10-2017-0050876",
+      group: "filed",
+      year: "2017",
+      title: {
+        ko: "운동 보조 장치 및 그 제어 방법",
+        en: "Exercise Assistive Device and Control Method"
+      },
+      inventors: { ko: "출원인: 한국과학기술원(KAIST)", en: "Applicant: KAIST" },
+      detail: { ko: "출원 제 10-2017-0050876 호", en: "KR Application No. 10-2017-0050876" },
+      status: { ko: "특허 출원", en: "Filed" },
+      accent: false
+    },
+    {
+      id: "patent-10-2017-0001390",
+      group: "filed",
+      year: "2017",
+      title: {
+        ko: "전기적 신경 차단을 이용한 불수의적 운동 억제와 수의적 운동 보조 장치를 결합한 재활 치료 장치 및 그 제어 방법",
+        en: "Rehabilitation Device Combining Electrical Nerve Block and Voluntary Motion Assistance"
+      },
+      inventors: { ko: "출원인: 한국과학기술원(KAIST)", en: "Applicant: KAIST" },
+      detail: { ko: "출원 제 10-2017-0001390 호", en: "KR Application No. 10-2017-0001390" },
+      status: { ko: "특허 출원", en: "Filed" },
+      accent: false
+    },
+    {
+      id: "patent-10-2016-0096159",
+      group: "filed",
+      year: "2016",
+      title: {
+        ko: "피부 자극 장치",
+        en: "A Skin Stimulating Device"
+      },
+      inventors: { ko: "발명자: 김유신", en: "Inventor: Yushin Kim" },
+      detail: { ko: "출원 제 10-2016-0096159 호", en: "KR Application No. 10-2016-0096159" },
+      status: { ko: "특허 출원", en: "Filed" },
+      accent: false
+    },
+    {
+      id: "patent-us-62-354254",
+      group: "filed",
+      year: "2016",
+      title: {
+        ko: "A Skin Stimulating Device (피부 자극 장치, 미국 가출원)",
+        en: "A Skin Stimulating Device (US Provisional)"
+      },
+      inventors: { ko: "발명자: 김유신", en: "Inventor: Yushin Kim" },
+      detail: { ko: "미국 출원 US 62/354,254", en: "US Provisional App. 62/354,254" },
+      status: { ko: "미국 출원", en: "US Filed" },
+      accent: false
     }
   ],
 
@@ -2147,14 +2516,8 @@ window.MSLAB_DATA = {
         ko: "박사우수장학금 (이공계, AI우수장학부)",
         en: "Ph.D. Excellence Scholarship (STEM, AI Excellence Track)"
       },
-      recipients: {
-        ko: "박다훈",
-        en: "DaHoon Park"
-      },
-      venue: {
-        ko: "한국장학재단 (KOSAF)",
-        en: "Korea Student Aid Foundation (KOSAF)"
-      },
+      recipients: { ko: "박다훈", en: "DaHoon Park" },
+      venue: { ko: "한국장학재단 (KOSAF)", en: "Korea Student Aid Foundation (KOSAF)" },
       badge: { ko: "장학금 선정", en: "Scholarship" },
       accent: true
     },
@@ -2164,31 +2527,19 @@ window.MSLAB_DATA = {
         ko: "대상 (우수포스터) — Muscle co-activation patterns of pathological gait in patients with brain injury using muscle synergy analysis",
         en: "Grand Prize (Best Poster) — Muscle co-activation patterns of pathological gait in patients with brain injury using muscle synergy analysis"
       },
-      recipients: {
-        ko: "육지연, 박다훈, 김유신",
-        en: "Jiyeon Yuk, DaHoon Park, Yushin Kim"
-      },
-      venue: {
-        ko: "2024 파리 올림픽 및 패럴림픽 기념 대한스포츠물리치료학회 학술대회 (2024.11.09)",
-        en: "2024 KSSPT Annual Conference (Nov 9, 2024)"
-      },
+      recipients: { ko: "육지연, 박다훈, 김유신", en: "Jiyeon Yuk, DaHoon Park, Yushin Kim" },
+      venue: { ko: "대한스포츠물리치료학회 학술대회", en: "KSSPT Annual Conference" },
       badge: { ko: "대상", en: "Grand Prize" },
       accent: true
     },
     {
       year: "2024",
       title: {
-        ko: "최우수상 — The Effects of Kilohertz Interferential Current for Nerve Inhibition on Gait Kinematics in Individuals with Brain Injury: A Pilot Study",
-        en: "Top Excellence Award — The Effects of Kilohertz Interferential Current for Nerve Inhibition on Gait Kinematics in Individuals with Brain Injury: A Pilot Study"
+        ko: "최우수상 — The Effects of Kilohertz Interferential Current for Nerve Inhibition on Gait Kinematics in Individuals with Brain Injury",
+        en: "Top Excellence Award — The Effects of Kilohertz Interferential Current for Nerve Inhibition on Gait Kinematics in Individuals with Brain Injury"
       },
-      recipients: {
-        ko: "김종철, 박다훈, 김유신",
-        en: "Jongcheol Kim, DaHoon Park, Yushin Kim"
-      },
-      venue: {
-        ko: "2024 대한스포츠물리치료학회 학술대회 (2024.11.09)",
-        en: "2024 KSSPT Annual Conference (Nov 9, 2024)"
-      },
+      recipients: { ko: "김종철, 박다훈, 김유신", en: "Jongcheol Kim, DaHoon Park, Yushin Kim" },
+      venue: { ko: "대한스포츠물리치료학회 학술대회", en: "KSSPT Annual Conference" },
       badge: { ko: "최우수상", en: "Top Excellence" },
       accent: true
     },
@@ -2198,14 +2549,8 @@ window.MSLAB_DATA = {
         ko: "우수상 (우수포스터) — The Status of Electromyography Related National R&D Projects",
         en: "Excellence Award (Best Poster) — The Status of Electromyography Related National R&D Projects"
       },
-      recipients: {
-        ko: "박다훈, 김유신",
-        en: "DaHoon Park, Yushin Kim"
-      },
-      venue: {
-        ko: "2024 파리 올림픽 및 패럴림픽 기념 대한스포츠물리치료학회 학술대회 (2024.11.09)",
-        en: "2024 KSSPT Annual Conference (Nov 9, 2024)"
-      },
+      recipients: { ko: "박다훈, 김유신", en: "DaHoon Park, Yushin Kim" },
+      venue: { ko: "대한스포츠물리치료학회 학술대회", en: "KSSPT Annual Conference" },
       badge: { ko: "우수상", en: "Excellence" },
       accent: true
     },
@@ -2215,14 +2560,8 @@ window.MSLAB_DATA = {
         ko: "우수 논문상 — 태권도 숙련도 차이에 따른 돌려차기 운동 가변성 비교 분석",
         en: "Best Paper Award — Comparative Analysis of Movement Variability in Taekwondo Roundhouse Kick by Skill Level"
       },
-      recipients: {
-        ko: "전유호, 지용석, 김유신",
-        en: "Yuho Jeon, Yong-Seok Ji, Yushin Kim"
-      },
-      venue: {
-        ko: "대한무도학회 (2021.03.30)",
-        en: "Korean Alliance of Martial Arts (Mar 30, 2021)"
-      },
+      recipients: { ko: "전유호, 지용석, 김유신", en: "Yuho Jeon, Yong-Seok Ji, Yushin Kim" },
+      venue: { ko: "대한무도학회", en: "Korean Alliance of Martial Arts" },
       badge: { ko: "우수논문상", en: "Best Paper" },
       accent: true
     }
@@ -2231,470 +2570,377 @@ window.MSLAB_DATA = {
   books: [],
 
   /* ========================================================================
-     대학원생 연구책임자(PI) 연속 선정 하이라이트
+     대학원생 연구장려금 하이라이트 (과제번호 제거, 간결 표기)
      ======================================================================== */
   projectHighlight: {
     title: {
-      ko: "2024~2026년 3년 연속 한국연구재단(NRF) 석박사과정생 연구장려금 연구책임자(PI) 4건 선정",
-      en: "Four Consecutive NRF Graduate Student-PI Research Grants (2024-2026)"
+      ko: "한국연구재단(NRF) 석박사과정생 연구장려금 연속 선정 (4건)",
+      en: "Consecutive NRF Graduate Student Research Grants (4 Awarded)"
     },
     detail: {
-      ko: "김종철(RS-2024-00397049), 육지연(RS-2024-00466214), 박다훈(RS-2025-25434201), 조민석(2026 선정)",
-      en: "Jongcheol Kim (RS-2024-00397049), Jiyeon Yuk (RS-2024-00466214), DaHoon Park (RS-2025-25434201), Minseok Cho (2026)"
+      ko: "박다훈(박사과정), 조민석(석사과정), 육지연(석사 졸업), 김종철(석사 졸업) — 대학원생 주도 독립 연구 수행",
+      en: "DaHoon Park, Minseok Cho, Jiyeon Yuk, and Jongcheol Kim — student-led independent research grants."
     }
   },
 
   /* ========================================================================
-     수행 프로젝트 (Research & Collaborative Projects, 19건)
-     분류: national(7), public(3), industry(4), student(5)
-     상태: ongoing(6), completed(13)
+     수행 프로젝트 (구체적 날짜 및 과제번호 제거 — 구분 + 진행 상태 중심, 홍영기 교수 연구 추가)
      ======================================================================== */
   grants: [
+    // --- 진행 중 (6건) ---
     {
       id: "grant-2025-nrf-core",
       cat: "national",
       catLabel: { ko: "국가 R&D", en: "National R&D" },
-      period: { ko: "2025.09 ~ 2028.08", en: "Sep 2025 - Aug 2028" },
       status: "ongoing",
       statusLabel: { ko: "진행 중", en: "Ongoing" },
-      agency: {
-        ko: "과학기술정보통신부, 한국연구재단(NRF) 핵심연구 유형A",
-        en: "MSIT, National Research Foundation of Korea (NRF) Core Research Grant (Type A)"
-      },
-      code: "RS-2025-24533205",
+      agency: { ko: "과학기술정보통신부, 한국연구재단(NRF)", en: "MSIT, National Research Foundation of Korea (NRF)" },
       title: {
-        ko: "균형상실 반응 기반 낙상저항력 예측모델 개발: 수용력-수행력 통합 멀티모달 분석",
-        en: "Development of a Fall-Resistance Prediction Model Based on Balance-Loss Responses: Integrated Capacity-Performance Multimodal Analysis"
+        ko: "균형상실 반응 기반 낙상저항력 예측모델 개발",
+        en: "Development of a Fall-Resistance Prediction Model Based on Balance-Loss Responses"
       },
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
       outcome: {
-        ko: "비예측 지지면 이동 기반 자세조절 수용력-수행력 멀티모달 예측 프레임워크 구축 수행 중",
-        en: "Developing an integrated capacity-performance multimodal prediction framework under unexpected surface perturbations"
+        ko: "갑작스러운 균형 상실 시 낙상을 막아내는 능력을 예측하는 모델 구축",
+        en: "Building a multimodal prediction model for fall resistance during balance loss"
       }
     },
     {
       id: "grant-2024-kdca-knhanes",
       cat: "public",
-      catLabel: { ko: "정부, 공공 용역", en: "Public Contract" },
-      period: { ko: "2024.01 ~ 2026.12", en: "Jan 2024 - Dec 2026" },
+      catLabel: { ko: "정부, 공공", en: "Public" },
       status: "ongoing",
       statusLabel: { ko: "진행 중", en: "Ongoing" },
-      agency: {
-        ko: "질병관리청 정책연구용역 (3년 연속 주관)",
-        en: "Korea Disease Control and Prevention Agency (KDCA) Policy Research (3 Consecutive Years)"
-      },
-      code: "",
+      agency: { ko: "질병관리청", en: "Korea Disease Control and Prevention Agency (KDCA)" },
       title: {
-        ko: "국민건강영양조사 제9기 3차년도(2024) ~ 제10기 2차년도(2026) 신체활동량 측정조사 운영 및 질 관리",
-        en: "Operation and Quality Management of Physical Activity Monitoring for KNHANES IX-3 (2024) through X-2 (2026)"
+        ko: "국민건강영양조사 신체활동량 측정조사 운영 및 질 관리",
+        en: "Operation and Quality Management of Physical Activity Monitoring for KNHANES"
       },
-      pi: { ko: "주관기관 청주대학교 산학협력단, 연구책임자 김유신", en: "Host: Cheongju University IACF, PI: Yushin Kim" },
+      pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
       outcome: {
-        ko: "전국 단위 ActiGraph 가속도계 배포, 회수, 질 관리 및 신체활동일지 DB 구축",
-        en: "Nationwide ActiGraph accelerometer deployment, retrieval, quality control, and physical activity diary database operations"
+        ko: "전국 단위 신체활동량 측정조사 운영 및 데이터 질 관리 3년 연속 주관",
+        en: "Leading nationwide accelerometer physical activity monitoring for three consecutive years"
+      }
+    },
+    {
+      id: "grant-hong-ai-rom",
+      cat: "public",
+      catLabel: { ko: "정부, 공공", en: "Public" },
+      status: "ongoing",
+      statusLabel: { ko: "진행 중", en: "Ongoing" },
+      agency: { ko: "청주대학교 공동연구 (홍영기 교수 연구실 협력)", en: "Cheongju University Collaborative Study (with Prof. Young-Ki Hong)" },
+      title: {
+        ko: "AI 알고리즘을 활용한 어플리케이션 기반 관절가동범위(ROM) 평가 및 생체역학 분석 연구",
+        en: "Application-Based ROM Evaluation and Biomechanical Analysis Utilizing AI Algorithms"
+      },
+      pi: { ko: "연구책임자 홍영기 교수, 공동연구 운동과학연구실", en: "PI: Prof. Young-Ki Hong, Co-Research: MSLab" },
+      outcome: {
+        ko: "스마트폰 AI 앱을 이용한 척추 관절가동범위 자동 측정 및 3차원 동작분석 타당성 검증",
+        en: "Validating an AI smartphone app for spinal ROM assessment against 3D motion capture"
       }
     },
     {
       id: "grant-2026-boardingpass",
       cat: "industry",
-      catLabel: { ko: "민간, 산학", en: "Industry R&D" },
-      period: { ko: "2026.09 ~ 2027.09", en: "Sep 2026 - Sep 2027" },
+      catLabel: { ko: "민간, 산학", en: "Industry" },
       status: "ongoing",
       statusLabel: { ko: "진행 중", en: "Ongoing" },
-      agency: {
-        ko: "주식회사 보딩패스 (HEIMTA, 민간 산학협력)",
-        en: "BoardingPass Inc. (HEIMTA, Industry-Academic Collaboration)"
-      },
-      code: "IRB 1041107-202608-HR-005-01",
+      agency: { ko: "주식회사 보딩패스 (HEIMTA)", en: "BoardingPass Inc. (HEIMTA)" },
       title: {
-        ko: "근골격계 회복을 위한 웨어러블 복합자극기의 사용성 및 효용성 평가",
-        en: "Usability and Efficacy Evaluation of a Wearable Multi-Modal Stimulator for Musculoskeletal Recovery"
+        ko: "근골격계 회복을 위한 웨어러블 복합자극 디바이스의 사용성 및 효용성 평가 연구",
+        en: "Usability and Efficacy Evaluation of a Wearable Multi-Modal Recovery Device"
       },
-      pi: { ko: "연구책임자 김유신, 담당 윤의열", en: "PI: Yushin Kim, Lead Researcher: Ui Yeol Yoon" },
+      pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
       outcome: {
-        ko: "웨어러블 복합자극기(HEIMTA Recover Pro) 사용성 및 근골격계 회복 효용성 검증 수행 중",
-        en: "Evaluating usability and musculoskeletal recovery efficacy of the HEIMTA Recover Pro wearable stimulator"
+        ko: "웨어러블 복합자극기의 현장 사용성 및 근골격계 회복 효과 검증",
+        en: "Evaluating usability and musculoskeletal recovery efficacy"
       }
     },
     {
       id: "grant-2026-nrf-ms-cho",
       cat: "student",
-      catLabel: { ko: "대학원생 PI, 교내", en: "Student-PI / Internal" },
-      period: { ko: "2026.09 ~ 2027.08", en: "Sep 2026 - Aug 2027" },
+      catLabel: { ko: "대학원생 연구", en: "Student-PI" },
       status: "ongoing",
       statusLabel: { ko: "진행 중", en: "Ongoing" },
-      agency: {
-        ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금",
-        en: "Ministry of Education, NRF Master's Student Research Grant"
-      },
-      code: { ko: "2026 신규 선정", en: "2026 Awarded" },
+      agency: { ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금", en: "Ministry of Education, NRF Master's Student Research Grant" },
       title: {
         ko: "근육시너지 분석과 CNN을 활용한 노인의 낙상 위험도 예측",
         en: "Fall-Risk Prediction in Older Adults Using Muscle Synergy Analysis and CNN"
       },
-      pi: { ko: "연구책임자(PI) 조민석 (지도교수 김유신)", en: "Student PI: Minseok Cho (Advisor: Yushin Kim)" }
+      pi: { ko: "연구책임자 조민석 (지도교수 김유신)", en: "Student PI: Minseok Cho (Advisor: Yushin Kim)" }
     },
     {
       id: "grant-2025-nrf-phd-park",
       cat: "student",
-      catLabel: { ko: "대학원생 PI, 교내", en: "Student-PI / Internal" },
-      period: { ko: "2025.09 ~ 2027.08", en: "Sep 2025 - Aug 2027" },
+      catLabel: { ko: "대학원생 연구", en: "Student-PI" },
       status: "ongoing",
       statusLabel: { ko: "진행 중", en: "Ongoing" },
-      agency: {
-        ko: "교육부, 한국연구재단(NRF) 박사과정생 연구장려금",
-        en: "Ministry of Education, NRF Ph.D. Student Research Grant"
-      },
-      code: "RS-2025-25434201",
+      agency: { ko: "교육부, 한국연구재단(NRF) 박사과정생 연구장려금", en: "Ministry of Education, NRF Ph.D. Student Research Grant" },
       title: {
         ko: "근육협응패턴 기반 평가체계 및 운동학습 중재의 효과 검증: 비예측적 균형상실 시 운동조절 전략 분석",
-        en: "Validation of a Muscle Coordination Assessment System and Motor Learning Intervention during Unpredictable Balance Loss"
+        en: "Muscle Coordination Assessment and Motor Learning Intervention during Unpredictable Balance Loss"
       },
-      pi: { ko: "연구책임자(PI) 박다훈 (지도교수 김유신)", en: "Student PI: DaHoon Park (Advisor: Yushin Kim)" },
-      outcome: {
-        ko: "2026 한국장학재단 이공계 박사우수장학금 연계 선정",
-        en: "Linked with 2026 KOSAF STEM Ph.D. Excellence Scholarship"
-      },
+      pi: { ko: "연구책임자 박다훈 (지도교수 김유신)", en: "Student PI: DaHoon Park (Advisor: Yushin Kim)" },
       links: [
         { type: "awards", label: { ko: "수상 기록 보기", en: "View Award Record" } }
       ]
     },
-    {
-      id: "grant-2025-cju",
-      cat: "student",
-      catLabel: { ko: "대학원생 PI, 교내", en: "Student-PI / Internal" },
-      period: { ko: "2025.03 ~ 2027.02", en: "Mar 2025 - Feb 2027" },
-      status: "ongoing",
-      statusLabel: { ko: "진행 중", en: "Ongoing" },
-      agency: {
-        ko: "청주대학교 보건의료과학연구소",
-        en: "Research Institute of Health and Medical Sciences, Cheongju University"
-      },
-      code: { ko: "교내 특별연구과제", en: "Internal Special Grant" },
-      title: {
-        ko: "학술연구조성비 특별연구과제 (자세 조절 및 근육 협응 분석 연구)",
-        en: "Special Academic Research Grant (Postural Control & Muscle Coordination)"
-      },
-      pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
-      outcome: {
-        ko: "지지면 이동 근전도 연구 118편 스크리닝 및 20편 체계적 고찰 게재",
-        en: "Published systematic review of 20 of 118 support-surface translation EMG studies"
-      },
-      links: [
-        { type: "pub", pubId: "2026-kim-aospt", label: { ko: "AOSPT (2026)", en: "AOSPT (2026)" } }
-      ]
-    },
+    // --- 완료 (16건) ---
     {
       id: "grant-2025-barup",
       cat: "industry",
-      catLabel: { ko: "민간, 산학", en: "Industry R&D" },
-      period: { ko: "2025.08 ~ 2025.12", en: "Aug 2025 - Dec 2025" },
+      catLabel: { ko: "민간, 산학", en: "Industry" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "주식회사 바럽, ㈜에스알(SR) (2025 혁신 파트너십 지원 사업)",
-        en: "Barup Inc. & SR Corporation (2025 Innovation Partnership Program)"
-      },
-      code: "IRB 1041107-202506-HR-001-15",
+      agency: { ko: "주식회사 바럽, ㈜에스알(SR)", en: "Barup Inc. & SR Corporation" },
       title: {
         ko: "청소카트 사용에 따른 근골격계 부담의 생체역학적 분석",
         en: "Biomechanical Analysis of Musculoskeletal Load during Cleaning Cart Operation"
       },
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
       outcome: {
-        ko: "n = 28 흉추 척추기립근(T7 ES) -12.6%(p = 0.002) 및 당기기 가자미근 근부하 감소 입증",
-        en: "Validated -12.6% T7 erector spinae load (p = 0.002) and lower soleus load during pulling (n = 28)"
+        ko: "인체공학적 손잡이 개선을 통한 작업자 척추 및 하지 근육 부담 감소 입증",
+        en: "Validated significant back and lower-limb muscle load reduction via ergonomic redesign"
       },
       links: [
-        { type: "pub", pubId: "2025-cho-aospt-mhe", label: { ko: "AOSPT (2025)", en: "AOSPT (2025)" } }
+        { type: "pub", pubId: "2025-cho-aospt-mhe", label: { ko: "관련 논문", en: "Paper" } }
       ]
     },
     {
       id: "grant-2023-nrf-mckenzie",
       cat: "national",
       catLabel: { ko: "국가 R&D", en: "National R&D" },
-      period: { ko: "2023.06 ~ 2026.02", en: "Jun 2023 - Feb 2026" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "과학기술정보통신부, 한국연구재단(NRF) 개인기초연구(기본연구)",
-        en: "MSIT, National Research Foundation of Korea (NRF) Basic Research"
-      },
-      code: "RS-2023-00250818",
+      agency: { ko: "과학기술정보통신부, 한국연구재단(NRF)", en: "MSIT, National Research Foundation of Korea (NRF)" },
       title: {
         ko: "스마트 헬스케어 기술을 활용한 맥켄지 운동 및 평가 시스템 개발",
         en: "Development of a McKenzie Exercise and Assessment System Using Smart Healthcare Technology"
       },
-      pi: { ko: "공동연구 참여 및 IRB 책임 김유신", en: "Co-Investigator & IRB PI: Yushin Kim" },
+      pi: { ko: "공동연구 참여 김유신", en: "Co-Investigator: Yushin Kim" },
       outcome: {
-        ko: "스마트폰 관성(IMU) 센서 기반 척추 ROM 추정 알고리즘 및 AI 맥켄지 평가 시스템 연구 수행",
-        en: "Developed smartphone IMU-based spinal ROM estimation and AI McKenzie assessment framework"
+        ko: "스마트폰 센서 기반 척추 ROM 자동 측정 앱 및 AI 맥켄지 평가 시스템 개발",
+        en: "Developed smartphone-based spinal ROM assessment app and AI McKenzie framework"
       },
       links: [
-        { type: "pub", pubId: "2024-park-aospt-ai", label: { ko: "AOSPT (2024)", en: "AOSPT (2024)" } }
+        { type: "pub", pubId: "2024-park-aospt-ai", label: { ko: "관련 논문", en: "Paper" } }
       ]
     },
     {
       id: "grant-2024-nrf-ms-yuk",
       cat: "student",
-      catLabel: { ko: "대학원생 PI, 교내", en: "Student-PI / Internal" },
-      period: { ko: "2024.09 ~ 2025.08", en: "Sep 2024 - Aug 2025" },
+      catLabel: { ko: "대학원생 연구", en: "Student-PI" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금",
-        en: "Ministry of Education, NRF Master's Student Research Grant"
-      },
-      code: "RS-2024-00466214",
+      agency: { ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금", en: "Ministry of Education, NRF Master's Student Research Grant" },
       title: {
         ko: "근육 시너지 분석을 활용한 뇌병변 환자의 병적 보행 근육협응패턴 규명",
         en: "Identifying Pathological Gait Muscle Coordination Patterns in Brain Injury via Muscle Synergy Analysis"
       },
-      pi: { ko: "연구책임자(PI) 육지연 (지도교수 김유신)", en: "Student PI: Jiyeon Yuk (Advisor: Yushin Kim)" },
-      outcome: {
-        ko: "2024 대한스포츠물리치료학회 학술대회 대상 수상",
-        en: "Awarded 2024 KSSPT Annual Conference Grand Prize"
-      },
+      pi: { ko: "연구책임자 육지연 (지도교수 김유신)", en: "Student PI: Jiyeon Yuk (Advisor: Yushin Kim)" },
+      outcome: { ko: "대한스포츠물리치료학회 학술대회 대상 수상", en: "KSSPT Annual Conference Grand Prize" },
       links: [
-        { type: "awards", label: { ko: "수상 기록 보기", en: "View Award Record" } }
+        { type: "awards", label: { ko: "수상 기록 보기", en: "View Award" } }
       ]
     },
     {
       id: "grant-2024-nrf-ms-kim",
       cat: "student",
-      catLabel: { ko: "대학원생 PI, 교내", en: "Student-PI / Internal" },
-      period: { ko: "2024.07 ~ 2025.06", en: "Jul 2024 - Jun 2025" },
+      catLabel: { ko: "대학원생 연구", en: "Student-PI" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금",
-        en: "Ministry of Education, NRF Master's Student Research Grant"
-      },
-      code: "RS-2024-00397049",
+      agency: { ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금", en: "Ministry of Education, NRF Master's Student Research Grant" },
       title: {
-        ko: "뇌병변 장애인의 경직 억제를 위한 킬로헤르츠 간섭전류 기반 새로운 관절운동시스템 개발 및 효용성 연구",
-        en: "Development and Efficacy of a Kilohertz Interferential Current Joint Motor System for Spasticity Suppression in Brain Injury"
+        ko: "뇌병변 장애인의 경직 억제를 위한 킬로헤르츠 간섭전류 기반 관절운동시스템 개발 및 효용성 연구",
+        en: "Kilohertz Interferential Current Joint Motor System for Spasticity Suppression in Brain Injury"
       },
-      pi: { ko: "연구책임자(PI) 김종철 (지도교수 김유신)", en: "Student PI: Jongcheol Kim (Advisor: Yushin Kim)" },
-      outcome: {
-        ko: "2024 대한스포츠물리치료학회 학술대회 최우수상 수상",
-        en: "Awarded 2024 KSSPT Annual Conference Top Excellence Award"
-      },
+      pi: { ko: "연구책임자 김종철 (지도교수 김유신)", en: "Student PI: Jongcheol Kim (Advisor: Yushin Kim)" },
+      outcome: { ko: "대한스포츠물리치료학회 학술대회 최우수상 수상", en: "KSSPT Annual Conference Top Excellence Award" },
       links: [
-        { type: "awards", label: { ko: "수상 기록 보기", en: "View Award Record" } }
+        { type: "awards", label: { ko: "수상 기록 보기", en: "View Award" } }
       ]
+    },
+    {
+      id: "grant-ncs-moe",
+      cat: "public",
+      catLabel: { ko: "정부, 공공", en: "Public" },
+      status: "completed",
+      statusLabel: { ko: "완료", en: "Completed" },
+      agency: { ko: "교육부", en: "Ministry of Education" },
+      title: {
+        ko: "NCS학습모듈 개발 (기초회복 프로그램 관리, 전문회복 프로그램 관리)",
+        en: "National Competency Standards (NCS) Learning Module Development for Recovery Program Management"
+      },
+      pi: { ko: "연구참여 김유신", en: "Investigator: Yushin Kim" }
+    },
+    {
+      id: "grant-chungbuk-dtx",
+      cat: "public",
+      catLabel: { ko: "정부, 공공", en: "Public" },
+      status: "completed",
+      statusLabel: { ko: "완료", en: "Completed" },
+      agency: { ko: "충북과학기술포럼", en: "Chungbuk Science & Technology Forum" },
+      title: {
+        ko: "디지털 치료제 기반 스마트 의료기기 사업화지원센터 구축사업 기획",
+        en: "Planning of a Digital Therapeutics-Based Smart Medical Device Commercialization Support Center"
+      },
+      pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" }
     },
     {
       id: "grant-2024-asean",
       cat: "public",
-      catLabel: { ko: "정부, 공공 용역", en: "Public Contract" },
-      period: { ko: "2024.01 ~ 2025.01", en: "Jan 2024 - Jan 2025" },
+      catLabel: { ko: "정부, 공공", en: "Public" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "상명대학교 천안산학협력단 (ASEAN FIELD 도급 용역)",
-        en: "Sangmyung University Cheonan IACF (ASEAN FIELD Contract)"
-      },
-      code: "2023-0030",
+      agency: { ko: "상명대학교 천안산학협력단 (ASEAN FIELD)", en: "Sangmyung University IACF (ASEAN FIELD)" },
       title: {
         ko: "한아세안 스포츠의학교육 프로그램 KPI 분석연구",
         en: "KPI Evaluation Study of the Korea-ASEAN Sports Medicine Education Program"
       },
-      pi: { ko: "수행기관 청주대학교 산학협력단, 연구책임자 김유신", en: "Executing Host: Cheongju University IACF, PI: Yushin Kim" },
-      outcome: {
-        ko: "ASEAN 스포츠의학교육 1, 2학기 참여율 및 만족도 KPI 분석 보고서 완료",
-        en: "Completed 1st and 2nd semester participation and satisfaction KPI evaluation reports"
-      }
+      pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" }
     },
     {
       id: "grant-2021-goesan",
       cat: "public",
-      catLabel: { ko: "정부, 공공 용역", en: "Public Contract" },
-      period: { ko: "2021.12 ~ 2022.02", en: "Dec 2021 - Feb 2022" },
+      catLabel: { ko: "정부, 공공", en: "Public" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "괴산군 중흥보건진료소 (지역사회 공공보건 실증)",
-        en: "Jungheung Primary Health Care Post, Goesan County (Public Health Field Study)"
-      },
-      code: "",
+      agency: { ko: "괴산군 중흥보건진료소", en: "Jungheung Primary Health Care Post, Goesan County" },
       title: {
-        ko: "농촌 고령자 대상 언택트 재활운동(스마트 홈트레이닝) 시범 운영 및 효과 검증",
-        en: "Pilot Implementation and Validation of Untact Smart Home-Training Rehabilitation for Rural Older Adults"
+        ko: "농촌 고령자 대상 스마트 홈트레이닝 시범 운영 및 효과 검증",
+        en: "Pilot Implementation and Validation of Smart Home-Training for Rural Older Adults"
       },
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
-      outcome: {
-        ko: "농촌 고령자 n = 20 균형(p < 0.029) 및 근력(p < 0.001) 유의 개선 검증",
-        en: "Validated significant improvements in balance (p < 0.029) and lower-limb strength (p < 0.001) among rural older adults (n = 20)"
-      },
       links: [
-        { type: "pub", pubId: "2023-jeong-aospt", label: { ko: "AOSPT (2023)", en: "AOSPT (2023)" } }
+        { type: "pub", pubId: "2023-jeong-aospt", label: { ko: "관련 논문", en: "Paper" } }
       ]
     },
     {
       id: "grant-2021-nrc",
       cat: "national",
       catLabel: { ko: "국가 R&D", en: "National R&D" },
-      period: { ko: "2021.08 ~ 2023.11", en: "Aug 2021 - Nov 2023" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "보건복지부, 국립재활원 다부처 지능형 재활운동체육 중개연구사업",
-        en: "Ministry of Health and Welfare, National Rehabilitation Center (Inter-Ministerial R&D)"
-      },
-      code: "TRSRE-CO03",
+      agency: { ko: "보건복지부, 국립재활원", en: "Ministry of Health and Welfare, National Rehabilitation Center" },
       title: {
         ko: "지역사회복귀 장애인의 신체활동 증진을 위한 기존 부처 서비스 연계 시범 프로그램 개발 및 유효성 검증",
-        en: "Development and Validation of an Inter-Ministerial Community Physical Activity Program for People with Disabilities"
+        en: "Inter-Ministerial Community Physical Activity Program for People with Disabilities"
       },
-      pi: { ko: "주관연구책임자 김유신 (청주대학교 산학협력단)", en: "Lead PI: Yushin Kim (Cheongju University IACF)" },
+      pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
       outcome: {
-        ko: "전국 17개 시도 전수조사, 통합관리 플랫폼 및 지역사회 시범서비스 실증",
-        en: "Nationwide 17-province survey, integrated management platform, and community pilot validation"
+        ko: "장애인 재활, 건강관리 부처 연계 플랫폼 개발 및 국내 특허 2건 등록",
+        en: "Developed an inter-ministerial rehab platform and registered 2 Korean patents"
       },
       links: [
-        { type: "pub", pubId: "2023-yoon-kjcg", label: { ko: "KJCG (2023)", en: "KJCG (2023)" } }
+        { type: "patents", label: { ko: "등록 특허 보기", en: "View Patents" } }
       ]
     },
     {
       id: "grant-2021-nrf-tini",
       cat: "national",
       catLabel: { ko: "국가 R&D", en: "National R&D" },
-      period: { ko: "2021.06 ~ 2024.02", en: "Jun 2021 - Feb 2024" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "과학기술정보통신부, 한국연구재단(NRF) 개인기초연구(기본연구)",
-        en: "MSIT, National Research Foundation of Korea (NRF) Basic Research"
-      },
-      code: "2021R1F1A1063644",
+      agency: { ko: "과학기술정보통신부, 한국연구재단(NRF)", en: "MSIT, National Research Foundation of Korea (NRF)" },
       title: {
-        ko: "전기신경전도억제 기술을 응용한 관절운동재활 시스템 개발",
-        en: "Development of a Joint Motor Rehabilitation System Applying Electrical Nerve Conduction Inhibition"
+        ko: "전기신경전도억제 기술을 이용한 관절운동재활시스템 개발",
+        en: "Development of a Joint Motor Rehabilitation System Using Electrical Nerve Conduction Inhibition"
       },
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
       outcome: {
-        ko: "n = 31 TINI 불편감 VAS 3.81 vs 5.18(p = 0.014) 및 압통 역치 30분 유지, 발목로봇 51~61% 발등굽힘 증가",
-        en: "TINI discomfort VAS 3.81 vs. 5.18 (p = 0.014), 30 min PPT retention, and pre-swing (51-61%) robotic dorsiflexion gain"
+        ko: "Scientific Reports, Gait & Posture 게재 및 국내 특허 등록, PCT 국제출원 완료",
+        en: "Published in Scientific Reports & Gait & Posture; registered KR patent & PCT filing"
       },
       links: [
-        { type: "pub", pubId: "2023-park-scirep", label: { ko: "Scientific Reports (2023)", en: "Scientific Reports (2023)" } },
-        { type: "pub", pubId: "2023-kim-gaitpost", label: { ko: "Gait & Posture (2023)", en: "Gait & Posture (2023)" } }
+        { type: "pub", pubId: "2023-park-scirep", label: { ko: "Scientific Reports", en: "Scientific Reports" } },
+        { type: "pub", pubId: "2023-kim-gaitpost", label: { ko: "Gait & Posture", en: "Gait & Posture" } }
       ]
     },
     {
       id: "grant-2021-keit",
       cat: "industry",
-      catLabel: { ko: "민간, 산학", en: "Industry R&D" },
-      period: { ko: "2021.04 ~ 2023.12", en: "Apr 2021 - Dec 2023" },
+      catLabel: { ko: "민간, 산학", en: "Industry" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "케어룸의료산업(주), 산업통상자원부 KEIT (산학연 공동)",
-        en: "CareRoom Medical Industry Co. & MOTIE KEIT (Industry-Academia-Institute R&D)"
-      },
-      code: "20015172",
+      agency: { ko: "산업통상자원부, 케어룸의료산업㈜", en: "MOTIE & CareRoom Medical Industry Co." },
       title: {
-        ko: "요양 고령자의 운동관리 편의성을 높이기 위한 모션베드와 운동기기 도킹 디자인 및 기술 기반 ICT 재활운동관리 시스템 개발",
-        en: "Development of Motion-Bed Docking Exercise Design and ICT Rehabilitation Exercise Management System for Care-Facility Older Adults"
+        ko: "요양 고령자의 운동관리 편의성을 높이기 위한 모션베드와 운동기기 도킹 디자인 및 ICT 재활운동관리 시스템 개발",
+        en: "Motion-Bed Docking Exercise Design and ICT Rehabilitation System for Care-Facility Older Adults"
       },
-      pi: { ko: "공동연구개발기관 책임자 김유신 (청주대학교 산학협력단)", en: "Co-R&D Lead: Yushin Kim (Cheongju University IACF)" },
-      outcome: {
-        ko: "고령자 침상 도킹형 운동 프로토콜 개발 및 만족도, 효용성 실증 완료",
-        en: "Developed bed-docking exercise protocol for older adults and completed usability and satisfaction validation"
-      }
+      pi: { ko: "공동연구개발기관 책임자 김유신", en: "Co-R&D Lead: Yushin Kim" }
     },
     {
       id: "grant-2020-nrf-spine",
       cat: "national",
       catLabel: { ko: "국가 R&D", en: "National R&D" },
-      period: { ko: "2020 ~ 2022", en: "2020 - 2022" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "과학기술정보통신부, 한국연구재단(NRF) 개인기초연구(기본연구)",
-        en: "MSIT, National Research Foundation of Korea (NRF) Basic Research"
-      },
-      code: "2020R1F1A1077139",
+      agency: { ko: "과학기술정보통신부, 한국연구재단(NRF)", en: "MSIT, National Research Foundation of Korea (NRF)" },
       title: {
         ko: "스마트폰 카메라를 이용한 인공지능 기반 척추 관절 가동성 평가 시스템 개발 및 검증",
-        en: "Development and Validation of an AI-Based Spinal Joint Mobility Assessment System Using a Smartphone Camera"
+        en: "AI-Based Spinal Joint Mobility Assessment System Using a Smartphone Camera"
       },
-      pi: { ko: "공동연구 참여 및 IRB 책임 김유신", en: "Co-Investigator & IRB Lead: Yushin Kim" },
-      outcome: {
-        ko: "n = 15 단일 스마트폰 6방향 경부 ROM 추정 Adjusted R² 0.747~0.851 (p < 0.01)",
-        en: "6-direction cervical ROM estimation with single smartphone camera achieved Adjusted R² = 0.747-0.851 (p < 0.01, n = 15)"
-      },
+      pi: { ko: "공동연구 참여 김유신", en: "Co-Investigator: Yushin Kim" },
       links: [
-        { type: "pub", pubId: "2024-park-aospt-ai", label: { ko: "AOSPT (2024)", en: "AOSPT (2024)" } }
+        { type: "pub", pubId: "2024-park-aospt-ai", label: { ko: "관련 논문", en: "Paper" } }
       ]
     },
     {
       id: "grant-2018-goodball",
       cat: "industry",
-      catLabel: { ko: "민간, 산학", en: "Industry R&D" },
-      period: { ko: "2018.10 ~ 2019.10", en: "Oct 2018 - Oct 2019" },
+      catLabel: { ko: "민간, 산학", en: "Industry" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "민간 제품 임상 실증 (CRIS 등록)",
-        en: "Industry Product Clinical Validation (CRIS Registered)"
-      },
-      code: "KCT0009844",
+      agency: { ko: "굿볼아카데미", en: "GoodBall Academy" },
       title: {
-        ko: "마사지볼(굿볼)을 활용한 가정 운동 프로그램이 목 통증 완화 및 운동 기능 개선에 미치는 영향",
-        en: "Effects of a Home Exercise Program Using a Soft Massage Ball (GoodBall) on Neck Pain Relief and Motor Function"
+        ko: "굿볼을 활용한 근육 및 근막 이완 치료 효과 연구",
+        en: "Therapeutic Effects of a Soft Massage Tool (GoodBall) on Muscle and Myofascial Release"
       },
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
-      outcome: {
-        ko: "국제 학술지(Complementary Therapies in Medicine, SCI) 게재 완료",
-        en: "Published in Complementary Therapies in Medicine (SCI)"
-      },
       links: [
-        { type: "pub", pubId: "2019-kim-ctim", label: { ko: "CTIM (2019)", en: "CTIM (2019)" } }
+        { type: "pub", pubId: "2019-kim-ctim", label: { ko: "SCI 논문", en: "SCI Paper" } }
       ]
     },
     {
       id: "grant-2018-nrf",
       cat: "national",
       catLabel: { ko: "국가 R&D", en: "National R&D" },
-      period: { ko: "2018.03 ~ 2021.02", en: "Mar 2018 - Feb 2021" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "과학기술정보통신부, 한국연구재단(NRF) 신진연구",
-        en: "MSIT, National Research Foundation of Korea (NRF) Young Researcher Grant"
-      },
-      code: "2018R1C1B6008265",
+      agency: { ko: "과학기술정보통신부, 한국연구재단(NRF)", en: "MSIT, National Research Foundation of Korea (NRF)" },
       title: {
         ko: "뇌손상 환자의 발목 경직 억제 및 보행 능력 개선을 위한 비수술적 전기 자극 기술 개발 및 응용",
         en: "Non-Surgical Electrical Stimulation for Suppressing Ankle Spasticity and Improving Gait in Brain Injury"
       },
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
-      outcome: {
-        ko: "경피성 전기신경억제 원천 특허 등록(제 10-2238627 호) 및 국제 학술지 발표",
-        en: "Granted foundational KR Patent No. 10-2238627 and published in J. Neural Engineering"
-      },
       links: [
-        { type: "pub", pubId: "2019-kim-jne", label: { ko: "J. Neural Eng. (2019)", en: "J. Neural Eng. (2019)" } },
-        { type: "patents", label: { ko: "특허 제 10-2238627 호", en: "Patent No. 10-2238627" } }
+        { type: "pub", pubId: "2019-kim-jne", label: { ko: "J. Neural Eng.", en: "J. Neural Eng." } },
+        { type: "patents", label: { ko: "등록 특허", en: "Patent" } }
       ]
     },
     {
       id: "grant-2017-nrf",
       cat: "national",
       catLabel: { ko: "국가 R&D", en: "National R&D" },
-      period: { ko: "2017.09 ~ 2018.08", en: "Sep 2017 - Aug 2018" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
-      agency: {
-        ko: "과학기술정보통신부, 한국연구재단(NRF)",
-        en: "MSIT, National Research Foundation of Korea (NRF)"
-      },
-      code: "",
+      agency: { ko: "교육부, 한국연구재단(NRF)", en: "Ministry of Education, NRF" },
       title: {
         ko: "뇌 손상 환자에게 발생하는 비자발적 신경 전도 억제를 위한 비침습형 전기 치료 기술 개발",
         en: "Non-Invasive Electrical Therapy for Suppressing Involuntary Nerve Conduction in Brain Injury"
+      },
+      pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" }
+    },
+    {
+      id: "grant-mohw-synergy",
+      cat: "national",
+      catLabel: { ko: "국가 R&D", en: "National R&D" },
+      status: "completed",
+      statusLabel: { ko: "완료", en: "Completed" },
+      agency: { ko: "보건복지부, 한국보건산업진흥원", en: "Ministry of Health and Welfare, KHIDI" },
+      title: {
+        ko: "뇌 손상 환자의 전신 협응 메커니즘 규명을 위한 공동운동 조직화 분석 및 재활 치료 프로토콜 개발",
+        en: "Whole-Body Coordination Organization Analysis and Rehabilitation Protocol Development in Brain Injury"
       },
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" }
     }
@@ -2706,13 +2952,13 @@ window.MSLAB_DATA = {
       en: "Funding & Research Partners"
     },
     items: {
-      ko: "미국 NIH Clinical Center | 질병관리청 | 국립재활원 | 한국연구재단(NRF) | 한국산업기술평가관리원(KEIT) | (사)대한스포츠재활사협회(KASRaT) | ㈜바럽, ㈜에스알, 케어룸의료산업㈜, ㈜보딩패스",
-      en: "NIH Clinical Center (USA) | KDCA | National Rehabilitation Center | NRF Korea | KEIT | KASRaT | Industry Partners (Barup, SR, CareRoom, BoardingPass)"
+      ko: "미국 NIH Clinical Center | 질병관리청 | 국립재활원 | 과학기술정보통신부, 교육부, 보건복지부, 산업통상자원부 | 한국연구재단(NRF) | (사)대한스포츠재활사협회(KASRaT) | ㈜보딩패스, ㈜바럽, ㈜에스알, 케어룸의료산업㈜, 굿볼아카데미",
+      en: "NIH Clinical Center (USA) | KDCA | National Rehabilitation Center | MSIT, MOE, MOHW, MOTIE | NRF Korea | KASRaT | Industry Partners (BoardingPass, Barup, SR, CareRoom, GoodBall)"
     }
   },
 
   /* ========================================================================
-     공식 채널, 참여 안내 및 자주 묻는 질문 (FAQ)
+     공식 채널, 참여 안내 및 자주 묻는 질문 (틀린 08동 이전 안내 제거, 간결화)
      ======================================================================== */
   outreach: {
     youtube: {
@@ -2723,35 +2969,26 @@ window.MSLAB_DATA = {
         en: "MSLab Official YouTube Channel"
       },
       desc: {
-        ko: "청주대학교 스포츠재활학과 전공 실습, 근전도 및 생체역학 실험 소개, KASRaT 교육인증 학과 안내와 학술 근거 기반 움직임 해설을 공유합니다.",
-        en: "Shares sports rehabilitation lab practice, EMG and biomechanics demonstrations, KASRaT accreditation guidance, and evidence-based movement explainers."
+        ko: "청주대학교 스포츠재활학과 전공 실습, 근전도 및 생체역학 실험 소개, KASRaT 교육인증 학과 안내와 움직임 해설 영상을 공유합니다.",
+        en: "Shares sports rehabilitation lab practice, EMG and biomechanics demonstrations, and movement explainers."
       },
       videos: [
         {
           date: "2026.10",
           tag: { ko: "실험 검증", en: "Lab Validation" },
-          title: {
-            ko: "헤임타 신제품 효과 검증 실험",
-            en: "Product Biomechanical Validation Experiment"
-          },
+          title: { ko: "헤임타 신제품 효과 검증 실험", en: "Product Biomechanical Validation Experiment" },
           url: "https://www.youtube.com/watch?v=_HCaWx69tFA"
         },
         {
           date: "2026.09",
           tag: { ko: "학과 안내", en: "Dept. Guide" },
-          title: {
-            ko: "다시 뛰는 순간을 설계하는 사람, 스포츠재활사",
-            en: "Designing the Return to Movement: Sport Rehabilitator"
-          },
+          title: { ko: "다시 뛰는 순간을 설계하는 사람, 스포츠재활사", en: "Designing the Return to Movement: Sport Rehabilitator" },
           url: "https://www.youtube.com/watch?v=hoW62bYpG30"
         },
         {
           date: "2026.11",
           tag: { ko: "전공 실습", en: "Lab Practice" },
-          title: {
-            ko: "[스포츠테이핑] 무지외반증 테이핑 방법",
-            en: "Sports Taping Practice: Hallux Valgus"
-          },
+          title: { ko: "[스포츠테이핑] 무지외반증 테이핑 방법", en: "Sports Taping Practice: Hallux Valgus" },
           url: "https://www.youtube.com/watch?v=Ahe3s3C7sRI"
         }
       ],
@@ -2765,15 +3002,15 @@ window.MSLAB_DATA = {
       title: { ko: "학부 연구참여", en: "Undergraduate Research" },
       desc: {
         ko: "학기 중 및 방학 연구참여로 3차원 동작분석, 무선 근전도 계측과 학술대회 발표의 기초를 익힙니다.",
-        en: "Join during semesters or breaks to learn 3D motion capture, wireless EMG acquisition, and conference presentation."
+        en: "Join during semesters or breaks to learn 3D motion capture, wireless EMG, and conference presentations."
       }
     },
     {
       badge: { ko: "대학원", en: "Graduate" },
       title: { ko: "석사, 박사과정 진학", en: "M.S. & Ph.D. Programs" },
       desc: {
-        ko: "보건의료대학원 스포츠의학과(석사) 및 일반대학원 보건의료학과 물리치료전공(박사)에서 전일제 중심의 심화 연구를 수행합니다.",
-        en: "Pursue full-time M.S. (Sports Medicine) or Ph.D. (Physical Therapy, Health Sciences) research in movement science and rehabilitation."
+        ko: "보건의료대학원 스포츠의학과(석사) 및 일반대학원 보건의료학과 물리치료전공(박사)에서 심화 연구를 수행합니다.",
+        en: "Pursue M.S. (Sports Medicine) or Ph.D. (Physical Therapy, Health Sciences) research in movement science."
       }
     },
     {
@@ -2781,7 +3018,7 @@ window.MSLAB_DATA = {
       title: { ko: "임상 및 산업체 공동연구", en: "Clinical & Industry R&D" },
       desc: {
         ko: "의료기관 임상 평가, 작업 생체역학, 웨어러블 및 재활기기 유효성 검증 등 근거 기반 공동연구를 수행합니다.",
-        en: "Conduct evidence-based collaborative studies in clinical gait/EMG evaluation, ergonomics, and rehabilitation device validation."
+        en: "Evidence-based collaborative studies in clinical gait/EMG evaluation, ergonomics, and device validation."
       }
     }
   ],
@@ -2796,32 +3033,32 @@ window.MSLAB_DATA = {
         num: "01",
         title: { ko: "학위 과정 및 진학 경로", en: "Degree Programs & Pathways" },
         desc: {
-          ko: "석사과정은 보건의료대학원 스포츠의학과, 박사과정은 일반대학원 보건의료학과 물리치료전공으로 진학하며 석사 졸업 후 박사 연계 진학도 가능합니다. 전일제 연구 참여를 적극 권장하며 직장 병행 등 수업 중심 진학도 사전 상담 가능합니다(지원 자격은 각 모집요강 기준).",
-          en: "M.S. candidates enroll in Sports Medicine (Graduate School of Health & Medical Sciences) and Ph.D. candidates in Physical Therapy (General Graduate School), with an M.S.-to-Ph.D. pathway. Full-time research is strongly encouraged, and coursework-focused inquiries are also welcome per university admissions guidelines."
+          ko: "석사과정은 보건의료대학원 스포츠의학과, 박사과정은 일반대학원 보건의료학과 물리치료전공으로 진학하며 석사 졸업 후 박사 연계 진학도 가능합니다. 전일제 연구 참여와 직장 병행 진학 모두 사전 상담을 통해 안내합니다.",
+          en: "M.S. in Sports Medicine and Ph.D. in Physical Therapy (General Graduate School), supporting both full-time and working-professional inquiries."
         }
       },
       {
         num: "02",
         title: { ko: "과제 참여 인건비 및 국가 장려금 지도", en: "Stipends & National Fellowships" },
         desc: {
-          ko: "국가 R&D, 정부 정책용역, 민간 산학 과제를 활발히 수행하며 전일제 참여 대학원생은 과제 기준 및 대학 산학협력단 규정에 따라 연구 인건비를 지원받을 수 있습니다. 한국연구재단(NRF) 석박사과정생 연구장려금(2024~2026년 4건)과 박사우수장학금(1건) 도전을 체계적으로 지도합니다(교내 장학은 모집요강 기준).",
-          en: "Full-time graduate researchers participating in active national R&D, policy, or industry contracts may receive research stipends under project and CJU IACF regulations. We systematically mentor NRF Graduate Student-PI fellowships (4 awarded in 2024-2026) and national scholarships (institutional aid follows CJU guidelines)."
+          ko: "국가 R&D, 정부 용역, 민간 산학 과제를 수행하며 전일제 참여 대학원생은 규정에 따라 연구 인건비를 지원받을 수 있습니다. 한국연구재단 석박사과정생 연구장려금과 국가 우수장학금 도전도 체계적으로 지도합니다.",
+          en: "Full-time graduate researchers participating in active projects may receive stipends under university guidelines, with structured mentoring for NRF fellowships."
         }
       },
       {
         num: "03",
-        title: { ko: "실전 계측 역량 및 진로, 유학", en: "Hands-On Skills & Global Paths" },
+        title: { ko: "실전 계측 역량 및 졸업 후 진로", en: "Hands-On Skills & Career Paths" },
         desc: {
-          ko: "OptiTrack 14대, DELSYS 16ch EMG, AMTI 지면반력기, Visual3D, Python 및 MATLAB을 실제 프로젝트에서 직접 다루며 주저자 논문 투고와 학술대회 발표(2024 KSSPT 대상, 최우수상, 우수상)를 수행합니다. 이를 바탕으로 국내 박사 진학, 해외 유학(학부 연구원 독일 유학 등), 산학협력단 연구원, 임상 및 헬스케어 R&D 분야로 진출할 역량을 기릅니다.",
-          en: "Students directly operate 14-camera OptiTrack, 16-channel DELSYS EMG, AMTI force plates, Visual3D, Python, and MATLAB to publish first-author papers and present at major conferences. This training prepares graduates for domestic Ph.D. programs, international study (including an undergraduate researcher who advanced to Germany), research institutes, clinical rehab, and healthcare R&D."
+          ko: "3차원 모션캡처, 무선 근전도, 지면반력기, Visual3D, Python, MATLAB을 직접 다루며 주저자 논문과 학술대회 발표 경험을 쌓습니다. 졸업생들은 대학병원, 체육회, 보건소, 국내외 대학원, 헬스케어 현장으로 진출하고 있습니다.",
+          en: "Hands-on training with 3D motion capture, EMG, force plates, Visual3D, and Python prepares graduates for medical centers, sports councils, public health, Ph.D. programs, and healthcare R&D."
         }
       },
       {
         num: "04",
         title: { ko: "사전 연구실 견학 및 면담", en: "Pre-Application Visit & Meeting" },
         desc: {
-          ko: "진학을 고민하는 학생은 지원 전 연구실을 방문해 계측 장비를 직접 살펴보고 지도교수 및 재학생과 사전 면담을 나눌 수 있습니다. 현재 전용 연구공간을 보건의료과학대학(08동)으로 이전 추진 중(임시 공간 운영)이므로, 희망 일정과 관심 분야를 적어 이메일(kimy@cju.ac.kr)로 사전 문의해 주시면 최신 호실과 일정을 안내해 드립니다.",
-          en: "Prospective applicants are welcome to visit the lab before applying to observe measurement systems and meet the PI and current students. Because our dedicated lab is currently operating in a temporary space ahead of relocating to Bldg. 08 (College of Health & Medical Sciences), please email kimy@cju.ac.kr in advance for the current room number and schedule."
+          ko: "진학을 고민하는 학생은 지원 전 연구실을 방문해 계측 장비를 살펴보고 지도교수 및 재학생과 사전 면담을 나눌 수 있습니다. 관심 분야와 희망 일정을 적어 이메일(kimy@cju.ac.kr)로 편하게 문의해 주세요.",
+          en: "Prospective applicants are welcome to visit the lab and meet the PI and students before applying. Email kimy@cju.ac.kr to arrange a visit."
         }
       }
     ]
@@ -2834,8 +3071,8 @@ window.MSLAB_DATA = {
         en: "Can undergraduate students participate in the lab?"
       },
       a: {
-        ko: "네. 스포츠재활학과 및 관련 전공 학부생 중 생체역학, 근전도 계측, 재활 연구에 관심이 있다면 학기 중 또는 방학 연구참여로 지원할 수 있습니다. 실제 학부 연구참여 경험을 바탕으로 국내 대학원 진학 및 독일 등 해외 유학으로 이어진 사례가 있으며, 간단한 관심 분야와 학년을 적어 이메일(kimy@cju.ac.kr)로 문의해 주세요.",
-        en: "Yes. Undergraduate students interested in biomechanics, EMG measurement, or rehabilitation research may join during the semester or breaks. Past undergraduate researchers have advanced to domestic graduate programs as well as study abroad in Germany. Please email kimy@cju.ac.kr with your academic year and interests."
+        ko: "네. 생체역학, 근전도, 재활 연구에 관심이 있는 학부생이라면 학기 중 또는 방학에 학부연구원으로 참여할 수 있습니다. 학부 연구 경험을 바탕으로 국내 대학원 진학 및 해외 유학으로 이어진 사례도 있으며, 간단한 소개와 관심 분야를 적어 이메일(kimy@cju.ac.kr)로 문의해 주세요.",
+        en: "Yes. Undergraduates interested in biomechanics or rehabilitation may join during semesters or breaks. Email kimy@cju.ac.kr with your interests."
       }
     },
     {
@@ -2844,18 +3081,18 @@ window.MSLAB_DATA = {
         en: "Is a specific degree or programming background required for graduate admission?"
       },
       a: {
-        ko: "물리치료학, 스포츠재활학, 체육학, 의공학 등 다양한 배경의 지원자를 환영합니다. MATLAB, Python, Visual3D 등 분석 도구는 입학 후 연구실 세미나와 실제 프로젝트 수행 과정에서 단계적으로 익힐 수 있습니다.",
-        en: "Applicants from physical therapy, sports rehabilitation, kinesiology, and biomedical engineering are all welcome. Tools such as MATLAB, Python, and Visual3D can be learned step by step through lab seminars and hands-on projects."
+        ko: "물리치료학, 스포츠재활학, 체육학, 의공학 등 다양한 전공의 지원자를 환영합니다. MATLAB, Python, Visual3D 같은 분석 도구는 입학 후 연구실 세미나와 프로젝트 과정에서 차근차근 익힐 수 있습니다.",
+        en: "Applicants from physical therapy, sports rehab, kinesiology, and biomedical engineering are welcome. Analytical tools are learned step by step after joining."
       }
     },
     {
       q: {
         ko: "대학원 진학 시 연구 인건비나 국가 연구장려금 지원 기회가 있나요?",
-        en: "Are research stipends or national fellowship opportunities available for graduate students?"
+        en: "Are research stipends or national fellowship opportunities available?"
       },
       a: {
-        ko: "연구실은 국가 R&D, 정부 용역, 민간 산학 과제를 적극 수행하고 있으며, 전일제(미취업) 연구 참여 여부, 과제 참여율 및 청주대학교 산학협력단 규정에 따라 인건비 지급이 가능합니다. 또한 한국연구재단(NRF) 석박사과정생 연구장려금(개인 PI) 및 국가 우수 장학금 도전을 체계적으로 지원하며, 세부 사항은 대학원 모집요강과 사전 면담 시 안내해 드립니다.",
-        en: "MSLab actively conducts national R&D, government, and industry projects. Research stipends depend on full-time (non-employed) participation, project allocation, and CJU IACF regulations. We also systematically mentor NRF Student-PI grant and national scholarship applications; details follow official CJU guidelines and are discussed during pre-admission meetings."
+        ko: "전일제 연구 참여 여부와 참여 과제 기준에 따라 청주대학교 산학협력단 규정에 맞춰 연구 인건비가 지원될 수 있으며, 한국연구재단(NRF) 석박사과정생 연구장려금 신청도 지도합니다.",
+        en: "Full-time graduate students participating in projects may receive stipends under university guidelines, alongside mentoring for NRF student grants."
       }
     },
     {
@@ -2864,18 +3101,8 @@ window.MSLAB_DATA = {
         en: "Can I visit the lab and meet the PI before applying?"
       },
       a: {
-        ko: "네. 진학을 검토 중인 학생은 연구실 방문 견학 및 지도교수, 재학생과의 사전 면담이 가능합니다. 현재 연구실이 보건의료과학대학(08동)으로 이전 준비 중(임시 공간 운영)이므로, 최신 호실 안내와 실험 일정 조율을 위해 방문 전 이메일(kimy@cju.ac.kr)로 사전 예약을 꼭 부탁드립니다.",
-        en: "Yes. Prospective students may tour the lab and meet with the PI and current researchers before applying. Because the lab is currently operating in a temporary space ahead of relocating to Bldg. 08 (College of Health & Medical Sciences), please email kimy@cju.ac.kr in advance for the current room number and experiment schedule."
-      }
-    },
-    {
-      q: {
-        ko: "연구실 상담이나 진학 문의 시 무엇을 준비해 보내면 좋나요?",
-        en: "What should I include when emailing about joining the lab?"
-      },
-      a: {
-        ko: "간단한 자기소개(소속, 학년 또는 임상, 현장 경력), 관심 있는 연구 분야(근육시너지, TINI, 3D 동작분석, 디지털 재활 중 선택 또는 자유 기재), 희망 과정(학부 참여, 석사 전일제 또는 수업 중심, 박사 등)과 면담 희망 일정을 이메일로 보내 주시면 일정을 안내해 드립니다.",
-        en: "Please send a brief introduction (affiliation, academic year, or clinical/professional background), your research interests (muscle synergy, TINI, 3D biomechanics, or digital rehab), your target program (undergraduate, full-time or coursework M.S., or Ph.D.), and preferred meeting dates."
+        ko: "네. 지원 전 연구실 견학 및 지도교수, 재학생과의 사전 면담이 가능합니다. 희망 날짜와 관심 분야를 이메일(kimy@cju.ac.kr)로 보내 주시면 일정을 조율해 안내해 드립니다.",
+        en: "Yes. Please email kimy@cju.ac.kr with your preferred dates and research interests to schedule a visit and meeting."
       }
     },
     {
@@ -2884,63 +3111,54 @@ window.MSLAB_DATA = {
         en: "Does MSLab collaborate with hospitals or industry partners?"
       },
       a: {
-        ko: "가능합니다. 수동운반장비 인체공학 검증, 웨어러블 및 재활 보조기기 유효성 평가, 병원 임상 보행 및 근전도 분석 등 다양한 산학, 임상 공동연구를 수행해 왔습니다. 구체적인 연구 목적과 일정을 이메일(kimy@cju.ac.kr)로 공유해 주시면 협의 가능합니다.",
-        en: "Yes. We actively collaborate on ergonomic equipment evaluation, wearable and rehabilitation device validation, and clinical gait/EMG studies. Please share your project scope and timeline by email (kimy@cju.ac.kr)."
+        ko: "가능합니다. 작업 생체역학 검증, 웨어러블 및 재활기기 효용성 평가, 임상 보행 및 근전도 분석 등 다양한 산학, 임상 공동연구를 수행해 왔습니다. 구체적인 연구 목적을 이메일(kimy@cju.ac.kr)로 공유해 주시면 협의 가능합니다.",
+        en: "Yes. We collaborate on ergonomic validation, rehabilitation device evaluation, and clinical gait/EMG analysis. Please reach out via kimy@cju.ac.kr."
       }
     }
   ],
 
   /* ========================================================================
-     UI 공통 다국어 사전 (i18n — v6.0)
+     UI 공통 다국어 사전 (i18n — v7.0)
      ======================================================================== */
   i18n: {
     ko: {
       newsShowAll: "전체 소식",
       newsCollapse: "접기",
-      trackDetailBtn: "실증 데이터 및 대표 논문",
-      trackEvidenceLabel: "핵심 실증",
-      drawerSectionMetrics: "핵심 출판 실증 지표",
-      drawerSectionTable: "출판 연구 정량 데이터",
-      drawerTableColStudy: "출판 연구",
-      drawerTableColSample: "대상 및 조건",
-      drawerTableColFinding: "주요 실증 결과",
-      drawerSectionFigures: "출판 결과 그림 및 실물",
-      drawerSectionProtocol: "연구 방법 및 측정 프로토콜",
-      drawerSectionEquip: "주요 활용 장비",
-      drawerSectionProjects: "연관 수행 프로젝트",
-      drawerSectionPapers: "연관 대표 논문",
+      trackDetailBtn: "대표 논문 및 상세 보기",
+      drawerSectionEasy: "쉽게 이해하는 핵심 연구",
+      drawerSectionGallery: "연구 현장 및 시각화",
+      drawerSectionFeaturedPapers: "엄선 대표 논문",
+      drawerSectionEquip: "주요 활용 장비 및 개발 기술",
+      drawerSectionProjects: "연관 프로젝트",
       drawerCtaAll: "이 분야 논문 전체 보기",
       drawerClose: "닫기",
       drawerFigZoom: "크게 보기 ↗",
       projCatLabels: {
         all: "전체",
         national: "국가 R&D",
-        public: "정부, 공공 용역",
+        public: "정부, 공공",
         industry: "민간, 산학",
-        student: "대학원생 PI, 교내"
+        student: "대학원생 연구"
       },
       projOngoingOnly: "진행 중만 보기",
       projRailSummary: function (ongoing, completed) {
         return "진행 중 " + ongoing + "건, 완료 " + completed + "건";
       },
       projEmpty: "선택한 조건에 해당하는 프로젝트가 없습니다.",
-      projOutcomeLabel: "검증 성과",
+      projOutcomeLabel: "주요 내용",
       piContact: "연락처 및 공간 안내",
       piOffice: "교수연구실",
-      piLabRoom: "연구실",
       piDeptOffice: "학과 사무실",
-      piPhone: "전화",
       piEmail: "이메일",
-      piInterests: "주요 연구 분야",
-      piCourses: "주요 담당 교과목",
       piEducation: "학력",
       piCareer: "주요 경력",
       piActivities: "대외 학술활동",
       piPrintBtn: "약력 인쇄, PDF",
-      alumniNote: "육지연 연구원(2023~2025 석사)은 본 연구실 석사 졸업 후 산학협력단 전일제 연구원으로 재직 중이며, 이외에도 다수의 학부 연구참여생을 배출하였습니다.",
+      alumniNote: "이외에도 다수의 학부 연구참여생과 졸업생이 임상, 체육, 연구 현장에서 활동하고 있습니다.",
       memberPapersBtn: "논문 보기",
       memberProjectBtn: "수행 과제 보기",
       memberAwardsBtn: "수상 기록 보기",
+      memberSinglePubBtn: "대표 논문 보기",
       memberPaperCountUnit: "편",
       lightboxPrev: "이전 항목",
       lightboxNext: "다음 항목",
@@ -2963,7 +3181,7 @@ window.MSLAB_DATA = {
       authorChipsLabel: "저자",
       activeTrackPrefix: "연구 분야",
       activeMemberPrefix: "구성원",
-      activeAlumniPrefix: "졸업생",
+      activeAlumniPrefix: "동문",
       activeYearPrefix: "연도",
       matchedStatus: function (shown, matched, total) {
         if (matched === total && shown < matched) {
@@ -2972,7 +3190,7 @@ window.MSLAB_DATA = {
         return "총 " + total + "편 중 " + matched + "편 일치";
       },
       priorMatchedStatus: function (matched, total) {
-        return "대표 국제 저널 " + total + "편 중 " + matched + "편 표시 (2010~2017 전체 32편)";
+        return "대표 국제 저널 " + total + "편 중 " + matched + "편 표시 (전체 32편)";
       },
       moreExpand: function (remaining) {
         return "나머지 논문 더 보기 (" + remaining + "편)";
@@ -2986,60 +3204,52 @@ window.MSLAB_DATA = {
       copiedBibtex: "BibTeX 서지 정보가 복사되었습니다.",
       copiedEmail: "지도교수 이메일(kimy@cju.ac.kr)이 복사되었습니다.",
       copyFailed: "복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.",
-      patentsHeading: function (n) { return "국내 등록 특허 (청주대학교 산학협력단, " + n + "건)"; },
+      patentsRegHeading: function (n) { return "국내 등록 특허 (" + n + "건)"; },
+      patentsFiledHeading: function (n) { return "국제(PCT, 미국) 및 국내 출원 특허 (" + n + "건)"; },
       awardsHeading: function (n) { return "학술 수상 및 장학 (" + n + "건)"; },
-      pubSecSub: function (mslab, prior, patents, awards) {
-        return "2018년 설립 이후 논문 " + mslab + "편, 이전 주요 업적 " + prior + "편, 국내 등록 특허 " + patents + "건, 학술 수상 및 장학 " + awards + "건입니다.";
+      pubSecSub: function (mslab, prior, patents, regCount, awards) {
+        return "학술 논문 " + mslab + "편(누적 " + (mslab + prior) + "편), 국내외 특허 " + patents + "건(등록 " + regCount + "건), 학술 수상 및 장학 " + awards + "건입니다.";
       },
       tabPriorCount: "대표 12 / 총 32"
     },
     en: {
       newsShowAll: "All News",
       newsCollapse: "Collapse",
-      trackDetailBtn: "Study Data & Papers",
-      trackEvidenceLabel: "Key Findings",
-      drawerSectionMetrics: "Published Empirical Highlights",
-      drawerSectionTable: "Published Quantitative Study Data",
-      drawerTableColStudy: "Published Study",
-      drawerTableColSample: "Sample & Protocol",
-      drawerTableColFinding: "Empirical Findings",
-      drawerSectionFigures: "Published Figures & Lab Hardware",
-      drawerSectionProtocol: "Methodology & Measurement Protocol",
-      drawerSectionEquip: "Primary Equipment",
+      trackDetailBtn: "Featured Papers & Details",
+      drawerSectionEasy: "Research Overview at a Glance",
+      drawerSectionGallery: "Lab Visuals & Systems",
+      drawerSectionFeaturedPapers: "Selected Representative Publications",
+      drawerSectionEquip: "Equipment & In-House Technologies",
       drawerSectionProjects: "Related Projects",
-      drawerSectionPapers: "Representative Publications",
       drawerCtaAll: "View All Papers in This Track",
       drawerClose: "Close",
       drawerFigZoom: "Enlarge ↗",
       projCatLabels: {
         all: "All",
         national: "National R&D",
-        public: "Public Contracts",
-        industry: "Industry R&D",
-        student: "Student-PI & Internal"
+        public: "Public",
+        industry: "Industry",
+        student: "Student-PI"
       },
       projOngoingOnly: "Ongoing Only",
       projRailSummary: function (ongoing, completed) {
         return ongoing + " Ongoing, " + completed + " Completed";
       },
       projEmpty: "No projects match the selected filters.",
-      projOutcomeLabel: "Verified Outcome",
-      piContact: "Contact & Lab Locations",
+      projOutcomeLabel: "Overview",
+      piContact: "Contact & Office",
       piOffice: "Office",
-      piLabRoom: "Research Lab",
       piDeptOffice: "Dept. Office",
-      piPhone: "Phone",
       piEmail: "Email",
-      piInterests: "Research Interests",
-      piCourses: "Courses Taught",
       piEducation: "Education",
       piCareer: "Career",
       piActivities: "Professional Activities",
       piPrintBtn: "Print CV, PDF",
-      alumniNote: "Jiyeon Yuk (M.S. 2023-2025) continues as a full-time researcher under the CJU Industry-Academic Cooperation Foundation. MSLab has also trained numerous undergraduate research assistants.",
+      alumniNote: "In addition to graduate alumni, many undergraduate researchers have advanced into clinical, sports, and graduate research fields.",
       memberPapersBtn: "Papers",
       memberProjectBtn: "View Project",
       memberAwardsBtn: "View Award",
+      memberSinglePubBtn: "View Paper",
       memberPaperCountUnit: "",
       lightboxPrev: "Previous item",
       lightboxNext: "Next item",
@@ -3071,10 +3281,10 @@ window.MSLAB_DATA = {
         return "Showing " + matched + " of " + total + " publications";
       },
       priorMatchedStatus: function (matched, total) {
-        return "Showing " + matched + " of " + total + " selected international papers (32 total, 2010-2017)";
+        return "Showing " + matched + " of " + total + " selected international papers (32 total)";
       },
       moreExpand: function (remaining) {
-        return "Show remaining " + remaining + " papers (2018-2023)";
+        return "Show remaining " + remaining + " papers";
       },
       moreCollapse: "Show latest 10 only",
       citeBtn: "Cite",
@@ -3085,10 +3295,11 @@ window.MSLAB_DATA = {
       copiedBibtex: "BibTeX entry copied to clipboard.",
       copiedEmail: "PI email address (kimy@cju.ac.kr) copied.",
       copyFailed: "Copy failed. Please select and copy the text manually.",
-      patentsHeading: function (n) { return "Registered Korean Patents (Cheongju University IACF, " + n + ")"; },
+      patentsRegHeading: function (n) { return "Registered Korean Patents (" + n + ")"; },
+      patentsFiledHeading: function (n) { return "International (PCT, US) & Domestic Patent Applications (" + n + ")"; },
       awardsHeading: function (n) { return "Academic Awards & Scholarships (" + n + ")"; },
-      pubSecSub: function (mslab, prior, patents, awards) {
-        return mslab + " articles since 2018, " + prior + " prior PI works, " + patents + " registered patents, and " + awards + " awards & scholarships.";
+      pubSecSub: function (mslab, prior, patents, regCount, awards) {
+        return mslab + " lab articles (" + (mslab + prior) + " total), " + patents + " patents (" + regCount + " registered), and " + awards + " awards.";
       },
       tabPriorCount: "12 of 32"
     }

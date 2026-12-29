@@ -189,9 +189,30 @@
 
   function buildMediaItems() {
     var list = [];
-    HERO_MEDIA.forEach(function (h) { list.push(h); });
-    D.environments.forEach(function (e) {
-      list.push({
+    var seen = {};
+    function pushUnique(item) {
+      if (!item || !item.id || seen[item.id]) return;
+      seen[item.id] = true;
+      list.push(item);
+    }
+    HERO_MEDIA.forEach(pushUnique);
+    (D.selfDeveloped || []).forEach(function (dev) {
+      pushUnique({
+        id: dev.id,
+        kind: "developed",
+        src: dev.src,
+        width: dev.width,
+        height: dev.height,
+        fit: dev.mediaStyle === "photo-dark" ? "contain-dark" : (dev.mediaStyle === "cutout" ? "cutout" : "cover"),
+        category: dev.category,
+        name: dev.name,
+        desc: dev.desc,
+        specs: dev.specs,
+        tracks: dev.tracks || []
+      });
+    });
+    (D.environments || []).forEach(function (e) {
+      pushUnique({
         id: e.id,
         kind: "environment",
         src: e.src,
@@ -205,8 +226,8 @@
         tracks: e.tracks || []
       });
     });
-    D.equipment.forEach(function (eq) {
-      list.push({
+    (D.equipment || []).forEach(function (eq) {
+      pushUnique({
         id: eq.id,
         kind: "equipment",
         src: eq.src,
@@ -220,7 +241,24 @@
         tracks: eq.tracks || []
       });
     });
-    STUDY_MEDIA.forEach(function (s) { list.push(s); });
+    (D.researchTracks || []).forEach(function (tr) {
+      (tr.gallery || []).forEach(function (g) {
+        pushUnique({
+          id: g.mediaId,
+          kind: "track",
+          src: g.src,
+          width: g.width,
+          height: g.height,
+          fit: g.fit === "contain" ? "contain" : "cover",
+          category: tr.title,
+          name: g.caption,
+          desc: tr.desc,
+          specs: [],
+          tracks: [tr.id]
+        });
+      });
+    });
+    STUDY_MEDIA.forEach(pushUnique);
     return list;
   }
 
@@ -440,11 +478,15 @@
     var priorTotal = D.site.priorTotalCount;
     var totalPubs = mslabCount + priorTotal;
     var patentCount = D.patents.length;
+    var regCount = D.patents.filter(function (p) { return p.group === "registered"; }).length;
+    var filedCount = patentCount - regCount;
     var awardCount = D.awards.length;
     var ipTotal = patentCount + awardCount + (D.books ? D.books.length : 0);
     var grantCount = D.grants.length;
     var ongoingCount = D.grants.filter(function (g) { return g.status === "ongoing"; }).length;
     var completedCount = grantCount - ongoingCount;
+    var devCount = (D.selfDeveloped || []).length;
+    var eqCount = (D.equipment || []).length;
 
     var elMslab = byId("count-mslab");
     var elPrior = byId("count-prior");
@@ -455,21 +497,29 @@
     if (elMslab) elMslab.textContent = String(mslabCount);
     if (elPrior) elPrior.textContent = t().tabPriorCount;
     if (elPat) elPat.textContent = String(ipTotal);
-    if (pubSub) pubSub.textContent = t().pubSecSub(mslabCount, priorTotal, patentCount, awardCount);
+    if (pubSub) pubSub.textContent = t().pubSecSub(mslabCount, priorTotal, patentCount, regCount, awardCount);
     if (projRailStat) projRailStat.textContent = t().projRailSummary(ongoingCount, completedCount);
 
     var sPapers = byId("stat-papers-num");
     var sPapersLbl = byId("stat-papers-label");
     var sGrants = byId("stat-grants-num");
     var sPatents = byId("stat-patents-num");
+    var sPatentsLbl = byId("stat-patents-label");
+    var sEquip = byId("stat-equip-num");
     if (sPapers) sPapers.textContent = String(mslabCount);
     if (sPapersLbl) {
       sPapersLbl.textContent = state.lang === "ko"
-        ? ("설립 이후 논문, 지도교수 누적 " + totalPubs + "편")
-        : ("Since 2018 (" + totalPubs + " PI career total)");
+        ? ("연구실 논문, 지도교수 누적 " + totalPubs + "편")
+        : ("Lab articles (" + totalPubs + " PI career total)");
     }
     if (sGrants) sGrants.textContent = String(grantCount);
     if (sPatents) sPatents.textContent = String(patentCount);
+    if (sPatentsLbl) {
+      sPatentsLbl.textContent = state.lang === "ko"
+        ? ("국내외 특허 (등록 " + regCount + "건, 출원 " + filedCount + "건)")
+        : ("Patents (" + regCount + " Registered, " + filedCount + " Filed)");
+    }
+    if (sEquip) sEquip.textContent = String(devCount + eqCount);
 
     var linkPubs = byId("hero-link-pubs");
     var linkProj = byId("hero-link-projects");
@@ -525,35 +575,44 @@
     var list = byId("research-grid");
     if (!list) return;
 
-    list.innerHTML = D.researchTracks.map(function (tr) {
+    list.innerHTML = D.researchTracks.map(function (tr, idx) {
       var tagsLine = tr.tags.map(function (tg) { return esc(L(tg)); }).join(" | ");
-
-      var figColHtml = "";
-      if (tr.cardFigure) {
-        var cf = tr.cardFigure;
-        var darkCls = cf.bg === "#0a1019" ? " research-row__figure--dark" : "";
-        var fitCls = " research-row__figure--" + (cf.fit || "contain");
-        figColHtml =
-          '<div class="research-row__media-col">' +
-            '<button type="button" class="research-row__figure' + darkCls + fitCls + '" data-media-id="' + esc(cf.mediaId) + '" aria-label="' + esc(L(cf.alt)) + '">' +
-              '<img src="' + esc(cf.src) + '" alt="' + esc(L(cf.alt)) + '" width="' + cf.width + '" height="' + cf.height + '" loading="lazy" decoding="async">' +
+      var galleryHtml = (tr.gallery || []).map(function (g) {
+        var darkCls = (g.bg === "#0a1019" || g.bg === "#0f1724") ? " track-thumb--dark" : "";
+        var fitCls = g.fit === "contain" ? " track-thumb--contain" : " track-thumb--cover";
+        return (
+          '<figure class="track-gallery__item">' +
+            '<button type="button" class="track-thumb' + darkCls + fitCls + '" data-media-id="' + esc(g.mediaId) + '" aria-label="' + esc(L(g.caption)) + '">' +
+              '<img src="' + esc(g.src) + '" alt="' + esc(L(g.caption)) + '" width="' + g.width + '" height="' + g.height + '" loading="lazy" decoding="async">' +
             "</button>" +
-            '<p class="research-row__cap">' + esc(L(cf.caption)) + "</p>" +
-          "</div>";
-      }
+            '<figcaption class="track-gallery__cap">' + esc(L(g.caption)) + "</figcaption>" +
+          "</figure>"
+        );
+      }).join("");
+
+      var numStr = "0" + (idx + 1);
+      var paperCount = (tr.featuredPapers || []).length;
+      var btnText = state.lang === "ko"
+        ? (t().trackDetailBtn + " (" + paperCount + "편) →")
+        : (t().trackDetailBtn + " (" + paperCount + ") →");
 
       return (
-        '<article class="research-row">' +
-          figColHtml +
-          '<div class="research-row__content">' +
-            '<h3 class="research-row__title">' + esc(L(tr.title)) + "</h3>" +
-            '<p class="research-row__en ko-sub-en">' + esc(tr.enSubtitle) + "</p>" +
-            '<p class="research-row__desc">' + esc(L(tr.desc)) + "</p>" +
-            '<p class="research-row__evidence"><strong>' + esc(t().trackEvidenceLabel) + ":</strong>" + esc(L(tr.evidence)) + "</p>" +
-            '<div class="research-row__foot">' +
-              '<span class="inline-tags">' + tagsLine + "</span>" +
-              '<button type="button" class="flat-btn flat-btn--sm" data-open-track="' + esc(tr.id) + '">' + esc(t().trackDetailBtn) + " →</button>" +
+        '<article class="research-card-v7">' +
+          '<div class="research-card-v7__head">' +
+            '<div class="research-card-v7__titles">' +
+              '<span class="research-card-v7__num">' + numStr + "</span>" +
+              "<div>" +
+                '<h3 class="research-row__title">' + esc(L(tr.title)) + "</h3>" +
+                '<p class="research-row__en ko-sub-en">' + esc(tr.enSubtitle) + "</p>" +
+              "</div>" +
             "</div>" +
+            '<button type="button" class="flat-btn flat-btn--sm" data-open-track="' + esc(tr.id) + '">' + esc(btnText) + "</button>" +
+          "</div>" +
+          '<p class="research-card-v7__question">' + esc(L(tr.easyQuestion)) + "</p>" +
+          '<p class="research-row__desc">' + esc(L(tr.desc)) + "</p>" +
+          '<div class="track-gallery">' + galleryHtml + "</div>" +
+          '<div class="research-row__foot">' +
+            '<span class="inline-tags">' + tagsLine + "</span>" +
           "</div>" +
         "</article>"
       );
@@ -606,10 +665,9 @@
     listEl.innerHTML = filtered.map(function (g) {
       var isHi = state.highlightedProjectId === g.id;
       var statusCls = g.status === "ongoing" ? "project-item__status--ongoing" : "project-item__status--completed";
-      var codeStr = L(g.code);
-      var agencyHtml = esc(L(g.agency)) + (codeStr ? (' | <span class="project-item__code">' + esc(codeStr) + "</span>") : "");
+      var agencyHtml = esc(L(g.agency));
       var outcomeHtml = g.outcome
-        ? '<p class="project-item__outcome"><strong>' + esc(tr.projOutcomeLabel) + ":</strong>" + esc(L(g.outcome)) + "</p>"
+        ? '<p class="project-item__outcome"><strong>' + esc(tr.projOutcomeLabel) + ":</strong> " + esc(L(g.outcome)) + "</p>"
         : "";
 
       var linksHtml = "";
@@ -636,8 +694,7 @@
       return (
         '<li class="project-item' + (isHi ? " is-highlight" : "") + '" data-project-id="' + esc(g.id) + '">' +
           '<div class="project-item__meta">' +
-            '<span class="project-item__period">' + esc(L(g.period)) + "</span>" +
-            '<span class="project-item__cat">' + esc(L(g.catLabel)) + "</span>" +
+            '<span class="project-item__cat project-item__cat--bold">' + esc(L(g.catLabel)) + "</span>" +
             '<span class="project-item__status ' + statusCls + '">' + esc(L(g.statusLabel)) + "</span>" +
           "</div>" +
           '<div class="project-item__main">' +
@@ -686,14 +743,10 @@
     var pi = D.pi;
     var tr = t();
 
-    var credsLine = (pi.credentials || []).map(function (c) { return esc(L(c)); }).join(" | ");
     var links = pi.links.map(function (lk) {
       return '<a class="flat-btn flat-btn--sm" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">' + esc(lk.label) + " ↗</a>";
     }).join("") +
       '<button type="button" class="flat-btn flat-btn--sm" id="print-btn-pi" data-print-page>' + esc(tr.piPrintBtn) + "</button>";
-
-    var interestsLine = pi.interests.map(function (x) { return esc(L(x)); }).join(", ");
-    var coursesLine = pi.courses.map(function (x) { return esc(L(x)); }).join(", ");
 
     mount.innerHTML =
       '<article class="pi-block">' +
@@ -707,7 +760,6 @@
               "</div>" +
               '<div class="pi-id-sub">' +
                 '<p class="pi-affil">' + esc(L(pi.affiliation)) + "</p>" +
-                (credsLine ? ('<p class="pi-creds-line">' + credsLine + "</p>") : "") +
                 '<div class="pi-links">' + links + "</div>" +
               "</div>" +
             "</div>" +
@@ -719,26 +771,16 @@
               '<h4 class="pi-meta-title">' + esc(tr.piContact) + "</h4>" +
               '<dl class="pi-contact-list">' +
                 '<div class="pi-contact-row"><dt>' + esc(tr.piOffice) + "</dt><dd>" + esc(L(D.site.office)) + "</dd></div>" +
-                '<div class="pi-contact-row"><dt>' + esc(tr.piLabRoom) + "</dt><dd>" + esc(L(D.site.labRoom)) + "</dd></div>" +
                 '<div class="pi-contact-row"><dt>' + esc(tr.piDeptOffice) + "</dt><dd>" + esc(L(D.site.deptOffice)) + "</dd></div>" +
-                '<div class="pi-contact-row"><dt>' + esc(tr.piPhone) + "</dt><dd>" + esc(D.site.phone) + "</dd></div>" +
                 '<div class="pi-contact-row"><dt>' + esc(tr.piEmail) + '</dt><dd><a href="mailto:' + esc(D.site.email) + '">' + esc(D.site.email) + "</a></dd></div>" +
               "</dl>" +
             "</div>" +
             '<div class="pi-meta-block">' +
-              '<h4 class="pi-meta-title">' + esc(tr.piInterests) + "</h4>" +
-              '<p class="pi-inline-list">' + interestsLine + "</p>" +
-            "</div>" +
-            '<div class="pi-meta-block">' +
-              '<h4 class="pi-meta-title">' + esc(tr.piCourses) + "</h4>" +
-              '<p class="pi-inline-list">' + coursesLine + "</p>" +
-            "</div>" +
-          "</div>" +
-          "<div>" +
-            '<div class="pi-meta-block">' +
               '<h4 class="pi-meta-title">' + esc(tr.piEducation) + "</h4>" +
               renderTimeline(pi.education) +
             "</div>" +
+          "</div>" +
+          "<div>" +
             '<div class="pi-meta-block">' +
               '<h4 class="pi-meta-title">' + esc(tr.piCareer) + "</h4>" +
               renderTimeline(pi.career) +
@@ -763,12 +805,18 @@
       var btnLabel = state.lang === "ko"
         ? (tr.memberPapersBtn + " (" + cnt + tr.memberPaperCountUnit + ") →")
         : (cnt + " " + tr.memberPapersBtn + " →");
+      var avatarHtml = m.photo
+        ? '<img class="member-avatar" src="' + esc(m.photo) + '" alt="' + esc(L(m.name)) + '" width="44" height="58" loading="lazy" decoding="async">'
+        : '<span class="member-avatar member-avatar--init" aria-hidden="true">' + esc(L(m.name).slice(0, 1)) + "</span>";
       return (
         "<tr>" +
           "<td>" +
-            '<button type="button" class="member-name-btn" data-jump-member="' + esc(m.id) + '">' +
-              "<strong>" + esc(L(m.name)) + "</strong>" +
-              '<span class="member-en ko-sub-en">' + esc(m.name.en) + "</span>" +
+            '<button type="button" class="member-name-btn member-name-btn--with-photo" data-jump-member="' + esc(m.id) + '">' +
+              avatarHtml +
+              "<span>" +
+                "<strong>" + esc(L(m.name)) + "</strong>" +
+                '<span class="member-en ko-sub-en">' + esc(m.name.en) + "</span>" +
+              "</span>" +
             "</button>" +
           "</td>" +
           "<td>" +
@@ -780,6 +828,26 @@
             '<button type="button" class="member-action-btn" data-jump-member="' + esc(m.id) + '">' + esc(btnLabel) + "</button>" +
           "</td>" +
         "</tr>"
+      );
+    }).join("");
+  }
+
+  function renderUndergrads() {
+    var mount = byId("undergrads-grid");
+    if (!mount) return;
+    mount.innerHTML = (D.undergrads || []).map(function (u) {
+      var photoHtml = u.photo
+        ? '<img class="undergrad-card__img" src="' + esc(u.photo) + '" alt="' + esc(L(u.name)) + '" width="120" height="160" loading="lazy" decoding="async">'
+        : '<div class="undergrad-card__placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>';
+      return (
+        '<article class="undergrad-card">' +
+          '<div class="undergrad-card__media">' + photoHtml + "</div>" +
+          '<div class="undergrad-card__body">' +
+            '<strong class="undergrad-card__name">' + esc(L(u.name)) + "</strong>" +
+            '<span class="undergrad-card__role">' + esc(L(u.role)) + "</span>" +
+            '<span class="undergrad-card__dept">' + esc(L(u.dept)) + "</span>" +
+          "</div>" +
+        "</article>"
       );
     }).join("");
   }
@@ -803,6 +871,14 @@
           "</button>";
         actionCell =
           '<button type="button" class="member-action-btn" data-jump-project="' + esc(a.projectId) + '" data-jump-project-cat="student">' + esc(tr.memberProjectBtn) + " →</button>";
+      } else if (a.actionType === "pub" && a.pubId) {
+        nameCell =
+          '<button type="button" class="member-name-btn" data-jump-pub="' + esc(a.pubId) + '">' +
+            "<strong>" + esc(L(a.name)) + "</strong>" +
+            '<span class="member-en ko-sub-en">' + esc(a.name.en) + "</span>" +
+          "</button>";
+        actionCell =
+          '<button type="button" class="member-action-btn" data-jump-pub="' + esc(a.pubId) + '">' + esc(tr.memberSinglePubBtn) + " →</button>";
       } else if (a.actionType === "awards") {
         nameCell =
           '<button type="button" class="member-name-btn" data-jump-awards>' +
@@ -826,10 +902,8 @@
       return (
         "<tr>" +
           "<td>" + nameCell + "</td>" +
-          "<td>" +
-            '<span class="role-label">' + esc(L(a.degree)) + "</span>" +
-            '<span class="role-affil">' + esc(L(a.affiliation)) + "</span>" +
-          "</td>" +
+          '<td><span class="role-label">' + esc(L(a.degree)) + "</span></td>" +
+          '<td><span class="alumni-org-badge">' + esc(L(a.currentOrg)) + "</span></td>" +
           "<td>" + esc(L(a.focus)) + "</td>" +
           '<td style="text-align: right;">' + actionCell + "</td>" +
         "</tr>"
@@ -838,9 +912,32 @@
   }
 
   /* ========================================================================
-     8. 보유 장비 (#equipment — 2열 통합 환경 + 바우하우스 1px 3x2 그리드)
+     8. 보유 장비 및 자체개발 기술 (#equipment)
      ======================================================================== */
+  function renderEquipCardHtml(eq) {
+    var mediaClass = "equip-card__media--photo";
+    if (eq.mediaStyle === "cutout") mediaClass = "equip-card__media--cutout";
+    else if (eq.mediaStyle === "photo-dark") mediaClass = "equip-card__media--dark";
+    return (
+      '<button type="button" class="equip-card" data-media-id="' + esc(eq.id) + '">' +
+        '<div class="equip-card__media ' + mediaClass + '">' +
+          '<img src="' + esc(eq.src) + '" alt="' + esc(L(eq.name)) + '" width="' + eq.width + '" height="' + eq.height + '" loading="lazy" decoding="async">' +
+        "</div>" +
+        '<div class="equip-card__body">' +
+          '<span class="equip-card__cat">' + esc(L(eq.category)) + "</span>" +
+          '<h4 class="equip-card__name">' + esc(L(eq.name)) + "</h4>" +
+          '<p class="equip-card__desc">' + esc(L(eq.desc)) + "</p>" +
+        "</div>" +
+      "</button>"
+    );
+  }
+
   function renderFacilities() {
+    var devGrid = byId("dev-grid");
+    if (devGrid && D.selfDeveloped) {
+      devGrid.innerHTML = D.selfDeveloped.map(renderEquipCardHtml).join("");
+    }
+
     var envGrid = byId("env-grid");
     if (envGrid) {
       envGrid.innerHTML = D.environments.map(function (env) {
@@ -863,21 +960,7 @@
 
     var eqGrid = byId("equip-grid");
     if (eqGrid) {
-      eqGrid.innerHTML = D.equipment.map(function (eq) {
-        var mediaClass = eq.mediaStyle === "cutout" ? "equip-card__media--cutout" : "equip-card__media--photo";
-        return (
-          '<button type="button" class="equip-card" data-media-id="' + esc(eq.id) + '">' +
-            '<div class="equip-card__media ' + mediaClass + '">' +
-              '<img src="' + esc(eq.src) + '" alt="' + esc(L(eq.name)) + '" width="' + eq.width + '" height="' + eq.height + '" loading="lazy" decoding="async">' +
-            "</div>" +
-            '<div class="equip-card__body">' +
-              '<span class="equip-card__cat">' + esc(L(eq.category)) + "</span>" +
-              '<h4 class="equip-card__name">' + esc(L(eq.name)) + "</h4>" +
-              '<p class="equip-card__desc">' + esc(L(eq.desc)) + "</p>" +
-            "</div>" +
-          "</button>"
-        );
-      }).join("");
+      eqGrid.innerHTML = D.equipment.map(renderEquipCardHtml).join("");
     }
   }
 
@@ -1102,7 +1185,8 @@
     if (!mount) return;
     var tr = t();
 
-    var patItems = D.patents.map(function (p) {
+    function renderPatItem(p) {
+      var tagCls = p.group === "registered" ? "record-tag" : "record-tag record-tag--muted";
       return (
         '<li class="record-item">' +
           '<span class="record-item__period">' + esc(p.year) + "</span>" +
@@ -1111,10 +1195,13 @@
             '<h4 class="record-item__title">' + esc(L(p.title)) + "</h4>" +
             '<p class="record-item__sub">' + esc(L(p.detail)) + "</p>" +
           "</div>" +
-          '<span class="record-tag">' + esc(L(p.status)) + "</span>" +
+          '<span class="' + tagCls + '">' + esc(L(p.status)) + "</span>" +
         "</li>"
       );
-    }).join("");
+    }
+
+    var regPats = D.patents.filter(function (p) { return p.group === "registered"; });
+    var filedPats = D.patents.filter(function (p) { return p.group !== "registered"; });
 
     var awardItems = D.awards.map(function (a) {
       return (
@@ -1132,8 +1219,12 @@
 
     mount.innerHTML =
       '<div class="record-group" id="patents-group">' +
-        '<h3 class="sub-label">' + esc(tr.patentsHeading(D.patents.length)) + "</h3>" +
-        '<ul class="record-list">' + patItems + "</ul>" +
+        '<h3 class="sub-label">' + esc(tr.patentsRegHeading(regPats.length)) + "</h3>" +
+        '<ul class="record-list">' + regPats.map(renderPatItem).join("") + "</ul>" +
+      "</div>" +
+      '<div class="record-group" id="patents-filed-group">' +
+        '<h3 class="sub-label">' + esc(tr.patentsFiledHeading(filedPats.length)) + "</h3>" +
+        '<ul class="record-list">' + filedPats.map(renderPatItem).join("") + "</ul>" +
       "</div>" +
       '<div class="record-group" id="awards-group">' +
         '<h3 class="sub-label">' + esc(tr.awardsHeading(D.awards.length)) + "</h3>" +
@@ -1256,69 +1347,53 @@
     state.currentDrawerTrackId = trackId;
     var tr = t();
 
-    var metricsHtml = trk.metrics.map(function (m) {
+    var easyPointsHtml = (trk.easyPoints || []).map(function (pt) {
+      return "<li>" + esc(L(pt)) + "</li>";
+    }).join("");
+
+    var galleryHtml = (trk.gallery || []).map(function (g) {
+      var darkCls = (g.bg === "#0a1019" || g.bg === "#0f1724") ? " drawer__figure-frame--dark" : "";
       return (
-        '<div class="drawer__metric">' +
-          "<strong>" + esc(L(m.value)) + "</strong>" +
-          "<span>" + esc(L(m.label)) + "</span>" +
-        "</div>"
+        '<figure class="drawer__gal-item">' +
+          '<button type="button" class="drawer__figure-btn" data-drawer-equip="' + esc(g.mediaId) + '">' +
+            '<div class="drawer__figure-frame drawer__figure-frame--sm' + darkCls + '">' +
+              '<img class="drawer__figure-img" src="' + esc(g.src) + '" alt="' + esc(L(g.caption)) + '" width="' + g.width + '" height="' + g.height + '" decoding="async">' +
+            "</div>" +
+          "</button>" +
+          '<figcaption class="drawer__figure-cap">' + esc(L(g.caption)) + "</figcaption>" +
+        "</figure>"
       );
     }).join("");
 
-    var tableHtml = "";
-    if (trk.studyDataTable && trk.studyDataTable.length) {
-      var rowsHtml = trk.studyDataTable.map(function (row) {
-        return (
-          "<tr>" +
-            "<td>" + esc(row.study) + "</td>" +
-            "<td>" + esc(L(row.sample)) + "</td>" +
-            "<td>" + esc(L(row.finding)) + "</td>" +
-          "</tr>"
-        );
-      }).join("");
-      tableHtml =
-        '<div class="drawer__sec">' +
-          '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionTable) + "</h4>" +
-          '<div class="drawer__table-wrap">' +
-            '<table class="drawer__table">' +
-              "<thead><tr>" +
-                "<th>" + esc(tr.drawerTableColStudy) + "</th>" +
-                "<th>" + esc(tr.drawerTableColSample) + "</th>" +
-                "<th>" + esc(tr.drawerTableColFinding) + "</th>" +
-              "</tr></thead>" +
-              "<tbody>" + rowsHtml + "</tbody>" +
-            "</table>" +
+    var featuredCardsHtml = (trk.featuredPapers || []).map(function (fp) {
+      var pub = findPub(fp.pubId);
+      if (!pub) return "";
+      var doiBtn = pub.doi
+        ? '<a class="flat-btn flat-btn--sm" href="https://doi.org/' + esc(pub.doi) + '" target="_blank" rel="noopener noreferrer">DOI 원문 보기 ↗</a>'
+        : "";
+      var figHtml = fp.figure
+        ? '<div class="fp-card__media"><img src="' + esc(fp.figure) + '" alt="' + esc(pub.title) + '" loading="lazy" decoding="async"></div>'
+        : "";
+      return (
+        '<article class="fp-card' + (fp.figure ? " fp-card--with-media" : "") + '">' +
+          figHtml +
+          '<div class="fp-card__body">' +
+            '<div class="fp-card__meta">' +
+              '<span class="fp-card__badge">' + esc(L(fp.badge)) + "</span>" +
+              '<span class="fp-card__journal">' + esc(formatJournal(pub)) + " (" + esc(pub.year) + ")</span>" +
+            "</div>" +
+            '<h5 class="fp-card__title">' + esc(pub.title) + "</h5>" +
+            '<p class="fp-card__summary">' + esc(L(fp.plainSummary)) + "</p>" +
+            '<div class="fp-card__foot">' +
+              '<span class="fp-card__authors">' + esc(pub.authors) + "</span>" +
+              doiBtn +
+            "</div>" +
           "</div>" +
-        "</div>";
-    }
+        "</article>"
+      );
+    }).join("");
 
-    var figuresHtml = "";
-    if (trk.figures && trk.figures.length) {
-      var figCards = trk.figures.map(function (fig) {
-        var darkCls = fig.bg === "#0a1019" ? " drawer__figure-frame--dark" : "";
-        return (
-          "<div>" +
-            '<button type="button" class="drawer__figure-btn" data-drawer-equip="' + esc(fig.mediaId) + '">' +
-              '<div class="drawer__figure-head">' +
-                '<span class="drawer__figure-title">' + esc(L(fig.title)) + "</span>" +
-                '<span class="drawer__figure-zoom">' + esc(tr.drawerFigZoom) + "</span>" +
-              "</div>" +
-              '<div class="drawer__figure-frame' + darkCls + '">' +
-                '<img class="drawer__figure-img" src="' + esc(fig.src) + '" alt="' + esc(L(fig.title)) + '" width="' + fig.width + '" height="' + fig.height + '" decoding="async">' +
-              "</div>" +
-            "</button>" +
-            '<p class="drawer__figure-cap">' + esc(L(fig.caption)) + "</p>" +
-          "</div>"
-        );
-      }).join("");
-      figuresHtml =
-        '<div class="drawer__sec">' +
-          '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionFigures) + "</h4>" +
-          '<div class="drawer__figures-stack">' + figCards + "</div>" +
-        "</div>";
-    }
-
-    var equipHtml = trk.equipmentIds.map(function (eqId) {
+    var equipHtml = (trk.equipmentIds || []).map(function (eqId) {
       var m = findMedia(eqId);
       if (!m) return "";
       return '<button type="button" class="flat-btn flat-btn--sm" data-drawer-equip="' + esc(eqId) + '">' + esc(L(m.name)) + "</button>";
@@ -1330,7 +1405,7 @@
         var pr = findProject(pid);
         if (!pr) return "";
         var shortTitle = L(pr.title);
-        if (shortTitle.length > 38) shortTitle = shortTitle.slice(0, 38) + "...";
+        if (shortTitle.length > 36) shortTitle = shortTitle.slice(0, 36) + "...";
         return '<button type="button" class="flat-btn flat-btn--sm" data-drawer-project="' + esc(pid) + '">' + esc(shortTitle) + " →</button>";
       }).join("");
       if (projChips) {
@@ -1342,21 +1417,6 @@
       }
     }
 
-    var papersHtml = trk.featuredPubIds.map(function (pid) {
-      var pub = findPub(pid);
-      if (!pub) return "";
-      var doiLink = pub.doi
-        ? ' <a href="https://doi.org/' + esc(pub.doi) + '" target="_blank" rel="noopener noreferrer">DOI ↗</a>'
-        : "";
-      return (
-        '<li class="drawer__paper">' +
-          "<strong>" + esc(pub.title) + "</strong>" +
-          "<span>" + esc(pub.authors) + " (" + esc(pub.year) + "), " + esc(formatJournal(pub)) + "</span>" +
-          doiLink +
-        "</li>"
-      );
-    }).join("");
-
     shell.innerHTML =
       '<div class="drawer__head">' +
         "<div>" +
@@ -1367,24 +1427,24 @@
       "</div>" +
       '<div class="drawer__body">' +
         '<div class="drawer__sec">' +
-          '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionMetrics) + "</h4>" +
-          '<div class="drawer__metrics">' + metricsHtml + "</div>" +
+          '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionEasy) + "</h4>" +
+          '<p class="drawer__easy-q">' + esc(L(trk.easyQuestion)) + "</p>" +
+          '<p class="drawer__protocol">' + esc(L(trk.desc)) + "</p>" +
+          '<ul class="drawer__easy-list">' + easyPointsHtml + "</ul>" +
         "</div>" +
-        tableHtml +
-        figuresHtml +
         '<div class="drawer__sec">' +
-          '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionProtocol) + "</h4>" +
-          '<p class="drawer__protocol">' + esc(L(trk.protocol)) + "</p>" +
+          '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionGallery) + "</h4>" +
+          '<div class="drawer__gal-grid">' + galleryHtml + "</div>" +
+        "</div>" +
+        '<div class="drawer__sec">' +
+          '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionFeaturedPapers) + "</h4>" +
+          '<div class="fp-stack">' + featuredCardsHtml + "</div>" +
         "</div>" +
         '<div class="drawer__sec">' +
           '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionEquip) + "</h4>" +
           '<div class="drawer__chip-list">' + equipHtml + "</div>" +
         "</div>" +
         projectsHtml +
-        '<div class="drawer__sec">' +
-          '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionPapers) + "</h4>" +
-          '<ul class="drawer__paper-list">' + papersHtml + "</ul>" +
-        "</div>" +
       "</div>" +
       '<div class="drawer__foot">' +
         '<button type="button" class="flat-btn flat-btn--primary" data-drawer-filter-pub="' + esc(trk.id) + '">' + esc(tr.drawerCtaAll) + " →</button>" +
@@ -1647,6 +1707,7 @@
     renderProjects();
     renderPi();
     renderMembers();
+    renderUndergrads();
     renderAlumni();
     renderFacilities();
     renderPubFilters();

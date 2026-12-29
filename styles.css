@@ -3346,3 +3346,365 @@ html[lang="en"] .hero__title {
     color: #000000 !important;
   }
 }
+
+
+/* ==========================================================================
+   v7.0 확장 컴포넌트 스타일 (멀티 포토 연구 카드, 대표 논문 쇼케이스, 학부연구원 그리드, 동문 소속 배지)
+   ========================================================================== */
+.research-card-v7 {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+.research-card-v7:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+.research-card-v7__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.research-card-v7__titles {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.research-card-v7__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  background: #0c2d57;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.research-card-v7__question {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #0c2d57;
+  background: #f5f7fb;
+  border-left: 3px solid #0c2d57;
+  padding: 9px 14px;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.track-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 12px;
+}
+.track-gallery__item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.track-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  background: #f4f5f7;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+.track-thumb--contain {
+  background: #ffffff;
+  padding: 6px;
+}
+.track-thumb--dark {
+  background: #0d1522;
+  padding: 4px;
+}
+.track-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.track-thumb--cover img {
+  object-fit: cover;
+}
+.track-thumb--contain img,
+.track-thumb--dark img {
+  object-fit: contain;
+}
+.track-thumb:hover img {
+  transform: scale(1.03);
+}
+.track-gallery__cap {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* 프로젝트 메타 (날짜 없이 구분 + 진행 상태) */
+.project-item__cat--bold {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 구성원 썸네일 & 학부연구원 포토 그리드 & 동문 소속 배지 */
+.member-name-btn--with-photo {
+  display: inline-flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.member-name-btn--with-photo > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.member-avatar {
+  width: 42px;
+  height: 54px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #d5dbe4;
+  flex-shrink: 0;
+  background: #f1f5f9;
+}
+.member-avatar--init {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #0c2d57;
+  font-size: 0.9rem;
+}
+.undergrads-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.undergrad-card {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+.undergrad-card__media {
+  aspect-ratio: 3 / 4;
+  background: #f4f6f9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.undergrad-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.undergrad-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  background: #eef2f7;
+}
+.undergrad-card__placeholder svg {
+  width: 46%;
+  height: 46%;
+}
+.undergrad-card__body {
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.undergrad-card__name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #111827;
+}
+.undergrad-card__role {
+  font-size: 0.74rem;
+  color: #0c2d57;
+  font-weight: 500;
+}
+.undergrad-card__dept {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+.alumni-org-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0c2d57;
+  background: #eef3fa;
+  border: 1px solid #d5e1f2;
+}
+
+/* 자체개발 다크 배경 미디어 */
+.equip-card__media--dark {
+  background: #0f1724;
+  padding: 8px;
+}
+.equip-card__media--dark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 특허 출원 보조 배지 */
+.record-tag--muted {
+  background: #f8fafc;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+/* 드로어 v7.0: 쉬운 요약 + 3장 갤러리 + 대표 논문 쇼케이스 카드 */
+.drawer__easy-q {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0c2d57;
+  background: #f5f7fb;
+  border-left: 3px solid #0c2d57;
+  padding: 10px 14px;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.drawer__easy-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.drawer__gal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.drawer__gal-item {
+  margin: 0;
+}
+.drawer__figure-frame--sm {
+  aspect-ratio: 16 / 10;
+  height: auto !important;
+  max-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.drawer__figure-frame--sm .drawer__figure-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fp-card {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  padding: 14px 16px;
+}
+.fp-card--with-media {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.fp-card__media {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  padding: 4px;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.fp-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fp-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.fp-card__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #0c2d57;
+}
+.fp-card__journal {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.fp-card__title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+.fp-card__summary {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #1f2937;
+  margin: 0 0 10px;
+}
+.fp-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fp-card__authors {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .undergrads-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .track-gallery,
+  .drawer__gal-grid {
+    grid-template-columns: 1fr;
+  }
+  .fp-card--with-media {
+    grid-template-columns: 1fr;
+  }
+  .undergrads-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .research-card-v7__head {
+    flex-direction: column;
+  }
+}
