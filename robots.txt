@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://inmangsa.github.io/mslab-website/sitemap.xml
