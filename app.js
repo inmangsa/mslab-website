@@ -30,11 +30,15 @@
     pubExpanded: false,
     openCiteIds: {},
     currentMediaId: null,
-    currentDrawerTrackId: null
+    currentDrawerTrackId: null,
+    heroIdx: 0,
+    heroPaused: false
   };
 
   var REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var toastTimer = null;
+  var heroTimer = null;
+  var heroResizeTimer = null;
   var lastDrawerTrigger = null;
   var lastLightboxTrigger = null;
   var suppressFocusRestore = false;
@@ -44,7 +48,7 @@
   var ALL_PEOPLE = D.members.concat(D.alumni || []);
 
   var AUTHOR_CHIP_IDS = ["kim-yushin", "park-dahoon", "yoon-uiyeol", "cho-minseok", "yuk-jiyeon", "jeon-yuho"];
-  var PROJ_CAT_ORDER = ["all", "national", "public", "industry", "student"];
+  var PROJ_CAT_ORDER = ["all", "national", "public", "industry"];
 
   var HERO_MEDIA = [
     {
@@ -54,6 +58,7 @@
       width: 768,
       height: 877,
       fit: "cover",
+      posTop: true,
       category: { ko: "통합 계측 환경", en: "Integrated Lab" },
       name: { ko: "운동과학연구실 통합 계측 환경", en: "MSLab Integrated Measurement Lab" },
       desc: {
@@ -73,6 +78,7 @@
       width: 1173,
       height: 864,
       fit: "contain-dark",
+      dark: true,
       category: { ko: "실시간 3D 동작 및 지면반력", en: "Live 3D Motion & GRF" },
       name: { ko: "43마커 3D 동작 및 AMTI 지면반력 동기 계측", en: "43-Marker 3D Motion & Dual AMTI Force Capture" },
       desc: {
@@ -103,6 +109,61 @@
         { k: { ko: "주요 활용", en: "Applications" }, v: { ko: "보행, 스쿼트, 자세교란 및 산업 인체공학 3D 분석", en: "Gait, Squat, Perturbation & Occupational Biomechanics" } }
       ],
       tracks: ["biomechanics", "synergy"]
+    },
+    {
+      id: "hero-perturb",
+      kind: "hero",
+      src: "assets/photo-perturb-real.jpg",
+      width: 1100,
+      height: 804,
+      fit: "cover",
+      category: { ko: "자세교란 균형 실험", en: "Perturbation Experiment" },
+      name: { ko: "자세교란 플랫폼 균형 회복 및 낙상저항력 측정", en: "Perturbation Platform Balance & Fall-Resistance Test" },
+      desc: {
+        ko: "천장 안전 하네스를 착용한 상태에서 예기치 않은 지지면 이동에 대한 자세 회복 반응과 다채널 근육 협응 패턴을 계측합니다.",
+        en: "Measures balance recovery responses and multichannel muscle coordination during unexpected surface translations under an overhead harness."
+      },
+      specs: [
+        { k: { ko: "주요 계측", en: "Measurements" }, v: { ko: "다채널 무선 근전도, 전신 3D 관절 운동학, 지면반력 동기 계측", en: "Wireless EMG, Full-Body 3D Kinematics & Ground Reaction Forces" } }
+      ],
+      tracks: ["synergy"]
+    },
+    {
+      id: "hero-lab-3d",
+      kind: "hero",
+      src: "assets/photo-lab-3d-render.jpg",
+      width: 1200,
+      height: 675,
+      fit: "cover",
+      category: { ko: "생체역학 분석 실험실", en: "Biomechanics Lab" },
+      name: { ko: "3차원 동작, 근전도, 지면반력 통합 실험실 전경", en: "Integrated 3D Motion, EMG & Force-Plate Lab" },
+      desc: {
+        ko: "14대 광학 카메라, 바닥 매립형 지면반력기 4대, 자세교란 플랫폼과 안전 하네스를 한 공간에 통합 구축한 전용 생체역학 연구실입니다.",
+        en: "Dedicated biomechanics facility housing 14 optical cameras, 4 force plates, a perturbation platform, and an overhead harness."
+      },
+      specs: [
+        { k: { ko: "주요 설비", en: "Equipment" }, v: { ko: "OptiTrack Prime 13 14대, AMTI 및 Bertec 지면반력기 4대, DELSYS 16ch EMG", en: "14 OptiTrack Cameras, 4 Force Plates (AMTI & Bertec), 16ch DELSYS EMG" } }
+      ],
+      tracks: ["biomechanics", "synergy"]
+    },
+    {
+      id: "hero-kdca",
+      kind: "hero",
+      src: "assets/photo-prof-lecture.jpg",
+      width: 707,
+      height: 530,
+      fit: "cover",
+      posTop: true,
+      category: { ko: "국가 조사 성과공유회", en: "National Survey Symposium" },
+      name: { ko: "질병관리청 국민건강영양조사 성과공유회 현장", en: "KDCA KNHANES Physical Activity Symposium" },
+      desc: {
+        ko: "운동과학연구실이 3년 연속 주관하는 질병관리청 국민건강영양조사 신체활동량 측정조사 성과공유회 및 학술 발표 현장입니다.",
+        en: "Annual symposium sharing findings from the KDCA KNHANES nationwide physical activity monitoring project led by MSLab."
+      },
+      specs: [
+        { k: { ko: "주관 과제", en: "Project" }, v: { ko: "질병관리청 국민건강영양조사 신체활동량 측정조사 (3년 연속 주관)", en: "KDCA KNHANES Physical Activity Monitoring (3 Consecutive Years)" } }
+      ],
+      tracks: ["digital"]
     }
   ];
 
@@ -388,6 +449,20 @@
   /* ========================================================================
      2. 서지 포매터 (APA 7판 & BibTeX)
      ======================================================================== */
+  function formatPubTitleHtml(pub) {
+    var m = pub.title.match(/^(.*?)\s*\(([^()]*[가-힣][^()]*)\)$/);
+    if (m) {
+      if (state.lang === "ko") {
+        return esc(m[1]) + ' <span class="pub-title-ko">(' + esc(m[2]) + ")</span>";
+      }
+      return esc(m[1]);
+    }
+    if (state.lang === "ko" && pub.titleKo && !/[가-힣]/.test(pub.title)) {
+      return esc(pub.title) + ' <span class="pub-title-ko">(' + esc(pub.titleKo) + ")</span>";
+    }
+    return esc(pub.title);
+  }
+
   function formatJournal(pub) {
     if (state.lang === "en" && pub.journalEn) return pub.journalEn;
     return pub.journal;
@@ -547,6 +622,135 @@
   }
 
   /* ========================================================================
+     3.5 히어로 3카드 자동 슬라이드 캐러셀 (대학 홈페이지 스타일)
+     ======================================================================== */
+  function getHeroPerView() {
+    if (window.innerWidth <= 640) return 1;
+    if (window.innerWidth <= 960) return 2;
+    return 3;
+  }
+
+  function renderHeroCarousel() {
+    var track = byId("hero-carousel-track");
+    if (!track) return;
+    var slides = HERO_MEDIA.concat(HERO_MEDIA.slice(0, 3));
+    track.innerHTML = slides.map(function (item, idx) {
+      var cls = "hero-carousel__slide";
+      if (item.dark) cls += " hero-carousel__slide--dark";
+      if (item.posTop) cls += " hero-carousel__slide--top";
+      var label = L(item.name);
+      var loadAttr = idx < 3 ? 'loading="eager"' : 'loading="lazy"';
+      return (
+        '<button type="button" class="' + cls + '" data-media-id="' + esc(item.id) + '" aria-label="' + esc(label) + '">' +
+          '<img src="' + esc(item.src) + '" alt="' + esc(label) + '" width="' + item.width + '" height="' + item.height + '" ' + loadAttr + ' decoding="async">' +
+          '<span class="hero-carousel__slide-label">' + esc(label) + "</span>" +
+        "</button>"
+      );
+    }).join("");
+    applyHeroTransform(false);
+    updateHeroCaptionAndCounter();
+  }
+
+  function applyHeroTransform(animate) {
+    var track = byId("hero-carousel-track");
+    if (!track) return;
+    var firstSlide = track.querySelector(".hero-carousel__slide");
+    if (!firstSlide) return;
+    var gap = 10;
+    var stepPx = firstSlide.getBoundingClientRect().width + gap;
+    if (!animate || REDUCED_MOTION) {
+      track.style.transition = "none";
+    } else {
+      track.style.transition = "";
+    }
+    track.style.transform = "translate3d(" + (-state.heroIdx * stepPx) + "px, 0, 0)";
+    if (!animate) {
+      void track.offsetWidth;
+      track.style.transition = "";
+    }
+  }
+
+  function updateHeroCaptionAndCounter() {
+    var total = HERO_MEDIA.length;
+    var baseIdx = ((state.heroIdx % total) + total) % total;
+    var counter = byId("hero-carousel-counter");
+    if (counter) counter.textContent = (baseIdx + 1) + " / " + total;
+    var cap = byId("hero-carousel-cap");
+    if (cap) {
+      var perView = getHeroPerView();
+      var names = [];
+      for (var i = 0; i < perView; i++) {
+        names.push(L(HERO_MEDIA[(baseIdx + i) % total].name));
+      }
+      cap.textContent = names.join(" | ");
+    }
+    var pauseBtn = byId("hero-pause-btn");
+    if (pauseBtn) {
+      pauseBtn.setAttribute("aria-pressed", String(state.heroPaused));
+      pauseBtn.textContent = state.heroPaused ? "▶" : "❚❚";
+      pauseBtn.setAttribute("aria-label", state.heroPaused
+        ? (state.lang === "ko" ? "자동 슬라이드 재생" : "Play auto-slide")
+        : (state.lang === "ko" ? "자동 슬라이드 일시정지" : "Pause auto-slide"));
+    }
+  }
+
+  function stepHeroCarousel(delta) {
+    var total = HERO_MEDIA.length;
+    if (delta > 0) {
+      state.heroIdx += 1;
+      applyHeroTransform(true);
+      updateHeroCaptionAndCounter();
+      if (state.heroIdx >= total) {
+        setTimeout(function () {
+          state.heroIdx = 0;
+          applyHeroTransform(false);
+        }, 580);
+      }
+    } else if (delta < 0) {
+      if (state.heroIdx <= 0) {
+        state.heroIdx = total;
+        applyHeroTransform(false);
+      }
+      state.heroIdx -= 1;
+      applyHeroTransform(true);
+      updateHeroCaptionAndCounter();
+    }
+  }
+
+  function stopHeroAutoSlide() {
+    if (heroTimer) {
+      clearInterval(heroTimer);
+      heroTimer = null;
+    }
+  }
+
+  function startHeroAutoSlide() {
+    stopHeroAutoSlide();
+    if (REDUCED_MOTION || state.heroPaused) return;
+    heroTimer = setInterval(function () {
+      stepHeroCarousel(1);
+    }, 4000);
+  }
+
+  function initHeroCarouselEvents() {
+    var carousel = byId("hero-carousel");
+    if (carousel) {
+      carousel.addEventListener("mouseenter", stopHeroAutoSlide);
+      carousel.addEventListener("mouseleave", startHeroAutoSlide);
+      carousel.addEventListener("focusin", stopHeroAutoSlide);
+      carousel.addEventListener("focusout", startHeroAutoSlide);
+    }
+    window.addEventListener("resize", function () {
+      if (heroResizeTimer) clearTimeout(heroResizeTimer);
+      heroResizeTimer = setTimeout(function () {
+        applyHeroTransform(false);
+        updateHeroCaptionAndCounter();
+      }, 120);
+    });
+    startHeroAutoSlide();
+  }
+
+  /* ========================================================================
      4. 카드 없는 3행 텍스트 소식 원장
      ======================================================================== */
   function renderNews() {
@@ -619,7 +823,6 @@
             "</div>" +
             '<button type="button" class="flat-btn flat-btn--sm" data-open-track="' + esc(tr.id) + '">' + esc(btnText) + "</button>" +
           "</div>" +
-          '<p class="research-card-v7__question">' + esc(L(tr.easyQuestion)) + "</p>" +
           '<p class="research-row__desc">' + esc(L(tr.desc)) + "</p>" +
           '<div class="track-gallery' + ((tr.gallery && tr.gallery.length === 4) ? " track-gallery--4" : "") + '">' + galleryHtml + "</div>" +
           '<div class="research-row__foot">' +
@@ -642,7 +845,7 @@
         '<p class="proj-highlight__detail">' + esc(L(D.projectHighlight.detail)) + "</p>";
     }
 
-    var counts = { all: D.grants.length, national: 0, public: 0, industry: 0, student: 0 };
+    var counts = { all: D.grants.length, national: 0, public: 0, industry: 0 };
     D.grants.forEach(function (g) {
       if (counts[g.cat] !== undefined) counts[g.cat]++;
     });
@@ -721,13 +924,6 @@
 
     listEl.hidden = filtered.length === 0;
     if (emptyEl) emptyEl.hidden = filtered.length > 0;
-
-    var partnersMount = byId("partners-mount");
-    if (partnersMount && D.projectPartners) {
-      partnersMount.innerHTML =
-        '<span class="partners-ledger__label">' + esc(L(D.projectPartners.label)) + "</span>" +
-        '<p class="partners-ledger__items">' + esc(L(D.projectPartners.items)) + "</p>";
-    }
   }
 
   /* ========================================================================
@@ -819,12 +1015,9 @@
     var tr = t();
 
     tbody.innerHTML = researchers.map(function (m) {
-      var cnt = countMemberPubs(m.id);
-      var btnLabel = state.lang === "ko"
-        ? (tr.memberPapersBtn + " (" + cnt + tr.memberPaperCountUnit + ") →")
-        : (cnt + " " + tr.memberPapersBtn + " →");
+      var btnLabel = tr.memberRecordsBtn + " →";
       var avatarHtml = m.photo
-        ? '<img class="member-avatar" src="' + esc(m.photo) + '" alt="' + esc(L(m.name)) + '" width="44" height="58" loading="lazy" decoding="async">'
+        ? '<img class="member-avatar" src="' + esc(m.photo) + '" alt="' + esc(L(m.name)) + '" width="54" height="72" loading="lazy" decoding="async">'
         : '<span class="member-avatar member-avatar--init" aria-hidden="true">' + esc(L(m.name).slice(0, 1)) + "</span>";
       return (
         "<tr>" +
@@ -855,15 +1048,14 @@
     if (!mount) return;
     mount.innerHTML = (D.undergrads || []).map(function (u) {
       var photoHtml = u.photo
-        ? '<img class="undergrad-card__img" src="' + esc(u.photo) + '" alt="' + esc(L(u.name)) + '" width="120" height="160" loading="lazy" decoding="async">'
-        : '<div class="undergrad-card__placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>';
+        ? '<img class="undergrad-card__img" src="' + esc(u.photo) + '" alt="' + esc(L(u.name)) + '" width="54" height="72" loading="lazy" decoding="async">'
+        : '<span class="member-avatar member-avatar--init" aria-hidden="true">' + esc(L(u.name).slice(0, 1)) + "</span>";
       return (
         '<article class="undergrad-card">' +
-          '<div class="undergrad-card__media">' + photoHtml + "</div>" +
+          photoHtml +
           '<div class="undergrad-card__body">' +
             '<strong class="undergrad-card__name">' + esc(L(u.name)) + "</strong>" +
-            '<span class="undergrad-card__role">' + esc(L(u.role)) + "</span>" +
-            '<span class="undergrad-card__dept">' + esc(L(u.dept)) + "</span>" +
+            '<span class="undergrad-card__en ko-sub-en">' + esc(u.name.en) + "</span>" +
           "</div>" +
         "</article>"
       );
@@ -872,11 +1064,10 @@
 
   function renderAlumni() {
     var tbody = byId("alumni-tbody");
-    var noteEl = byId("alumni-note");
-    if (noteEl) noteEl.textContent = t().alumniNote;
     if (!tbody) return;
 
     var tr = t();
+    var recBtnLabel = tr.memberRecordsBtn + " →";
     tbody.innerHTML = (D.alumni || []).map(function (a) {
       var cnt = countMemberPubs(a.id);
       var nameCell = "";
@@ -893,35 +1084,32 @@
         actionCell = '<span style="color:var(--ink-500); font-size:0.8rem;">—</span>';
       } else if (a.actionType === "project" && a.projectId) {
         nameCell =
-          '<button type="button" class="' + nameBtnCls + '" data-jump-project="' + esc(a.projectId) + '" data-jump-project-cat="student">' +
+          '<button type="button" class="' + nameBtnCls + '" data-jump-project="' + esc(a.projectId) + '" data-jump-project-cat="national">' +
             nameInner +
           "</button>";
         actionCell =
-          '<button type="button" class="member-action-btn" data-jump-project="' + esc(a.projectId) + '" data-jump-project-cat="student">' + esc(tr.memberProjectBtn) + " →</button>";
+          '<button type="button" class="member-action-btn" data-jump-project="' + esc(a.projectId) + '" data-jump-project-cat="national">' + esc(recBtnLabel) + "</button>";
       } else if (a.actionType === "pub" && a.pubId) {
         nameCell =
           '<button type="button" class="' + nameBtnCls + '" data-jump-pub="' + esc(a.pubId) + '">' +
             nameInner +
           "</button>";
         actionCell =
-          '<button type="button" class="member-action-btn" data-jump-pub="' + esc(a.pubId) + '">' + esc(tr.memberSinglePubBtn) + " →</button>";
+          '<button type="button" class="member-action-btn" data-jump-pub="' + esc(a.pubId) + '">' + esc(recBtnLabel) + "</button>";
       } else if (a.actionType === "awards") {
         nameCell =
           '<button type="button" class="' + nameBtnCls + '" data-jump-awards>' +
             nameInner +
           "</button>";
         actionCell =
-          '<button type="button" class="member-action-btn" data-jump-awards>' + esc(tr.memberAwardsBtn) + " →</button>";
+          '<button type="button" class="member-action-btn" data-jump-awards>' + esc(recBtnLabel) + "</button>";
       } else {
-        var btnLabel = state.lang === "ko"
-          ? (tr.memberPapersBtn + " (" + cnt + tr.memberPaperCountUnit + ") →")
-          : (cnt + " " + tr.memberPapersBtn + " →");
         nameCell =
           '<button type="button" class="' + nameBtnCls + '" data-jump-member="' + esc(a.id) + '">' +
             nameInner +
           "</button>";
         actionCell =
-          '<button type="button" class="member-action-btn" data-jump-member="' + esc(a.id) + '">' + esc(btnLabel) + "</button>";
+          '<button type="button" class="member-action-btn" data-jump-member="' + esc(a.id) + '">' + esc(recBtnLabel) + "</button>";
       }
       return (
         "<tr>" +
@@ -1029,7 +1217,7 @@
         if (!p.tracks || p.tracks.indexOf(state.trackFilter) === -1) return false;
       }
       if (q) {
-        var hay = [p.title, p.authors, p.journal, p.journalEn || "", String(p.year), p.doi || ""].join(" ").toLowerCase();
+        var hay = [p.title, p.titleKo || "", p.authors, p.journal, p.journalEn || "", String(p.year), p.doi || ""].join(" ").toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -1048,14 +1236,14 @@
 
   function renderPubFilters() {
     var tr = t();
-    var idxCounts = { all: MSLAB_PUBS.length, intl: 0, kci: 0, invited: 0 };
+    var idxCounts = { all: MSLAB_PUBS.length, scie: 0, scopus: 0, kci: 0, invited: 0 };
     MSLAB_PUBS.forEach(function (p) {
       if (idxCounts[p.index] !== undefined) idxCounts[p.index]++;
     });
 
     var idxWrap = byId("index-filters");
     if (idxWrap) {
-      idxWrap.innerHTML = ["all", "intl", "kci", "invited"].map(function (key) {
+      idxWrap.innerHTML = ["all", "scie", "scopus", "kci", "invited"].map(function (key) {
         var active = state.indexFilter === key;
         return (
           '<button type="button" class="filter-chip' + (active ? " is-active" : "") + '" data-index-filter="' + key + '" aria-pressed="' + String(active) + '">' +
@@ -1139,7 +1327,7 @@
           '<span class="pub-badge pub-badge--' + esc(pub.index) + '">' + esc(badgeLabel) + "</span>" +
         "</div>" +
         '<div class="pub-item__body">' +
-          '<h4 class="pub-item__title">' + esc(pub.title) + "</h4>" +
+          '<h4 class="pub-item__title">' + formatPubTitleHtml(pub) + "</h4>" +
           '<p class="pub-item__authors">' + highlightLabAuthors(pub.authors) + "</p>" +
           '<p class="pub-item__venue">' + esc(formatVenueLine(pub)) + "</p>" +
         "</div>" +
@@ -1214,7 +1402,7 @@
     var q = state.priorQuery.trim().toLowerCase();
     var matched = PRIOR_PUBS.filter(function (p) {
       if (!q) return true;
-      var hay = [p.title, p.authors, p.journal, String(p.year), p.doi || ""].join(" ").toLowerCase();
+      var hay = [p.title, p.titleKo || "", p.authors, p.journal, String(p.year), p.doi || ""].join(" ").toLowerCase();
       return hay.indexOf(q) !== -1;
     });
 
@@ -1366,7 +1554,6 @@
       '<div class="yt-grid">' +
         "<div>" +
           '<h3 class="yt-info__title">' + esc(L(yt.title)) + "</h3>" +
-          '<p class="yt-info__desc">' + esc(L(yt.desc)) + "</p>" +
           '<a class="flat-btn flat-btn--sm" href="' + esc(yt.url) + '" target="_blank" rel="noopener noreferrer">' + esc(L(yt.cta)) + " (" + esc(yt.handle) + ") ↗</a>" +
         "</div>" +
         "<div>" +
@@ -1412,6 +1599,10 @@
     var featuredCardsHtml = (trk.featuredPapers || []).map(function (fp) {
       var pub = findPub(fp.pubId);
       if (!pub) return "";
+      var badgeText = tr.badgeShort[pub.index] || L(fp.badge);
+      var badgeCls = "fp-card__badge";
+      if (pub.index === "scopus") badgeCls += " fp-card__badge--scopus";
+      else if (pub.index === "kci") badgeCls += " fp-card__badge--kci";
       var doiBtn = pub.doi
         ? '<a class="flat-btn flat-btn--sm" href="https://doi.org/' + esc(pub.doi) + '" target="_blank" rel="noopener noreferrer">DOI 원문 보기 ↗</a>'
         : "";
@@ -1423,10 +1614,10 @@
           figHtml +
           '<div class="fp-card__body">' +
             '<div class="fp-card__meta">' +
-              '<span class="fp-card__badge">' + esc(L(fp.badge)) + "</span>" +
+              '<span class="' + badgeCls + '">' + esc(badgeText) + "</span>" +
               '<span class="fp-card__journal">' + esc(formatJournal(pub)) + " (" + esc(pub.year) + ")</span>" +
             "</div>" +
-            '<h5 class="fp-card__title">' + esc(pub.title) + "</h5>" +
+            '<h5 class="fp-card__title">' + formatPubTitleHtml(pub) + "</h5>" +
             '<p class="fp-card__summary">' + esc(L(fp.plainSummary)) + "</p>" +
             '<div class="fp-card__foot">' +
               '<span class="fp-card__authors">' + esc(pub.authors) + "</span>" +
@@ -1471,14 +1662,12 @@
       "</div>" +
       '<div class="drawer__body">' +
         '<div class="drawer__sec">' +
-          '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionEasy) + "</h4>" +
-          '<p class="drawer__easy-q">' + esc(L(trk.easyQuestion)) + "</p>" +
           '<p class="drawer__protocol">' + esc(L(trk.desc)) + "</p>" +
           '<ul class="drawer__easy-list">' + easyPointsHtml + "</ul>" +
         "</div>" +
         '<div class="drawer__sec">' +
           '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionGallery) + "</h4>" +
-          '<div class="drawer__gal-grid">' + galleryHtml + "</div>" +
+          '<div class="drawer__gal-grid' + ((trk.gallery && trk.gallery.length === 4) ? " drawer__gal-grid--4" : "") + '">' + galleryHtml + "</div>" +
         "</div>" +
         '<div class="drawer__sec">' +
           '<h4 class="drawer__sec-title">' + esc(tr.drawerSectionFeaturedPapers) + "</h4>" +
@@ -1746,6 +1935,7 @@
   function renderAll() {
     syncStaticLanguageDom();
     updateDynamicCounts();
+    renderHeroCarousel();
     renderNews();
     renderResearchTracks();
     renderProjects();
@@ -1930,6 +2120,26 @@
       var statTab = e.target.closest("[data-stat-tab]");
       if (statTab) {
         setPubTab(statTab.getAttribute("data-stat-tab"));
+        return;
+      }
+
+      if (e.target.closest("#hero-prev-btn")) {
+        stepHeroCarousel(-1);
+        startHeroAutoSlide();
+        return;
+      }
+
+      if (e.target.closest("#hero-next-btn")) {
+        stepHeroCarousel(1);
+        startHeroAutoSlide();
+        return;
+      }
+
+      if (e.target.closest("#hero-pause-btn")) {
+        state.heroPaused = !state.heroPaused;
+        updateHeroCaptionAndCounter();
+        if (state.heroPaused) stopHeroAutoSlide();
+        else startHeroAutoSlide();
         return;
       }
 
@@ -2128,6 +2338,7 @@
     }
     renderAll();
     bindEvents();
+    initHeroCarouselEvents();
     initScrollSpy();
     handleCompatHash();
   }

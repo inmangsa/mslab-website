@@ -1,8 +1,8 @@
 /* ==========================================================================
-   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js v7.11)
+   청주대학교 스포츠재활학과 운동과학연구실 (MSLab) 단일 데이터 원천 (data.js v8.0)
    - 코멘트 전량 및 기존 홈페이지/특허자료/장비자료 전면 통합
    - 고등학생도 이해하기 쉬운 시각 중심 연구 소개 + 엄선 대표 논문 쇼케이스
-   - 국내외 특허 18건(등록 9건, 출원 9건), 자체개발 기술 7종, 생체역학 계측장비 및 S/W 9종, 운동생리/체성분/근력/감각 평가 장비 11종, 연구 및 전공 실습 공간 5실
+   - 국내외 특허 18건(등록 9건, 출원 9건), 자체개발 기술 9종, 생체역학 계측장비 및 S/W 9종, 운동생리/체성분/근력/감각 평가 장비 11종, 연구 및 전공 실습 공간 5실
    ========================================================================== */
 
 window.MSLAB_DATA = {
@@ -59,7 +59,7 @@ window.MSLAB_DATA = {
         en: "Fall-risk prediction in older adults using muscle synergy analysis and CNN."
       },
       link: "#projects",
-      action: { type: "openProjects", cat: "student", projectId: "grant-2026-nrf-ms-cho" }
+      action: { type: "openProjects", cat: "national", projectId: "grant-2026-nrf-ms-cho" }
     },
     {
       id: "news-2026-kasrat-cert",
@@ -239,7 +239,7 @@ window.MSLAB_DATA = {
       featuredPapers: [
         {
           pubId: "2016-kim-fnhum",
-          badge: { ko: "핵심 방법론 원천 논문 SCI", en: "Core Methodology SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-synergy-pedigree.jpg",
           plainSummary: {
             ko: "기존 근육시너지 분석은 기준선 설정에 따라 추출 개수가 달라져 신뢰도가 흔들리는 한계가 있었습니다. 반복 군집화(k-means)와 걸음 간 일관성 지표로 근육시너지 가계도(Pedigree)를 구성해, 보행을 이끄는 진짜 핵심 시너지(4~5개)와 노이즈를 정밀하게 가려내는 새로운 분석 방법론을 정립했습니다.",
@@ -248,7 +248,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2018-kim-nnr",
-          badge: { ko: "재활의학 최상위 SCI", en: "Top Rehab SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-cp-synergy.jpg",
           plainSummary: {
             ko: "뇌성마비 아동과 정상 발달 아동의 보행을 한 걸음마다 근육 시너지로 분석했습니다. 뇌성마비 아동은 걸음당 사용하는 시너지 수는 적었지만, 걸음마다 달라지는 변동성이 훨씬 크다는 사실을 밝혀냈습니다.",
@@ -257,7 +257,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2021-kim-fphys",
-          badge: { ko: "미국 NIH 공동연구 SCI", en: "NIH Collaboration SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "",
           plainSummary: {
             ko: "뇌성마비 아동 보행에서만 주로 나타나는 고유 근육 시너지를 규명했습니다. 이러한 패턴에 많이 의존할수록 보행 속도와 보행 안정성 지표가 낮아진다는 근거를 제시했습니다.",
@@ -266,7 +266,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2025-kim-humov",
-          badge: { ko: "국제 저명 SCI", en: "International SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/study-synergy-clusters.webp",
           plainSummary: {
             ko: "스쿼트 동작에서 사람마다 근육을 조합하는 방식이 얼마나 다른지 분석했습니다. 몸통과 하체를 함께 펴는 핵심 시너지는 모두에게 공통으로 나타났고, 나머지 시너지는 개인마다 다르게 선택되었습니다.",
@@ -275,7 +275,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2018-kim-jss",
-          badge: { ko: "스포츠과학 SCI", en: "Sports Science SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "",
           plainSummary: {
             ko: "국가대표 여자 아이스하키 선수와 일반인에게 갑작스러운 외부 흔들림을 주어 균형 회복 전략을 비교했습니다. 선수들은 불필요한 힘 빼기가 잘 되어 있어 무게중심을 훨씬 빠르게 회복했습니다.",
@@ -353,7 +353,7 @@ window.MSLAB_DATA = {
       featuredPapers: [
         {
           pubId: "2018-kim-jner",
-          badge: { ko: "재활공학 최상위 SCI", en: "Top Rehab Eng. SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-tini-mfac.jpg",
           plainSummary: {
             ko: "중주파 교류전류를 피부에 가해 감각신경과 운동신경의 과도한 활성을 함께 억제하는 경피적 전기신경억제 기법을 처음 개발했습니다. 자극 중에는 불필요한 힘이 약 40% 줄었고, 자극을 멈추면 곧바로 회복되었습니다.",
@@ -362,7 +362,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2023-park-scirep",
-          badge: { ko: "Nature Portfolio SCI", en: "Nature Portfolio SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-tini-sci.jpg",
           plainSummary: {
             ko: "간섭전류로 만든 킬로헤르츠 주파수 자극을 발목 신경(경골신경)에 적용해 통증 감각을 줄이는 효과를 확인했습니다. 진통 효과는 기존 전기치료(TENS)와 비슷하면서도 따가운 불편감은 훨씬 적었습니다.",
@@ -371,7 +371,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2019-kim-jne",
-          badge: { ko: "신경공학 핵심 SCI", en: "Core Neural Eng. SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-tini-jne.jpg",
           plainSummary: {
             ko: "피부를 통해 고주파 교류전류를 가해 통증이 느껴지지 않는 강도에서 근력을 빠르게 줄였다가 되돌리는 기법을 검증했습니다. 주파수가 높을수록 불편감은 줄어들어 편안하게 근육 긴장을 완화할 수 있었습니다.",
@@ -380,7 +380,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2023-kim-gaitpost",
-          badge: { ko: "보행 생체역학 SCI", en: "Gait Biomechanics SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-tini-robot.jpg",
           plainSummary: {
             ko: "경피적 전기신경억제 기법을 착용형 발목 로봇과 함께 적용해 걸을 때 발목이 더 잘 들어 올려지는지 확인했습니다. 두 기술을 결합하자 로봇만 단독으로 썼을 때보다 발목 움직임이 뚜렷하게 개선되었습니다.",
@@ -427,7 +427,7 @@ window.MSLAB_DATA = {
           height: 675,
           fit: "cover",
           bg: "#f4f5f7",
-          caption: { ko: "14대 모션캡처, 지면반력기, 하네스가 통합된 3차원 실험 환경", en: "Integrated 3D biomechanics lab with 14 cameras and force plates" }
+          caption: { ko: "1. 실험 환경: 14대 모션캡처, 지면반력기, 하네스가 통합된 3차원 계측실", en: "1. Lab Setup: Integrated 3D biomechanics lab with 14 cameras and force plates" }
         },
         {
           mediaId: "wf-03-visual3d",
@@ -436,16 +436,25 @@ window.MSLAB_DATA = {
           height: 785,
           fit: "contain",
           bg: "#0a1019",
-          caption: { ko: "Visual3D 기반 3차원 전신 골격 및 관절 힘 분석 화면", en: "Visual3D 3D full-body skeletal and joint moment analysis" }
+          caption: { ko: "2. 역동역학 분석: Visual3D 기반 3차원 전신 골격 및 관절 힘 분석", en: "2. Inverse Dynamics: Visual3D full-body skeletal and joint moment analysis" }
         },
         {
-          mediaId: "dev-kine3d",
-          src: "assets/dev-kine3d.jpg",
-          width: 1200,
-          height: 680,
+          mediaId: "dev-spine3d-lift",
+          src: "assets/dev-spine3d-lift.jpg",
+          width: 1216,
+          height: 760,
           fit: "contain",
           bg: "#0f1724",
-          caption: { ko: "연구실 자체개발 인체 3D 생체역학 모델링 (스쿼트 및 허리 정밀 모델)", en: "In-house 3D human biomechanics model (Kine-3D)" }
+          caption: { ko: "3. 자체개발 내 척추 3D: 동작별 허리 통증 위험 및 안전 들기 높이 안내", en: "3. In-House My Spine 3D: Lifting pain-risk assessment and safe handle-height guide" }
+        },
+        {
+          mediaId: "dev-spine3d-lumbar",
+          src: "assets/dev-spine3d-lumbar.jpg",
+          width: 1216,
+          height: 777,
+          fit: "contain",
+          bg: "#0f1724",
+          caption: { ko: "4. 자체개발 내 척추 3D: MRI 기반 요추 디스크 압박, 전단력 및 기립근 시뮬레이션", en: "4. In-House My Spine 3D: MRI lumbar disc compression, shear and erector spinae simulation" }
         }
       ],
       tags: [
@@ -453,12 +462,12 @@ window.MSLAB_DATA = {
         { ko: "자체개발 3D 모델링", en: "3D Human Modeling" },
         { ko: "스포츠, 산업 인체공학", en: "Sports & Ergonomics" }
       ],
-      equipmentIds: ["dev-kine3d", "dev-tak-viewer", "dev-patent-bike", "optitrack", "sw-motive", "sw-visual3d", "amti"],
+      equipmentIds: ["dev-spine3d-lift", "dev-spine3d-lumbar", "dev-kine3d", "dev-tak-viewer", "dev-patent-bike", "optitrack", "sw-motive", "sw-visual3d", "amti"],
       projectIds: ["grant-2025-barup", "grant-2026-boardingpass", "grant-2021-keit", "grant-2018-goodball"],
       featuredPapers: [
         {
           pubId: "2026-kim-jab",
-          badge: { ko: "응용생체역학 SCI", en: "Applied Biomechanics SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/hero-motive-grf.jpg",
           plainSummary: {
             ko: "숙련자와 비숙련자의 스쿼트 동작을 3차원 생체역학과 근육 시너지로 비교했습니다. 숙련자는 가장 깊이 앉았을 때 몸통과 다리 근육을 함께 사용해 상체를 곧게 유지한 반면, 비숙련자는 다리 근육에만 의존하는 경향을 보였습니다.",
@@ -467,7 +476,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2013-kim-ejap",
-          badge: { ko: "응용생리학 저명 SCI", en: "Top Physiology SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-core-train.jpg",
           plainSummary: {
             ko: "약한 쪽 허리 근육을 집중 단련하는 편측 신경근 훈련을 8주간 적용했습니다. 훈련 후 갑작스러운 몸통 흔들림에 대한 좌우 허리 근육 비대칭이 크게 줄고 척추 안정성이 높아졌습니다.",
@@ -476,7 +485,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2019-kim-ctim",
-          badge: { ko: "임상 중재 SCI", en: "Clinical Therapy SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-goodball.jpg",
           plainSummary: {
             ko: "목 통증이 있는 어르신을 대상으로 부드러운 공기주입 마사지 볼과 단단한 마사지 공의 효과를 비교했습니다. 부드러운 공이 깊은 연부조직을 더 잘 누르면서도 근육 긴장과 통증은 훨씬 적었습니다.",
@@ -485,7 +494,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2025-cho-aospt-mhe",
-          badge: { ko: "산업 현장 실증", en: "Industrial Ergonomics" },
+          badge: { ko: "국내 KCI", en: "KCI" },
           figure: "",
           plainSummary: {
             ko: "손잡이 길이와 각도를 개선한 수동운반장비(청소카트)를 사용할 때 작업자의 허리와 다리 근육 부담이 얼마나 줄어드는지 측정했습니다. 개선된 장비는 밀기, 당기기, 들기 모든 작업에서 척추기립근 부담을 뚜렷하게 낮췄습니다.",
@@ -563,7 +572,7 @@ window.MSLAB_DATA = {
       featuredPapers: [
         {
           pubId: "2020-chae-jmir",
-          badge: { ko: "디지털헬스 최상위 SCI", en: "Top Digital Health SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-smartwatch.jpg",
           plainSummary: {
             ko: "스마트워치와 스마트폰 앱, 머신러닝 모델로 집에서 하는 재활운동의 종류와 횟수를 자동으로 인식하고 기록하는 시스템을 개발했습니다. 만성 뇌졸중 환자 대상 임상 비교연구에서 높은 인식 정확도와 재활 효과를 입증했습니다.",
@@ -572,7 +581,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2019-park-apmr",
-          badge: { ko: "재활의학 최상위 SCI", en: "Top Rehab Med SCI" },
+          badge: { ko: "국제 SCIE", en: "SCIE" },
           figure: "assets/paper-ann-mas.jpg",
           plainSummary: {
             ko: "인공신경망이 임상 전문가가 근육 경직(Modified Ashworth Scale)을 평가하는 판단 과정을 학습하도록 했습니다. 인공지능은 여러 명의 전문가와 82.2% 수준으로 일치하며 객관적인 경직 평가의 가능성을 열었습니다.",
@@ -581,7 +590,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2024-park-aospt-ai",
-          badge: { ko: "AI 스마트폰 동작평가", en: "Smartphone AI ROM" },
+          badge: { ko: "국내 KCI", en: "KCI" },
           figure: "assets/dev-rom-app.jpg",
           plainSummary: {
             ko: "일반 스마트폰 카메라 1대만으로 목 관절의 6방향 움직임 각도를 측정해 고가의 3차원 모션캡처 장비와 비교했습니다. 간편한 스마트폰 촬영만으로도 임상에서 활용할 수 있는 높은 정확도를 확인했습니다.",
@@ -590,7 +599,7 @@ window.MSLAB_DATA = {
         },
         {
           pubId: "2025-banerjee-fresc",
-          badge: { ko: "미국 NIH 공동연구", en: "NIH Collaboration" },
+          badge: { ko: "국제 SCOPUS", en: "SCOPUS" },
           figure: "",
           plainSummary: {
             ko: "편측 뇌성마비 아동이 트레드밀을 걸을 때 체중을 일부 지지해 주면 뇌파, 근육 시너지, 보행 패턴이 어떻게 달라지는지 분석했습니다. 20% 체중지지 조건에서 보행의 질이 뚜렷하게 향상됨을 확인했습니다.",
@@ -607,7 +616,7 @@ window.MSLAB_DATA = {
      ======================================================================== */
   pi: {
     id: "kim-yushin",
-    photo: "assets/prof-kim-yushin.jpg",
+    photo: "assets/prof-kim-yushin-live.jpg",
     photoAlt: {
       ko: "김유신 지도교수 프로필 사진",
       en: "Portrait of Prof. Yushin Kim"
@@ -743,7 +752,7 @@ window.MSLAB_DATA = {
     {
       id: "park-dahoon",
       isPi: false,
-      photo: "assets/member-park-dahoon.jpg",
+      photo: "assets/member-park-dahoon-live.jpg",
       name: { ko: "박다훈", en: "DaHoon Park" },
       role: { ko: "박사과정", en: "Ph.D. Candidate" },
       affiliation: {
@@ -759,7 +768,7 @@ window.MSLAB_DATA = {
     {
       id: "yoon-uiyeol",
       isPi: false,
-      photo: "assets/member-yoon-uiyeol.jpg",
+      photo: "assets/member-yoon-uiyeol-live.jpg",
       name: { ko: "윤의열", en: "Ui Yeol Yoon" },
       role: { ko: "박사과정", en: "Ph.D. Candidate" },
       affiliation: {
@@ -791,7 +800,7 @@ window.MSLAB_DATA = {
     {
       id: "yuk-jiyeon",
       isPi: false,
-      photo: "assets/member-yuk-jiyeon.jpg",
+      photo: "assets/member-yuk-jiyeon-live.jpg",
       name: { ko: "육지연", en: "Jiyeon Yuk" },
       role: { ko: "연구원", en: "Researcher" },
       affiliation: {
@@ -910,7 +919,7 @@ window.MSLAB_DATA = {
       isAlumni: true,
       name: { ko: "권순재", en: "Soonjae Kwon" },
       degree: { ko: "학부연구원", en: "Undergrad Researcher" },
-      currentOrg: { ko: "독일 자를란트대 석사과정", en: "Saarland Univ. (M.Sc.)" },
+      currentOrg: { ko: "독일 자를란트대 박사과정", en: "Saarland Univ. (Ph.D.)" },
       focus: {
         ko: "고성능 스포츠과학 및 축구 경기 데이터 머신러닝 분석, 전 KIST Europe 보조연구원",
         en: "High-Performance Sport & Football Data Machine Learning, Former KIST Europe Research Asst."
@@ -925,20 +934,56 @@ window.MSLAB_DATA = {
      ======================================================================== */
   selfDeveloped: [
     {
-      id: "dev-kine3d",
+      id: "dev-spine3d-lift",
       mediaStyle: "photo-dark",
-      src: "assets/dev-kine3d.jpg",
-      width: 1200,
-      height: 680,
-      category: { ko: "자체개발 3D 모델링", en: "In-House 3D Modeling" },
-      name: { ko: "인체 3D 생체역학 모델링 (Kine-3D)", en: "3D Human Biomechanics Modeling (Kine-3D)" },
+      src: "assets/dev-spine3d-lift.jpg",
+      width: 1216,
+      height: 760,
+      category: { ko: "자체개발 3D 생체역학 S/W", en: "In-House 3D Biomechanics S/W" },
+      name: { ko: "내 척추 3D — 동작별 허리 통증 위험 및 자세 가이드", en: "My Spine 3D — Lifting Pain-Risk & Ergonomic Posture Guide" },
       desc: {
-        ko: "스쿼트, 들기 등 다양한 동작에서 전신 근육과 허리(척추, 디스크)에 걸리는 힘을 3차원 인체 모델로 직관적으로 시각화하는 자체개발 소프트웨어입니다.",
-        en: "In-house 3D human musculoskeletal and lumbar spine modeling software visualizing movement mechanics and spinal loads."
+        ko: "허리 MRI 기반 3차원 척추 모델과 전신 골격 시뮬레이션을 연동해, 물건 들기 등 일상 동작의 통증 유발 확률과 안전한 권장 손잡이 높이를 직관적으로 안내하는 자체개발 소프트웨어입니다.",
+        en: "In-house 3D spine software combining MRI lumbar modeling with full-body kinematics to estimate lifting pain risk and recommend safer handle heights."
       },
       specs: [
-        { k: { ko: "개발 구분", en: "Type" }, v: { ko: "운동과학연구실 자체개발 3D 인체 생체역학 시각화 모델", en: "MSLab In-House 3D Human Biomechanics Visualization Tool" } },
-        { k: { ko: "주요 기능", en: "Features" }, v: { ko: "전신 동작별 근육 활성 및 허리 부담 시각화, 요추 정밀 해부학 모델", en: "Full-body muscle & lumbar load visualization, detailed spine anatomy" } }
+        { k: { ko: "개발 구분", en: "Type" }, v: { ko: "운동과학연구실 자체개발 3D 척추 통증 위험 및 안전 동작 가이드 S/W", en: "MSLab In-House 3D Lumbar Pain-Risk & Safe-Movement Guide" } },
+        { k: { ko: "주요 기능", en: "Features" }, v: { ko: "동작별 허리 통증 위험도 산출, 안전 손잡이 높이 권고, 온몸 및 허리 속 전환 뷰", en: "Posture pain-risk estimation, ergonomic height advice, full-body & spine views" } }
+      ],
+      tracks: ["biomechanics", "digital"]
+    },
+    {
+      id: "dev-spine3d-lumbar",
+      mediaStyle: "photo-dark",
+      src: "assets/dev-spine3d-lumbar.jpg",
+      width: 1216,
+      height: 777,
+      category: { ko: "자체개발 3D 생체역학 S/W", en: "In-House 3D Biomechanics S/W" },
+      name: { ko: "내 척추 3D — MRI 요추 디스크, 근활성 시뮬레이터", en: "My Spine 3D — MRI Lumbar Disc & Muscle Load Simulator" },
+      desc: {
+        ko: "스쿼트, 데드리프트, 맥켄지 신전 등 주요 운동 동작 중 요추 추간판(디스크)의 압박, 전단력, 수핵 이동 방향과 좌우 척추기립근 활성도를 실시간 3D로 시각화합니다.",
+        en: "Visualizes real-time lumbar intervertebral disc compression, shear vectors, nucleus shift, and bilateral erector spinae activation across squats, deadlifts, and spinal exercises."
+      },
+      specs: [
+        { k: { ko: "개발 구분", en: "Type" }, v: { ko: "운동과학연구실 자체개발 MRI 기반 요추 디스크, 근육 역학 시뮬레이터", en: "MSLab In-House MRI-Based Lumbar Disc & Muscle Simulator" } },
+        { k: { ko: "주요 기능", en: "Features" }, v: { ko: "6종 운동 동작 재생, 디스크 압박 및 전단력 화살표, 좌우 기립근 쓰임(%) 정량 표시", en: "6 exercise animations, disc compression/shear vectors, bilateral erector spinae % readout" } }
+      ],
+      tracks: ["biomechanics", "digital"]
+    },
+    {
+      id: "dev-kine3d",
+      mediaStyle: "photo-dark",
+      src: "assets/dev-kine3d-muscle.jpg",
+      width: 800,
+      height: 600,
+      category: { ko: "자체개발 3D 모델링", en: "In-House 3D Modeling" },
+      name: { ko: "인체 3D 전신 근육 활성 모델링 (Kine-3D)", en: "3D Full-Body Muscle Activation Modeling (Kine-3D)" },
+      desc: {
+        ko: "맨몸 스쿼트 등 전신 움직임에서 허벅지, 둔근, 허리 등 주요 근육에 걸리는 상대적 부하와 활성 분포를 다각도 3차원 근육 모델로 시각화합니다.",
+        en: "In-house 3D full-body musculoskeletal visualization mapping relative muscular activation and lumbar load across multi-angle views."
+      },
+      specs: [
+        { k: { ko: "개발 구분", en: "Type" }, v: { ko: "운동과학연구실 자체개발 전신 3D 근육 활성 시각화 모델", en: "MSLab In-House Full-Body 3D Muscle Visualization Tool" } },
+        { k: { ko: "주요 기능", en: "Features" }, v: { ko: "전신 근육 활성 컬러맵, 허리 부하 백분율 표시, 근육, 피부 비침, 뼈대 뷰 전환", en: "Full-body muscle colormap, lumbar load %, muscle/skin/skeleton layer toggles" } }
       ],
       tracks: ["biomechanics", "digital"]
     },
@@ -1536,6 +1581,7 @@ window.MSLAB_DATA = {
       year: 2026,
       index: "kci",
       title: "Muscle Coordination Analysis in Postural Control during Support Surface Translations: A Methodological Review",
+      titleKo: "지지면 이동 중 자세 제어에서의 근육 협응 분석: 방법론적 고찰",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "정형스포츠물리치료학회지 (AOSPT)",
@@ -1551,8 +1597,9 @@ window.MSLAB_DATA = {
       id: "2026-kim-jab",
       era: "mslab",
       year: 2026,
-      index: "intl",
+      index: "scie",
       title: "Comparative Analysis of Muscle Coordination Patterns During Squatting in Trained and Untrained Individuals",
+      titleKo: "숙련자와 비숙련자의 스쿼트 동작 중 근육 협응 패턴 비교 분석",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "Journal of Applied Biomechanics",
@@ -1587,8 +1634,9 @@ window.MSLAB_DATA = {
       id: "2025-banerjee-fresc",
       era: "mslab",
       year: 2025,
-      index: "intl",
+      index: "scopus",
       title: "Does body weight support improve neural and biomechanical measures during treadmill gait in children with unilateral cerebral palsy?",
+      titleKo: "편측 뇌성마비 아동의 트레드밀 보행 시 체중 지지가 신경 및 생체역학 지표에 미치는 영향",
       authors: "Rajit Banerjee, Yushin Kim, Thomas C. Bulea, Diane L. Damiano",
       memberIds: ["kim-yushin"],
       journal: "Frontiers in Rehabilitation Sciences",
@@ -1606,6 +1654,7 @@ window.MSLAB_DATA = {
       year: 2025,
       index: "kci",
       title: "National R&D Trends in EMG Technology: Exploring Convergence Potential in Sports Rehabilitation and Physical Therapy",
+      titleKo: "근전도 기술 분야 국가 R&D 동향: 스포츠재활 및 물리치료 분야 융합 가능성 탐색",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "정형스포츠물리치료학회지 (AOSPT)",
@@ -1636,8 +1685,9 @@ window.MSLAB_DATA = {
       id: "2025-kim-humov",
       era: "mslab",
       year: 2025,
-      index: "intl",
+      index: "scie",
       title: "Inter-subject variability in muscle synergies during squatting movements",
+      titleKo: "스쿼트 동작 중 나타나는 근육시너지의 개인 간 변동성 분석",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "Human Movement Science",
@@ -1657,6 +1707,7 @@ window.MSLAB_DATA = {
       year: 2024,
       index: "kci",
       title: "Understanding Biomechanical Characteristics of Squat Based on Exercise Proficiency: Focusing on Kinematics, Kinetics, and Muscle Activations",
+      titleKo: "운동 숙련도에 따른 스쿼트의 생체역학적 특성 이해: 운동형상학, 운동역학 및 근활성도 중심으로",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "정형스포츠물리치료학회지 (AOSPT)",
@@ -1708,6 +1759,7 @@ window.MSLAB_DATA = {
       year: 2023,
       index: "kci",
       title: "The Curriculum Status of the Department of Sports Rehabilitation in Korea from the Perspective of the BASRaT Educational Framework",
+      titleKo: "영국 스포츠재활사협회(BASRaT) 교육 프레임워크 관점에서 본 국내 스포츠재활학과 교육과정 현황",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "정형스포츠물리치료학회지 (AOSPT)",
@@ -1724,6 +1776,7 @@ window.MSLAB_DATA = {
       year: 2023,
       index: "kci",
       title: "Osteoporosis Management: A Study on the Synergistic Effects of Medication Treatment and Resistance Exercise",
+      titleKo: "골다공증 관리: 약물치료와 저항운동의 상승효과 고찰",
       authors: "Uiyeol Yoon, Yushin Kim",
       memberIds: ["yoon-uiyeol", "kim-yushin"],
       journal: "정형스포츠물리치료학회지 (AOSPT)",
@@ -1740,6 +1793,7 @@ window.MSLAB_DATA = {
       year: 2023,
       index: "kci",
       title: "The Effect of Smart Home Training on Lower Extremity Muscle Strength and Depression in Rural Elderly",
+      titleKo: "스마트 홈트레이닝이 농촌 노인의 하지근력과 우울감에 미치는 영향",
       authors: "Hyeyoung Jeong, Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "정형스포츠물리치료학회지 (AOSPT)",
@@ -1754,8 +1808,9 @@ window.MSLAB_DATA = {
       id: "2023-park-scirep",
       era: "mslab",
       year: 2023,
-      index: "intl",
+      index: "scie",
       title: "Kilohertz-frequency interferential current induces hypoalgesic effects more comfortably than TENS",
+      titleKo: "킬로헤르츠 간섭전류 자극이 기존 TENS보다 편안하게 통증 완화 효과를 유도하는 기전",
       authors: "DaHoon Park, Yushin Kim",
       memberIds: ["park-dahoon", "kim-yushin"],
       journal: "Scientific Reports",
@@ -1773,6 +1828,7 @@ window.MSLAB_DATA = {
       year: 2023,
       index: "kci",
       title: "National Research and Development (R&D) Status of Digital Therapeutics for Dementia Patients in Korea",
+      titleKo: "치매 관리를 위한 디지털치료기기 국가 연구개발 현황",
       authors: "Ui Yeol Yoon, Yushin Kim",
       memberIds: ["yoon-uiyeol", "kim-yushin"],
       journal: "대한임상노인의학회지",
@@ -1787,8 +1843,9 @@ window.MSLAB_DATA = {
       id: "2023-kim-gaitpost",
       era: "mslab",
       year: 2023,
-      index: "intl",
+      index: "scie",
       title: "Combining transcutaneous interferential-current for nerve inhibition with a robotic assistant device for increasing ankle dorsiflexion in walking",
+      titleKo: "보행 중 발목 발등굽힘 증가를 위한 경피 전기신경억제(TINI)와 웨어러블 보조 로봇의 결합",
       authors: "Yushin Kim, Ezra Cohen",
       memberIds: ["kim-yushin"],
       journal: "Gait & Posture",
@@ -1804,8 +1861,9 @@ window.MSLAB_DATA = {
       id: "2023-hong-bmel",
       era: "mslab",
       year: 2023,
-      index: "intl",
+      index: "scie",
       title: "Evaluation of the resection efficiency and safety of an enhanced power plasma generator using cadaveric intervertebral discs",
+      titleKo: "사체 추간판을 이용한 고출력 플라즈마 발생기의 절제 효율 및 안전성 평가",
       authors: "Youngki Hong, Sung-Young Yoon, Sangho Sohn, Nackhwan Kim, Yushin Kim, Sang-Heon Lee",
       memberIds: ["kim-yushin"],
       journal: "Biomedical Engineering Letters",
@@ -1824,6 +1882,7 @@ window.MSLAB_DATA = {
       year: 2022,
       index: "kci",
       title: "The Presence of Exercise Services in Korea as a Solution to Physical Inactivity: From the Perspective of Private and Public Goods",
+      titleKo: "신체활동부족 해결 방안으로서 국내 운동 서비스의 실제: 사적재와 공공재 관점에서",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "정형스포츠물리치료학회지 (AOSPT)",
@@ -1840,6 +1899,7 @@ window.MSLAB_DATA = {
       year: 2022,
       index: "kci",
       title: "Analysis of Rehabilitation Movement and Physical Education Program Operation for the Disabled in the Community: Focusing on the Case of Chungcheongbuk-do",
+      titleKo: "지역사회 장애인 재활운동 및 체육 프로그램 운영 현황 분석: 충청북도 사례를 중심으로",
       authors: "Yushin Kim, Ui Yeol Yoon",
       memberIds: ["kim-yushin", "yoon-uiyeol"],
       journal: "정형스포츠물리치료학회지 (AOSPT)",
@@ -1854,8 +1914,9 @@ window.MSLAB_DATA = {
       id: "2022-kim-fnhum",
       era: "mslab",
       year: 2022,
-      index: "intl",
+      index: "scie",
       title: "External walking environment differentially affects muscle synergies in children with cerebral palsy and typical development",
+      titleKo: "외부 보행 환경이 뇌성마비 아동과 정상 발달 아동의 근육시너지에 미치는 차별적 영향",
       authors: "Yushin Kim, Thomas C. Bulea, Diane L. Damiano",
       memberIds: ["kim-yushin"],
       journal: "Frontiers in Human Neuroscience",
@@ -1872,8 +1933,9 @@ window.MSLAB_DATA = {
       id: "2021-kim-fphys",
       era: "mslab",
       year: 2021,
-      index: "intl",
+      index: "scie",
       title: "Greater Reliance on Cerebral Palsy-Specific Muscle Synergies During Gait Relates to Poorer Temporal-Spatial Performance Measures",
+      titleKo: "보행 중 뇌성마비 특이적 근육시너지 의존도 증가와 시공간적 보행 수행 저하의 관련성",
       authors: "Yushin Kim, Thomas C. Bulea, Diane L. Damiano",
       memberIds: ["kim-yushin"],
       journal: "Frontiers in Physiology",
@@ -1922,6 +1984,7 @@ window.MSLAB_DATA = {
       year: 2021,
       index: "kci",
       title: "Historical review and development process of sports medicine",
+      titleKo: "스포츠의학의 역사적 고찰 및 발전과정",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "한국체육과학회지",
@@ -1952,8 +2015,9 @@ window.MSLAB_DATA = {
       id: "2021-jeon-budo",
       era: "mslab",
       year: 2021,
-      index: "intl",
+      index: "scie",
       title: "Specific muscle coordination patterns of taekwondo roundhouse kick in athletes and non-athletes",
+      titleKo: "태권도 선수와 일반인의 돌려차기 동작에서 나타나는 특이적 근육 협응 패턴",
       authors: "Yuho Jeon, Yushin Kim, Yong-Seok Ji",
       memberIds: ["jeon-yuho", "kim-yushin"],
       journal: "Archives of Budo",
@@ -2000,8 +2064,9 @@ window.MSLAB_DATA = {
       id: "2021-george-devneuro",
       era: "mslab",
       year: 2021,
-      index: "intl",
+      index: "scie",
       title: "Mu Rhythm during Standing and Walking Is Altered in Children with Unilateral Cerebral Palsy Compared to Children with Typical Development",
+      titleKo: "편측 뇌성마비 아동과 정상 발달 아동의 기립 및 보행 시 뇌파 뮤(Mu) 리듬 변화 비교",
       authors: "Kevin A. George, Diane L. Damiano, Yushin Kim, Thomas C. Bulea",
       memberIds: ["kim-yushin"],
       journal: "Developmental Neurorehabilitation",
@@ -2018,8 +2083,9 @@ window.MSLAB_DATA = {
       id: "2020-chae-jmir",
       era: "mslab",
       year: 2020,
-      index: "intl",
+      index: "scie",
       title: "Development and Clinical Evaluation of a Web-Based Upper Limb Home Rehabilitation System Using a Smartwatch and Machine Learning Model for Chronic Stroke Survivors",
+      titleKo: "만성 뇌졸중 생존자를 위한 스마트워치와 머신러닝 기반 웹 상지 가정 재활 시스템 개발 및 임상 평가",
       authors: "Sang Hoon Chae, Yushin Kim, Kyoung-Soub Lee, Hyung-Soon Park",
       memberIds: ["kim-yushin"],
       journal: "JMIR mHealth and uHealth",
@@ -2034,8 +2100,9 @@ window.MSLAB_DATA = {
       id: "2020-short-fnhum",
       era: "mslab",
       year: 2020,
-      index: "intl",
+      index: "scie",
       title: "Children With Unilateral Cerebral Palsy Utilize More Cortical Resources for Similar Motor Output During Treadmill Gait",
+      titleKo: "편측 뇌성마비 아동이 트레드밀 보행 시 유사한 운동 출력을 위해 더 많은 대뇌 피질 자원을 활용하는 현상",
       authors: "Matthew R. Short, Diane L. Damiano, Yushin Kim, Thomas C. Bulea",
       memberIds: ["kim-yushin"],
       journal: "Frontiers in Human Neuroscience",
@@ -2050,8 +2117,9 @@ window.MSLAB_DATA = {
       id: "2020-kim-neures",
       era: "mslab",
       year: 2020,
-      index: "intl",
+      index: "scie",
       title: "Inter-dependence between mathematically independent variability components in human multi-finger force control",
+      titleKo: "인간 다중 손가락 힘 조절에서 수학적으로 독립된 변동성 성분 간의 상호 의존성",
       authors: "Yushin Kim, Kyung Koh, Jae Kun Shim",
       memberIds: ["kim-yushin"],
       journal: "Neuroscience Research",
@@ -2084,6 +2152,7 @@ window.MSLAB_DATA = {
       year: 2020,
       index: "kci",
       title: "The Effects of Sling and Vibrator Application of Knee Push-Up Plus Motion on Trunk Muscle Activities in Healthy Subjects",
+      titleKo: "무릎 푸시업 플러스 운동 시 슬링과 진동기의 적용이 건강한 성인의 체간 근육 활성도에 미치는 영향",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "한국응용과학기술학회지",
@@ -2100,8 +2169,9 @@ window.MSLAB_DATA = {
       id: "2019-kim-jmb",
       era: "mslab",
       year: 2019,
-      index: "intl",
+      index: "scopus",
       title: "Choice of Muscles for Extracting Consistent Motor Modules: The Effect of Trial-to-Trial Electromyography Repeatability",
+      titleKo: "일관된 운동 모듈 추출을 위한 근육 선택: 반복 시행 근전도 재현성의 영향",
       authors: "Yushin Kim, Minhee Kim, Bumchul Yoon, Sangheon Lee",
       memberIds: ["kim-yushin"],
       journal: "Journal of Medical Biomechanics",
@@ -2116,8 +2186,9 @@ window.MSLAB_DATA = {
       id: "2019-kim-jne",
       era: "mslab",
       year: 2019,
-      index: "intl",
+      index: "scie",
       title: "Transcutaneous high-frequency alternating current for rapid reversible muscle force reduction below pain threshold",
+      titleKo: "통증 역치 이하에서 빠르고 가역적인 근력 감소를 유도하는 경피 고주파 교류전류 기법",
       authors: "Yushin Kim, Thomas C. Bulea, Hyung-Soon Park",
       memberIds: ["kim-yushin"],
       journal: "Journal of Neural Engineering",
@@ -2133,8 +2204,9 @@ window.MSLAB_DATA = {
       id: "2019-park-apmr",
       era: "mslab",
       year: 2019,
-      index: "intl",
+      index: "scie",
       title: "Artificial Neural Network Learns Clinical Assessment of Spasticity in Modified Ashworth Scale",
+      titleKo: "수정 애쉬워스 척도(MAS) 기반 임상 경직 평가를 학습하는 인공신경망 모델",
       authors: "Jeong-Ho Park, Yushin Kim, Kwang-Jae Lee, Yong-Soon Yoon, Si Hyun Kang, Heesang Kim, Hyung-Soon Park",
       memberIds: ["kim-yushin"],
       journal: "Archives of Physical Medicine and Rehabilitation",
@@ -2149,8 +2221,9 @@ window.MSLAB_DATA = {
       id: "2019-kim-ctim",
       era: "mslab",
       year: 2019,
-      index: "intl",
+      index: "scie",
       title: "A soft massage tool is advantageous for compressing deep soft tissue with low muscle tension: Therapeutic evidence for self-myofascial release",
+      titleKo: "부드러운 마사지 도구가 낮은 근긴장으로 심부 연부조직을 압박하는 이점: 자가 근막이완의 치료적 근거",
       authors: "Yushin Kim, Youngki Hong, Hyung-Soon Park",
       memberIds: ["kim-yushin"],
       journal: "Complementary Therapies in Medicine",
@@ -2165,8 +2238,9 @@ window.MSLAB_DATA = {
       id: "2019-choi-jmb",
       era: "mslab",
       year: 2019,
-      index: "intl",
+      index: "scie",
       title: "Muscle Synergies for Turning During Human Walking",
+      titleKo: "인간 보행 중 방향 전환 동작을 위한 근육시너지 분석",
       authors: "Yoonjin Choi, Yushin Kim, Minhyuk Kim, BumChul Yoon",
       memberIds: ["kim-yushin"],
       journal: "Journal of Motor Behavior",
@@ -2181,8 +2255,9 @@ window.MSLAB_DATA = {
       id: "2019-yoon-jnls",
       era: "mslab",
       year: 2019,
-      index: "intl",
+      index: "scie",
       title: "Optimal Parameters for Intervertebral Disk Resection Using Aqua-Plasma Beams",
+      titleKo: "아쿠아 플라즈마 빔을 이용한 추간판 절제의 최적 매개변수 분석",
       authors: "Sung-Young Yoon, Gon-Ho Kim, Yushin Kim, Nackhwan Kim, Sang-Heon Lee, Christina Kawai, Youngki Hong",
       memberIds: ["kim-yushin"],
       journal: "Journal of Neurological Surgery Part A",
@@ -2247,6 +2322,7 @@ window.MSLAB_DATA = {
       year: 2019,
       index: "kci",
       title: "The Comparative Analysis of Body Muscle Activities in Plank Exercise with and without Thera-band",
+      titleKo: "세라밴드 사용 유무에 따른 플랭크 운동 시 신체 근육 활성도의 비교 분석",
       authors: "Yushin Kim",
       memberIds: ["kim-yushin"],
       journal: "한국응용과학기술학회지",
@@ -2263,8 +2339,9 @@ window.MSLAB_DATA = {
       id: "2018-kim-jner",
       era: "mslab",
       year: 2018,
-      index: "intl",
+      index: "scie",
       title: "Technical development of transcutaneous electrical nerve inhibition using medium-frequency alternating current",
+      titleKo: "중주파 교류전류를 이용한 경피 전기신경억제(TINI)의 기술적 개발",
       authors: "Yushin Kim, Hang-Jun Cho, Hyung-Soon Park",
       memberIds: ["kim-yushin"],
       journal: "Journal of NeuroEngineering and Rehabilitation",
@@ -2279,8 +2356,9 @@ window.MSLAB_DATA = {
       id: "2018-kim-nnr",
       era: "mslab",
       year: 2018,
-      index: "intl",
+      index: "scie",
       title: "Children With Cerebral Palsy Have Greater Stride-to-Stride Variability of Muscle Synergies During Gait Than Typically Developing Children",
+      titleKo: "뇌성마비 아동의 보행 시 정상 발달 아동보다 크게 나타나는 걸음 간 근육시너지 변동성",
       authors: "Yushin Kim, Thomas C. Bulea, Diane L. Damiano",
       memberIds: ["kim-yushin"],
       journal: "Neurorehabilitation and Neural Repair",
@@ -2295,8 +2373,9 @@ window.MSLAB_DATA = {
       id: "2018-kim-jss",
       era: "mslab",
       year: 2018,
-      index: "intl",
+      index: "scie",
       title: "Specific muscle synergies in national elite female ice hockey players in response to unexpected external perturbation",
+      titleKo: "예기치 않은 외부 자세교란에 대한 국가대표 여자 아이스하키 선수의 특이적 근육시너지",
       authors: "Minhyuk Kim, Yushin Kim, Hyunggun Kim, BumChul Yoon",
       memberIds: ["kim-yushin"],
       journal: "Journal of Sports Sciences",
@@ -2311,8 +2390,9 @@ window.MSLAB_DATA = {
       id: "2018-yoon-jbmr",
       era: "mslab",
       year: 2018,
-      index: "intl",
+      index: "scie",
       title: "The relation between abdominal muscle asymmetry and trunk postural stability: An ultrasound imaging study",
+      titleKo: "복부 근육 비대칭과 체간 자세 안정성의 관계: 초음파 영상 연구",
       authors: "BumChul Yoon, Hyo Young Pyeon, Yushin Kim, Youngki Hong, Sang-Heon Lee",
       memberIds: ["kim-yushin"],
       journal: "Journal of Back and Musculoskeletal Rehabilitation",
@@ -2327,8 +2407,9 @@ window.MSLAB_DATA = {
       id: "2018-hong-jnls",
       era: "mslab",
       year: 2018,
-      index: "intl",
+      index: "scie",
       title: "Feasibility of Navigable Percutaneous Disk Decompressor (L'DISQ-C) for Cervical Disk Herniation",
+      titleKo: "경추 추간판 탈출증 치료를 위한 방향 조절형 경피적 디스크 감압기(L'DISQ-C)의 타당성 평가",
       authors: "Youngki Hong, Seunghan Yoo, Nackhwan Kim, Yushin Kim, Sangho Sohn, Sung-Young Yoon, Sang-Heon Lee",
       memberIds: ["kim-yushin"],
       journal: "Journal of Neurological Surgery Part A",
@@ -2361,6 +2442,7 @@ window.MSLAB_DATA = {
       year: 2018,
       index: "kci",
       title: "Positive and Negative Covariation Mechanism of Multiple Muscle Activities During Human Walking",
+      titleKo: "보행 과정에서 발생하는 복합 근육 활성의 양성 및 음성 공변 메커니즘",
       authors: "Yushin Kim, Young-Ki Hong",
       memberIds: ["kim-yushin"],
       journal: "한국콘텐츠학회논문지",
@@ -2393,8 +2475,9 @@ window.MSLAB_DATA = {
       id: "2017-kim-ebr",
       era: "prior",
       year: 2017,
-      index: "intl",
+      index: "scie",
       title: "Examining impairment of adaptive compensation for stabilizing motor repetitions in stroke survivors",
+      titleKo: "뇌졸중 생존자의 반복 운동 안정화를 위한 적응 보상 기능 저하 분석",
       authors: "Yushin Kim, Kyung Koh, BumChul Yoon, Woo-Sub Kim, Joon-Ho Shin, Hyung-Soon Park, Jae Kun Shim",
       memberIds: ["kim-yushin"],
       journal: "Experimental Brain Research",
@@ -2409,8 +2492,9 @@ window.MSLAB_DATA = {
       id: "2017-lim-eujim",
       era: "prior",
       year: 2017,
-      index: "intl",
+      index: "scie",
       title: "Design of virtual reality training program for prevention of falling in the elderly: A pilot study on complex versus balance exercises",
+      titleKo: "노인 낙상 예방을 위한 가상현실(VR) 훈련 프로그램 설계: 복합 운동과 균형 운동의 예비 연구",
       authors: "Jongmin Lim, Jae-Jin Cho, Jungjin Kim, Yushin Kim, BumChul Yoon",
       memberIds: ["kim-yushin"],
       journal: "European Journal of Integrative Medicine",
@@ -2425,8 +2509,9 @@ window.MSLAB_DATA = {
       id: "2016-kim-fnhum",
       era: "prior",
       year: 2016,
-      index: "intl",
+      index: "scie",
       title: "Novel Methods to Enhance Precision and Reliability in Muscle Synergy Identification during Walking",
+      titleKo: "보행 중 근육시너지 식별의 정밀도와 신뢰도를 높이는 새로운 가계도(Pedigree) 분석 방법론",
       authors: "Yushin Kim, Thomas C. Bulea, Diane L. Damiano",
       memberIds: ["kim-yushin"],
       journal: "Frontiers in Human Neuroscience",
@@ -2441,8 +2526,9 @@ window.MSLAB_DATA = {
       id: "2016-kim-ebr",
       era: "prior",
       year: 2016,
-      index: "intl",
+      index: "scie",
       title: "Deficits in motor abilities for multi-finger force control in hemiparetic stroke survivors",
+      titleKo: "편마비 뇌졸중 생존자의 다중 손가락 힘 조절 운동 능력 결함 분석",
       authors: "Yushin Kim, Woo-Sub Kim, Kyung Koh, BumChul Yoon, Diane L. Damiano, Jae Kun Shim",
       memberIds: ["kim-yushin"],
       journal: "Experimental Brain Research",
@@ -2457,8 +2543,9 @@ window.MSLAB_DATA = {
       id: "2016-kim-jbmr-trans",
       era: "prior",
       year: 2016,
-      index: "intl",
+      index: "scie",
       title: "Abdominal hollowing and bracing strategies increase joint stability in the trunk region during sudden support surface translation",
+      titleKo: "갑작스러운 지지면 이동 시 복부 드로잉과 브레이싱 전략이 체간 관절 안정성에 미치는 효과",
       authors: "Minhee Kim, Yushin Kim, Sejun Oh, Dongwon Suh, Seon-Deok Eun, BumChul Yoon",
       memberIds: ["kim-yushin"],
       journal: "Journal of Back and Musculoskeletal Rehabilitation",
@@ -2473,8 +2560,9 @@ window.MSLAB_DATA = {
       id: "2016-suh-jbmr",
       era: "prior",
       year: 2016,
-      index: "intl",
+      index: "scie",
       title: "Reliability of histographic analysis for paraspinal muscle degeneration in patients with unilateral back pain using magnetic resonance imaging",
+      titleKo: "편측 요통 환자의 척추주위근 퇴행에 대한 MRI 히스토그램 분석의 신뢰도 검증",
       authors: "Dong-Won Suh, Yushin Kim, Minyoung Lee, Seungcheol Lee, Sung Jun Park, BumChul Yoon",
       memberIds: ["kim-yushin"],
       journal: "Journal of Back and Musculoskeletal Rehabilitation",
@@ -2489,8 +2577,9 @@ window.MSLAB_DATA = {
       id: "2015-kim-jbmr",
       era: "prior",
       year: 2015,
-      index: "intl",
+      index: "scie",
       title: "Intensive unilateral core training improves trunk stability without preference for trunk left or right rotation",
+      titleKo: "집중 편측 코어 훈련이 좌우 회전 편향 없이 체간 안정성을 향상시키는 효과",
       authors: "Yushin Kim, Jungjin Kim, BumChul Yoon",
       memberIds: ["kim-yushin"],
       journal: "Journal of Back and Musculoskeletal Rehabilitation",
@@ -2505,8 +2594,9 @@ window.MSLAB_DATA = {
       id: "2013-kim-ebr",
       era: "prior",
       year: 2013,
-      index: "intl",
+      index: "scie",
       title: "Cutaneous sensory feedback plays a critical role in agonist-antagonist co-activation",
+      titleKo: "주동근과 길항근의 동시 활성화에서 피부 감각 피드백의 핵심 역할",
       authors: "Yushin Kim, Jae Kun Shim, Young-Ki Hong, Sang-Heon Lee, Bum Chul Yoon",
       memberIds: ["kim-yushin"],
       journal: "Experimental Brain Research",
@@ -2521,8 +2611,9 @@ window.MSLAB_DATA = {
       id: "2013-kim-fai",
       era: "prior",
       year: 2013,
-      index: "intl",
+      index: "scie",
       title: "Changes in Ankle Range of Motion and Muscle Strength in Habitual Wearers of High-Heeled Shoes",
+      titleKo: "하이힐 습관적 착용자의 발목 관절가동범위와 근력 변화 분석",
       authors: "Yushin Kim, Jong-Min Lim, BumChul Yoon",
       memberIds: ["kim-yushin"],
       journal: "Foot & Ankle International",
@@ -2537,8 +2628,9 @@ window.MSLAB_DATA = {
       id: "2013-kim-gaitpost",
       era: "prior",
       year: 2013,
-      index: "intl",
+      index: "scie",
       title: "A neuromuscular strategy to prevent spinal torsion: Backward perturbation alters asymmetry of transversus abdominis muscle thickness into symmetry",
+      titleKo: "척추 비틀림 방지를 위한 신경근 전략: 후방 자세교란이 배가로근 두께 비대칭을 대칭으로 전환하는 기전",
       authors: "Yushin Kim, Jae Kun Shim, Jaebum Son, Hyo Young Pyeon, BumChul Yoon",
       memberIds: ["kim-yushin"],
       journal: "Gait & Posture",
@@ -2553,8 +2645,9 @@ window.MSLAB_DATA = {
       id: "2013-kim-ejap",
       era: "prior",
       year: 2013,
-      index: "intl",
+      index: "scie",
       title: "Intensive unilateral neuromuscular training on non-dominant side of low back improves balanced muscle response and spinal stability",
+      titleKo: "요부 비우세측 집중 편측 신경근 훈련이 균형 잡힌 근육 반응과 척추 안정성에 미치는 효과",
       authors: "Yushin Kim, Jaebum Son, BumChul Yoon",
       memberIds: ["kim-yushin"],
       journal: "European Journal of Applied Physiology",
@@ -2569,8 +2662,9 @@ window.MSLAB_DATA = {
       id: "2012-shim-jbiomech",
       era: "prior",
       year: 2012,
-      index: "intl",
+      index: "scie",
       title: "Tactile feedback plays a critical role in maximum finger force production",
+      titleKo: "최대 손가락 힘 생성 과정에서 촉각 피드백이 수행하는 핵심 역할",
       authors: "Jae Kun Shim, Sohit Karol, You-Sin Kim, Na Jin Seo, Yoon Hyuk Kim, Yushin Kim, Bum Chul Yoon",
       memberIds: ["kim-yushin"],
       journal: "Journal of Biomechanics",
@@ -2894,8 +2988,8 @@ window.MSLAB_DATA = {
       en: "Consecutive NRF Graduate Student Research Grants (4 Awarded)"
     },
     detail: {
-      ko: "박다훈(박사과정), 조민석(석사과정), 육지연(석사 졸업), 김종철(석사 졸업) — 대학원생이 연구책임자(PI)로 수행하는 국가 R&D 과제",
-      en: "DaHoon Park, Minseok Cho, Jiyeon Yuk, and Jongcheol Kim — national R&D grants led by graduate students as Principal Investigators."
+      ko: "박다훈(박사과정), 조민석(석사과정), 육지연(석사 졸업), 김종철(석사 졸업)",
+      en: "DaHoon Park (Ph.D. Candidate), Minseok Cho (M.S. Student), Jiyeon Yuk (M.S. Graduate), Jongcheol Kim (M.S. Graduate)"
     }
   },
 
@@ -2974,8 +3068,8 @@ window.MSLAB_DATA = {
     },
     {
       id: "grant-2026-nrf-ms-cho",
-      cat: "student",
-      catLabel: { ko: "[대학원생 PI] 국가 R&D", en: "[Student PI] National R&D" },
+      cat: "national",
+      catLabel: { ko: "국가 R&D", en: "National R&D" },
       status: "ongoing",
       statusLabel: { ko: "진행 중", en: "Ongoing" },
       agency: { ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금", en: "Ministry of Education, NRF Master's Student Research Grant" },
@@ -2987,8 +3081,8 @@ window.MSLAB_DATA = {
     },
     {
       id: "grant-2025-nrf-phd-park",
-      cat: "student",
-      catLabel: { ko: "[대학원생 PI] 국가 R&D", en: "[Student PI] National R&D" },
+      cat: "national",
+      catLabel: { ko: "국가 R&D", en: "National R&D" },
       status: "ongoing",
       statusLabel: { ko: "진행 중", en: "Ongoing" },
       agency: { ko: "교육부, 한국연구재단(NRF) 박사과정생 연구장려금", en: "Ministry of Education, NRF Ph.D. Student Research Grant" },
@@ -3044,8 +3138,8 @@ window.MSLAB_DATA = {
     },
     {
       id: "grant-2024-nrf-ms-yuk",
-      cat: "student",
-      catLabel: { ko: "[대학원생 PI] 국가 R&D", en: "[Student PI] National R&D" },
+      cat: "national",
+      catLabel: { ko: "국가 R&D", en: "National R&D" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
       agency: { ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금", en: "Ministry of Education, NRF Master's Student Research Grant" },
@@ -3061,8 +3155,8 @@ window.MSLAB_DATA = {
     },
     {
       id: "grant-2024-nrf-ms-kim",
-      cat: "student",
-      catLabel: { ko: "[대학원생 PI] 국가 R&D", en: "[Student PI] National R&D" },
+      cat: "national",
+      catLabel: { ko: "국가 R&D", en: "National R&D" },
       status: "completed",
       statusLabel: { ko: "완료", en: "Completed" },
       agency: { ko: "교육부, 한국연구재단(NRF) 석사과정생 연구장려금", en: "Ministry of Education, NRF Master's Student Research Grant" },
@@ -3148,7 +3242,7 @@ window.MSLAB_DATA = {
         en: "Developed an inter-ministerial rehab platform and registered 2 Korean patents"
       },
       links: [
-        { type: "patents", label: { ko: "등록 특허 보기", en: "View Patents" } }
+        { type: "patents", label: { ko: "관련 특허", en: "Patent" } }
       ]
     },
     {
@@ -3168,8 +3262,8 @@ window.MSLAB_DATA = {
         en: "Published in Scientific Reports & Gait & Posture; registered KR patent & PCT filing"
       },
       links: [
-        { type: "pub", pubId: "2023-park-scirep", label: { ko: "Scientific Reports", en: "Scientific Reports" } },
-        { type: "pub", pubId: "2023-kim-gaitpost", label: { ko: "Gait & Posture", en: "Gait & Posture" } }
+        { type: "pub", pubId: "2023-park-scirep", label: { ko: "관련 논문", en: "Paper" } },
+        { type: "pub", pubId: "2023-kim-gaitpost", label: { ko: "관련 논문", en: "Paper" } }
       ]
     },
     {
@@ -3214,7 +3308,7 @@ window.MSLAB_DATA = {
       },
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
       links: [
-        { type: "pub", pubId: "2019-kim-ctim", label: { ko: "SCI 논문", en: "SCI Paper" } }
+        { type: "pub", pubId: "2019-kim-ctim", label: { ko: "관련 논문", en: "Paper" } }
       ]
     },
     {
@@ -3230,8 +3324,8 @@ window.MSLAB_DATA = {
       },
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" },
       links: [
-        { type: "pub", pubId: "2019-kim-jne", label: { ko: "J. Neural Eng.", en: "J. Neural Eng." } },
-        { type: "patents", label: { ko: "등록 특허", en: "Patent" } }
+        { type: "pub", pubId: "2019-kim-jne", label: { ko: "관련 논문", en: "Paper" } },
+        { type: "patents", label: { ko: "관련 특허", en: "Patent" } }
       ]
     },
     {
@@ -3261,17 +3355,6 @@ window.MSLAB_DATA = {
       pi: { ko: "연구책임자 김유신", en: "PI: Yushin Kim" }
     }
   ],
-
-  projectPartners: {
-    label: {
-      ko: "주요 연구 지원 및 협력기관",
-      en: "Funding & Research Partners"
-    },
-    items: {
-      ko: "미국 NIH Clinical Center | 질병관리청 | 국립재활원 | 과학기술정보통신부, 교육부, 보건복지부, 산업통상자원부 | 한국연구재단(NRF) | (사)대한스포츠재활사협회(KASRaT) | ㈜보딩패스, ㈜바럽, ㈜에스알, 케어룸의료산업㈜, 굿볼아카데미",
-      en: "NIH Clinical Center (USA) | KDCA | National Rehabilitation Center | MSIT, MOE, MOHW, MOTIE | NRF Korea | KASRaT | Industry Partners (BoardingPass, Barup, SR, CareRoom, GoodBall)"
-    }
-  },
 
   /* ========================================================================
      공식 채널, 참여 안내 및 자주 묻는 질문 (틀린 08동 이전 안내 제거, 간결화)
@@ -3403,26 +3486,6 @@ window.MSLAB_DATA = {
     },
     {
       q: {
-        ko: "대학원 진학 시 연구 인건비나 국가 연구장려금 지원 기회가 있나요?",
-        en: "Are research stipends or national fellowship opportunities available?"
-      },
-      a: {
-        ko: "전일제 연구 참여 여부와 참여 과제 기준에 따라 청주대학교 산학협력단 규정에 맞춰 연구 인건비가 지원될 수 있으며, 한국연구재단(NRF) 석박사과정생 연구장려금 신청도 지도합니다.",
-        en: "Full-time graduate students participating in projects may receive stipends under university guidelines, alongside mentoring for NRF student grants."
-      }
-    },
-    {
-      q: {
-        ko: "지원 전에 연구실 견학이나 사전 면담을 먼저 받아볼 수 있나요?",
-        en: "Can I visit the lab and meet the PI before applying?"
-      },
-      a: {
-        ko: "네. 지원 전 연구실 견학 및 지도교수, 재학생과의 사전 면담이 가능합니다. 희망 날짜와 관심 분야를 이메일(kimy@cju.ac.kr)로 보내 주시면 일정을 조율해 안내해 드립니다.",
-        en: "Yes. Please email kimy@cju.ac.kr with your preferred dates and research interests to schedule a visit and meeting."
-      }
-    },
-    {
-      q: {
         ko: "임상 기관이나 산업체의 장비 활용 및 공동연구 협력도 가능한가요?",
         en: "Does MSLab collaborate with hospitals or industry partners?"
       },
@@ -3441,9 +3504,8 @@ window.MSLAB_DATA = {
       newsShowAll: "전체 소식",
       newsCollapse: "접기",
       trackDetailBtn: "대표 논문 및 상세 보기",
-      drawerSectionEasy: "쉽게 이해하는 핵심 연구",
       drawerSectionGallery: "연구 현장 및 시각화",
-      drawerSectionFeaturedPapers: "엄선 대표 논문",
+      drawerSectionFeaturedPapers: "대표 논문",
       drawerSectionEquip: "주요 활용 장비 및 개발 기술",
       drawerSectionProjects: "연관 프로젝트",
       drawerCtaAll: "이 분야 논문 전체 보기",
@@ -3453,8 +3515,7 @@ window.MSLAB_DATA = {
         all: "전체",
         national: "국가 R&D",
         public: "정부, 공공",
-        industry: "민간, 산학",
-        student: "[대학원생 PI] 국가 R&D"
+        industry: "민간, 산학"
       },
       projOngoingOnly: "진행 중만 보기",
       projRailSummary: function (ongoing, completed) {
@@ -3471,11 +3532,7 @@ window.MSLAB_DATA = {
       piActivities: "대외 학술활동",
       piPrintBtn: "약력 인쇄, PDF",
       alumniNote: "이외에도 다수의 학부 연구참여생과 졸업생이 임상, 체육, 연구 현장에서 활동하고 있습니다.",
-      memberPapersBtn: "논문 보기",
-      memberProjectBtn: "수행 과제 보기",
-      memberAwardsBtn: "수상 기록 보기",
-      memberSinglePubBtn: "대표 논문 보기",
-      memberPaperCountUnit: "편",
+      memberRecordsBtn: "실적 보기",
       lightboxPrev: "이전 항목",
       lightboxNext: "다음 항목",
       lightboxTracks: "연계 연구 분야",
@@ -3483,12 +3540,14 @@ window.MSLAB_DATA = {
       ytFeaturedHeading: "대표 공개 영상",
       indexLabels: {
         all: "전체",
-        intl: "국제 저널",
+        scie: "국제 SCIE",
+        scopus: "국제 SCOPUS",
         kci: "국내 KCI",
         invited: "초청"
       },
       badgeShort: {
-        intl: "국제 저널",
+        scie: "국제 SCIE",
+        scopus: "국제 SCOPUS",
         kci: "국내 KCI",
         invited: "초청"
       },
@@ -3532,9 +3591,8 @@ window.MSLAB_DATA = {
       newsShowAll: "All News",
       newsCollapse: "Collapse",
       trackDetailBtn: "Featured Papers & Details",
-      drawerSectionEasy: "Research Overview at a Glance",
       drawerSectionGallery: "Lab Visuals & Systems",
-      drawerSectionFeaturedPapers: "Selected Representative Publications",
+      drawerSectionFeaturedPapers: "Representative Publications",
       drawerSectionEquip: "Equipment & In-House Technologies",
       drawerSectionProjects: "Related Projects",
       drawerCtaAll: "View All Papers in This Track",
@@ -3544,8 +3602,7 @@ window.MSLAB_DATA = {
         all: "All",
         national: "National R&D",
         public: "Public",
-        industry: "Industry",
-        student: "[Student PI] National R&D"
+        industry: "Industry"
       },
       projOngoingOnly: "Ongoing Only",
       projRailSummary: function (ongoing, completed) {
@@ -3562,11 +3619,7 @@ window.MSLAB_DATA = {
       piActivities: "Professional Activities",
       piPrintBtn: "Print CV, PDF",
       alumniNote: "In addition to graduate alumni, many undergraduate researchers have advanced into clinical, sports, and graduate research fields.",
-      memberPapersBtn: "Papers",
-      memberProjectBtn: "View Project",
-      memberAwardsBtn: "View Award",
-      memberSinglePubBtn: "View Paper",
-      memberPaperCountUnit: "",
+      memberRecordsBtn: "View Records",
       lightboxPrev: "Previous item",
       lightboxNext: "Next item",
       lightboxTracks: "Linked Research Tracks",
@@ -3574,12 +3627,14 @@ window.MSLAB_DATA = {
       ytFeaturedHeading: "Featured Public Videos",
       indexLabels: {
         all: "All",
-        intl: "International",
+        scie: "SCIE",
+        scopus: "SCOPUS",
         kci: "KCI",
         invited: "Invited"
       },
       badgeShort: {
-        intl: "Intl",
+        scie: "SCIE",
+        scopus: "SCOPUS",
         kci: "KCI",
         invited: "Invited"
       },

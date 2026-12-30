@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=7.11">
+  <link rel="stylesheet" href="styles.css?v=8.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,7 +50,7 @@
       "name": "Yushin Kim",
       "alternateName": "김유신",
       "jobTitle": "Associate Professor, Principal Investigator",
-      "image": "assets/prof-kim-yushin.jpg",
+      "image": "assets/prof-kim-yushin-live.jpg",
       "email": "mailto:kimy@cju.ac.kr",
       "sameAs": [
         "https://orcid.org/0000-0002-2003-5740",
@@ -138,20 +138,22 @@
           </div>
         </div>
 
-        <!-- 2) 전폭 0px 3분할 실사 사진 띠 -->
-        <figure class="hero-strip-wrap" aria-label="운동과학연구실 측정 환경" data-aria-ko="운동과학연구실 측정 환경" data-aria-en="MSLab Measurement Environment">
-          <div class="hero-strip">
-            <button type="button" class="hero-strip__item hero-strip__main" data-media-id="hero-lab" aria-label="운동과학연구실 통합 계측 환경 확대 보기" data-aria-ko="운동과학연구실 통합 계측 환경 확대 보기" data-aria-en="Enlarge MSLab integrated measurement lab">
-              <img src="assets/hero-lab-real.jpg" alt="청주대학교 운동과학연구실 자세교란 플랫폼 및 실시간 3D 동작분석 계측 현장" width="768" height="877" loading="eager" fetchpriority="high" decoding="async">
-            </button>
-            <button type="button" class="hero-strip__item hero-strip__mid" data-media-id="hero-motive" aria-label="43마커 3D 동작 및 AMTI 지면반력 동기 계측 화면 확대 보기" data-aria-ko="43마커 3D 동작 및 AMTI 지면반력 동기 계측 화면 확대 보기" data-aria-en="Enlarge 43-marker 3D motion and AMTI GRF capture">
-              <img src="assets/hero-motive-grf.jpg" alt="OptiTrack Motive 43마커 및 AMTI 지면반력기 2대 실시간 3D 지면반력 벡터 계측 화면" width="1173" height="864" loading="eager" decoding="async">
-            </button>
-            <button type="button" class="hero-strip__item hero-strip__side" data-media-id="hero-truss" aria-label="OptiTrack Prime 13 14대 어레이 카메라 확대 보기" data-aria-ko="OptiTrack Prime 13 14대 어레이 카메라 확대 보기" data-aria-en="Enlarge OptiTrack Prime 13 14-camera array">
-              <img src="assets/hero-optitrack-truss.jpg" alt="운동과학연구실 상부 트러스에 설치된 OptiTrack Prime 13 광학식 동작분석 카메라" width="1280" height="720" loading="eager" decoding="async">
-            </button>
+        <!-- 2) 전폭 0px 3카드 자동 슬라이드 캐러셀 (대학 홈페이지 스타일) -->
+        <figure class="hero-carousel-wrap" aria-label="운동과학연구실 측정 환경" data-aria-ko="운동과학연구실 측정 환경" data-aria-en="MSLab Measurement Environment">
+          <div class="hero-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="연구실 주요 현장 슬라이드" data-aria-ko="연구실 주요 현장 슬라이드" data-aria-en="Lab environment photo slider">
+            <div class="hero-carousel__viewport">
+              <div class="hero-carousel__track" id="hero-carousel-track"></div>
+            </div>
+            <div class="hero-carousel__bar">
+              <figcaption class="hero-strip__cap" id="hero-carousel-cap"></figcaption>
+              <div class="hero-carousel__controls" aria-label="슬라이드 제어" data-aria-ko="슬라이드 제어" data-aria-en="Slider controls">
+                <span class="hero-carousel__counter" id="hero-carousel-counter">1 / 6</span>
+                <button type="button" class="hero-ctrl-btn" id="hero-prev-btn" aria-label="이전 사진" data-aria-ko="이전 사진" data-aria-en="Previous slide">‹</button>
+                <button type="button" class="hero-ctrl-btn" id="hero-pause-btn" aria-pressed="false" aria-label="자동 슬라이드 일시정지" data-aria-ko="자동 슬라이드 일시정지" data-aria-en="Pause auto-slide">❚❚</button>
+                <button type="button" class="hero-ctrl-btn" id="hero-next-btn" aria-label="다음 사진" data-aria-ko="다음 사진" data-aria-en="Next slide">›</button>
+              </div>
+            </div>
           </div>
-          <figcaption class="hero-strip__cap" data-ko="운동과학연구실 통합 계측 환경, 43마커 3D 동작 및 AMTI 지면반력 동기 계측, OptiTrack Prime 13 14대 어레이" data-en="MSLab Integrated Measurement Lab, 43-Marker 3D Motion & Dual AMTI Force Capture, 14-Camera OptiTrack Prime 13 Array">운동과학연구실 통합 계측 환경, 43마커 3D 동작 및 AMTI 지면반력 동기 계측, OptiTrack Prime 13 14대 어레이</figcaption>
         </figure>
 
         <!-- 3) 1줄 건축 수치 원장 -->
@@ -168,7 +170,7 @@
               <span class="ledger-cell__num" id="stat-grants-num">22</span>
               <span class="ledger-cell__unit" data-ko="건" data-en="Projects">건</span>
             </span>
-            <span class="ledger-cell__label" data-ko="수행 프로젝트 (국가 R&D, 정부, 산학, 대학원생)" data-en="National R&D, Public, Industry & Student-PI">수행 프로젝트 (국가 R&amp;D, 정부, 산학, 대학원생)</span>
+            <span class="ledger-cell__label" data-ko="수행 프로젝트 (국가 R&D, 정부, 산학)" data-en="National R&D, Public & Industry Projects">수행 프로젝트 (국가 R&amp;D, 정부, 산학)</span>
           </a>
           <a class="ledger-cell" href="#publications" data-stat-tab="patents">
             <span class="ledger-cell__val">
@@ -179,10 +181,10 @@
           </a>
           <a class="ledger-cell" href="#equipment">
             <span class="ledger-cell__val">
-              <span class="ledger-cell__num" id="stat-equip-num">27</span>
+              <span class="ledger-cell__num" id="stat-equip-num">29</span>
               <span class="ledger-cell__unit" data-ko="종" data-en="Systems">종</span>
             </span>
-            <span class="ledger-cell__label" id="stat-equip-label" data-ko="자체개발 7종, 계측장비 및 S/W 20종, 실습공간 5실" data-en="7 In-House Tech, 20 Systems & S/W, 5 Practice Labs">자체개발 7종, 계측장비 및 S/W 20종, 실습공간 5실</span>
+            <span class="ledger-cell__label" id="stat-equip-label" data-ko="자체개발 9종, 계측장비 및 S/W 20종, 실습공간 5실" data-en="9 In-House Tech, 20 Systems & S/W, 5 Practice Labs">자체개발 9종, 계측장비 및 S/W 20종, 실습공간 5실</span>
           </a>
         </div>
 
@@ -202,7 +204,6 @@
       <div class="container editorial-grid">
         <aside class="section-rail">
           <h2 class="rail-title" data-ko="연구 분야" data-en="Research">연구 분야</h2>
-          <p class="rail-sub" data-ko="해부학, 생체역학, 신경운동조절을 바탕으로 인체 움직임의 원리를 밝히고 누구나 이해할 수 있는 재활 기술을 연구합니다." data-en="Exploring human movement through anatomy, biomechanics, and neuromotor control to build practical rehabilitation technologies.">해부학, 생체역학, 신경운동조절을 바탕으로 인체 움직임의 원리를 밝히고 누구나 이해할 수 있는 재활 기술을 연구합니다.</p>
         </aside>
         <div class="section-body">
           <div class="research-list" id="research-grid"></div>
@@ -215,7 +216,6 @@
       <div class="container editorial-grid">
         <aside class="section-rail">
           <h2 class="rail-title" data-ko="수행 프로젝트" data-en="Projects">수행 프로젝트</h2>
-          <p class="rail-sub" data-ko="국가 기초 R&D, 정부 및 공공 연구, 민간 산학협력, [대학원생 PI] 국가 R&D 프로젝트입니다." data-en="National R&D grants, public collaborative studies, industry projects, and [Student PI] National R&D grants.">국가 기초 R&amp;D, 정부 및 공공 연구, 민간 산학협력, [대학원생 PI] 국가 R&amp;D 프로젝트입니다.</p>
           <p class="rail-stat" id="proj-rail-summary">진행 중 6건, 완료 16건</p>
         </aside>
         <div class="section-body">
@@ -231,7 +231,6 @@
 
           <ol class="project-ledger" id="projects-list"></ol>
           <p class="empty-note" id="proj-empty" hidden data-ko="선택한 조건에 해당하는 프로젝트가 없습니다." data-en="No projects match the selected filters.">선택한 조건에 해당하는 프로젝트가 없습니다.</p>
-          <div class="partners-ledger" id="partners-mount"></div>
         </div>
       </div>
     </section>
@@ -241,7 +240,6 @@
       <div class="container editorial-grid">
         <aside class="section-rail">
           <h2 class="rail-title" data-ko="구성원" data-en="People">구성원</h2>
-          <p class="rail-sub" data-ko="청주대학교 스포츠재활학과 운동과학연구실 지도교수, 전일제 연구원 및 졸업생입니다." data-en="Principal Investigator, full-time researchers, and graduate alumni of Movement Science Lab.">청주대학교 스포츠재활학과 운동과학연구실 지도교수, 전일제 연구원 및 졸업생입니다.</p>
         </aside>
         <div class="section-body">
           <h3 class="sub-label" data-ko="지도교수" data-en="Principal Investigator">지도교수</h3>
@@ -250,7 +248,6 @@
           <div class="table-section">
             <div class="table-head-row">
               <h3 class="sub-label" data-ko="대학원생 및 연구원" data-en="Graduate Students & Researchers">대학원생 및 연구원</h3>
-              <span class="table-hint" data-ko="이름을 선택하면 해당 연구원의 발표 논문으로 이동합니다." data-en="Select a researcher to filter their publications.">이름을 선택하면 해당 연구원의 발표 논문으로 이동합니다.</span>
             </div>
             <div class="ledger-table-wrap">
               <table class="ledger-table">
@@ -259,7 +256,7 @@
                     <th style="width: 24%;" data-ko="이름" data-en="Name">이름</th>
                     <th style="width: 28%;" data-ko="소속 및 과정" data-en="Affiliation & Program">소속 및 과정</th>
                     <th data-ko="주요 연구 분야" data-en="Research Focus">주요 연구 분야</th>
-                    <th style="width: 120px; text-align: right;" data-ko="연계 실적" data-en="Records">연계 실적</th>
+                    <th style="width: 112px; text-align: right;" data-ko="연구 실적" data-en="Records">연구 실적</th>
                   </tr>
                 </thead>
                 <tbody id="members-tbody"></tbody>
@@ -270,7 +267,6 @@
           <div class="table-section">
             <div class="table-head-row">
               <h3 class="sub-label" data-ko="학부연구원" data-en="Undergraduate Researchers">학부연구원</h3>
-              <span class="table-hint" data-ko="연구실 실험 및 프로젝트에 참여하는 학부 연구원입니다." data-en="Undergraduate students participating in MSLab experiments and projects.">연구실 실험 및 프로젝트에 참여하는 학부 연구원입니다.</span>
             </div>
             <div class="undergrads-grid" id="undergrads-grid"></div>
           </div>
@@ -278,7 +274,6 @@
           <div class="table-section">
             <div class="table-head-row">
               <h3 class="sub-label" data-ko="연구실 출신 동문" data-en="Alumni">연구실 출신 동문</h3>
-              <span class="table-hint" data-ko="졸업생 및 현재 활동 기관입니다." data-en="Graduates and their current affiliations.">졸업생 및 현재 활동 기관입니다.</span>
             </div>
             <div class="ledger-table-wrap">
               <table class="ledger-table">
@@ -288,13 +283,12 @@
                     <th style="width: 16%;" data-ko="연구실 활동" data-en="Lab Role">연구실 활동</th>
                     <th style="width: 22%;" data-ko="현재 소속" data-en="Current Affiliation">현재 소속</th>
                     <th data-ko="주요 연구" data-en="Research Focus">주요 연구</th>
-                    <th style="width: 118px; text-align: right;" data-ko="연계 실적" data-en="Records">연계 실적</th>
+                    <th style="width: 112px; text-align: right;" data-ko="연구 실적" data-en="Records">연구 실적</th>
                   </tr>
                 </thead>
                 <tbody id="alumni-tbody"></tbody>
               </table>
             </div>
-            <p class="alumni-note" id="alumni-note">이외에도 다수의 학부 연구참여생과 졸업생이 임상, 체육, 연구 현장에서 활동하고 있습니다.</p>
           </div>
         </div>
       </div>
@@ -305,10 +299,9 @@
       <div class="container editorial-grid">
         <aside class="section-rail">
           <h2 class="rail-title" data-ko="보유 장비 및 실습 환경" data-en="Facilities & Tech">보유 장비 및 실습 환경</h2>
-          <p class="rail-sub" data-ko="자체개발 3D 모델링과 특허 재활기기, 3차원 동작분석 및 생체역학 소프트웨어(Motive, Visual3D), 운동생리 및 근력 평가 장비, 전공 실습 공간까지 통합 인프라를 운영합니다." data-en="Comprehensive infrastructure spanning in-house patented tech, 3D motion capture & biomechanics software (Motive, Visual3D), physiology & strength testing, and specialized practice labs.">자체개발 3D 모델링과 특허 재활기기, 3차원 동작분석 및 생체역학 소프트웨어(Motive, Visual3D), 운동생리 및 근력 평가 장비, 전공 실습 공간까지 통합 인프라를 운영합니다.</p>
         </aside>
         <div class="section-body">
-          <h3 class="sub-label" data-ko="자체개발 기술 및 특허 시제품 (7종)" data-en="In-House Technologies & Patented Prototypes (7)">자체개발 기술 및 특허 시제품 (7종)</h3>
+          <h3 class="sub-label" data-ko="자체개발 기술 및 특허 시제품 (9종)" data-en="In-House Technologies & Patented Prototypes (9)">자체개발 기술 및 특허 시제품 (9종)</h3>
           <div class="equip-grid" id="dev-grid"></div>
 
           <h3 class="sub-label equip-subhead" data-ko="생체역학 계측장비 및 분석 소프트웨어 (9종)" data-en="Biomechanics Instrumentation & Analysis Software (9)">생체역학 계측장비 및 분석 소프트웨어 (9종)</h3>
@@ -333,7 +326,6 @@
       <div class="container editorial-grid">
         <aside class="section-rail">
           <h2 class="rail-title" data-ko="연구 성과" data-en="Publications">연구 성과</h2>
-          <p class="rail-sub" id="pub-sec-sub">학술 논문 52편(누적 84편), 국내외 특허 18건(등록 9건), 학술 수상 및 장학 5건입니다.</p>
         </aside>
         <div class="section-body">
           <div class="pub-tabs underline-tabs" role="tablist" aria-label="연구 성과 구분" data-aria-ko="연구 성과 구분" data-aria-en="Publication categories">
@@ -410,7 +402,6 @@
       <div class="container editorial-grid">
         <aside class="section-rail">
           <h2 class="rail-title" data-ko="참여 및 문의" data-en="Contact">참여 및 문의</h2>
-          <p class="rail-sub" data-ko="학부 연구참여, 대학원 진학 및 산학, 임상 공동연구 안내입니다." data-en="Guidance for undergraduate research, graduate admissions, and clinical or industry collaboration.">학부 연구참여, 대학원 진학 및 산학, 임상 공동연구 안내입니다.</p>
           <div class="rail-actions">
             <button type="button" class="flat-btn" id="copy-email-btn" data-ko="kimy@cju.ac.kr 복사" data-en="Copy kimy@cju.ac.kr">kimy@cju.ac.kr 복사</button>
             <a class="flat-btn flat-btn--primary" href="mailto:kimy@cju.ac.kr" data-ko="이메일 보내기 ↗" data-en="Send Email ↗">이메일 보내기 ↗</a>
@@ -490,7 +481,7 @@
   <!-- 알림 토스트 -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script defer src="data.js?v=7.11"></script>
-  <script defer src="app.js?v=7.11"></script>
+  <script defer src="data.js?v=8.0"></script>
+  <script defer src="app.js?v=8.0"></script>
 </body>
 </html>
