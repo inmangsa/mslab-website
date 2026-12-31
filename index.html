@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=8.0">
+  <link rel="stylesheet" href="styles.css?v=8.1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -250,13 +250,13 @@
               <h3 class="sub-label" data-ko="대학원생 및 연구원" data-en="Graduate Students & Researchers">대학원생 및 연구원</h3>
             </div>
             <div class="ledger-table-wrap">
-              <table class="ledger-table">
+              <table class="ledger-table ledger-table--members">
                 <thead>
                   <tr>
                     <th style="width: 24%;" data-ko="이름" data-en="Name">이름</th>
                     <th style="width: 28%;" data-ko="소속 및 과정" data-en="Affiliation & Program">소속 및 과정</th>
                     <th data-ko="주요 연구 분야" data-en="Research Focus">주요 연구 분야</th>
-                    <th style="width: 112px; text-align: right;" data-ko="연구 실적" data-en="Records">연구 실적</th>
+                    <th style="width: 112px;" data-ko="연구 실적" data-en="Records">연구 실적</th>
                   </tr>
                 </thead>
                 <tbody id="members-tbody"></tbody>
@@ -276,14 +276,14 @@
               <h3 class="sub-label" data-ko="연구실 출신 동문" data-en="Alumni">연구실 출신 동문</h3>
             </div>
             <div class="ledger-table-wrap">
-              <table class="ledger-table">
+              <table class="ledger-table ledger-table--alumni">
                 <thead>
                   <tr>
                     <th style="width: 18%;" data-ko="이름" data-en="Name">이름</th>
-                    <th style="width: 16%;" data-ko="연구실 활동" data-en="Lab Role">연구실 활동</th>
-                    <th style="width: 22%;" data-ko="현재 소속" data-en="Current Affiliation">현재 소속</th>
+                    <th style="width: 15%;" data-ko="연구실 활동" data-en="Lab Role">연구실 활동</th>
+                    <th style="width: 23%;" data-ko="진로" data-en="Placement">진로</th>
                     <th data-ko="주요 연구" data-en="Research Focus">주요 연구</th>
-                    <th style="width: 112px; text-align: right;" data-ko="연구 실적" data-en="Records">연구 실적</th>
+                    <th style="width: 112px;" data-ko="연구 실적" data-en="Records">연구 실적</th>
                   </tr>
                 </thead>
                 <tbody id="alumni-tbody"></tbody>
@@ -481,7 +481,7 @@
   <!-- 알림 토스트 -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script defer src="data.js?v=8.0"></script>
-  <script defer src="app.js?v=8.0"></script>
+  <script defer src="data.js?v=8.1"></script>
+  <script defer src="app.js?v=8.1"></script>
 </body>
 </html>

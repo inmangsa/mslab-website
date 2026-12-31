@@ -1035,7 +1035,7 @@
             '<span class="role-affil">' + esc(L(m.affiliation)) + "</span>" +
           "</td>" +
           "<td>" + esc(L(m.focus)) + "</td>" +
-          '<td style="text-align: right;">' +
+          '<td class="ledger-cell--center">' +
             '<button type="button" class="member-action-btn" data-jump-member="' + esc(m.id) + '">' + esc(btnLabel) + "</button>" +
           "</td>" +
         "</tr>"
@@ -1117,7 +1117,7 @@
           '<td><span class="role-label">' + esc(L(a.degree)) + "</span></td>" +
           '<td><span class="alumni-org-badge">' + esc(L(a.currentOrg)) + "</span></td>" +
           "<td>" + esc(L(a.focus)) + "</td>" +
-          '<td style="text-align: right;">' + actionCell + "</td>" +
+          '<td class="ledger-cell--center">' + actionCell + "</td>" +
         "</tr>"
       );
     }).join("");
